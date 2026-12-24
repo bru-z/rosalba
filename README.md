@@ -12,7 +12,7 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 - 🩷 **Completa:** formulários, cartões, navegação, janelas, gráficos, loja e peças para chats e agentes de IA
 - 🌗 **Escura e clara:** os dois temas já vêm prontos, e um editor cria um tema inteiro a partir de uma cor
 - 🤖 **Com guia para IA:** ensine o Claude a montar páginas com o kit
-- ♿ **Para todo mundo:** funciona com teclado e leitor de tela, com contraste conferido nos dois temas
+- ♿ **Para todo mundo:** feita para teclado e leitor de tela, com contraste conferido nos dois temas
 - 🌎 **Em português e em inglês**
 
 <img src="docs/paginas.webp" width="100%" alt="Quatro páginas de exemplo feitas com a Rosalba: portfólio, loja, painel de dados e chat com agente.">
@@ -66,7 +66,7 @@ buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is nothing t
 - 🩷 **Complete:** forms, cards, navigation, dialogs, charts, shop and pieces for AI chats and agents
 - 🌗 **Dark and light:** both themes are ready, and an editor builds a whole theme from one colour
 - 🤖 **With an AI guide:** teach Claude to build pages with the kit
-- ♿ **For everyone:** works with a keyboard and a screen reader, with contrast checked in both themes
+- ♿ **For everyone:** made for keyboards and screen readers, with contrast checked in both themes
 - 🌎 **In English and in Portuguese**
 
 <img src="docs/pages.webp" width="100%" alt="Four example pages made with Rosalba: portfolio, shop, dashboard and agent chat.">
