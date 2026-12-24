@@ -2,8 +2,11 @@
 
 *English version: [TUTORIAL.en.md](TUTORIAL.en.md)*
 
-Em uns 30 minutos você sai do zero e termina com uma página sua, em preto e rosa ou na cor que
-quiser, pronta para colocar na internet. Não precisa saber programar: é copiar, colar e trocar os textos.
+Em uns 30 minutos você sai do zero e termina com uma página sua, **na cor que você quiser**, pronta para
+colocar na internet. Não precisa saber programar: é copiar, colar e trocar os textos.
+
+> O kit vem em preto e rosa, mas isso é só o padrão. No [Passo 5](#passo-5-deixe-com-a-sua-cor) você troca
+> pela sua cor, e a página inteira muda junto.
 
 ---
 
@@ -40,6 +43,7 @@ quiser, pronta para colocar na internet. Não precisa saber programar: é copiar
 
 Abra o arquivo `index.html` com dois cliques. O site do kit abre no navegador, direto da pasta.
 
+- Logo na abertura, clique em uma cor da paleta e veja o site inteiro mudar.
 - Aperte **Ctrl + K** para procurar uma peça pelo nome.
 - Mexa nas peças: os botões, menus e gráficos funcionam ali mesmo.
 - No alto, troque o tema (sol e lua) e o idioma (PT e EN). O código copiado sai no idioma escolhido.
@@ -100,7 +104,10 @@ Três cuidados:
 3. Clique em **Copiar o tema**.
 4. Abra o `rosalba.css` no editor, vá até a última linha, cole e salve.
 
-O texto continua fácil de ler, porque o editor ajusta a cor até o contraste ficar bom.
+O texto continua fácil de ler, porque o editor ajusta a cor até o contraste ficar bom. As suas fotos,
+os gráficos e os avisos (certo, atenção, erro) continuam com as cores deles.
+
+Prefere o preto e rosa? Então pule este passo.
 
 ## Passo 6: coloque na internet
 

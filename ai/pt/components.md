@@ -8,7 +8,7 @@ As cores, letras e medidas que todas as peças usam. Mudou aqui, mudou em tudo.
 
 ### Cores
 
-Cada cor tem uma versão para o tema escuro e outra para o claro. Use a variável, nunca o código da cor.
+Cada cor tem uma versão para o tema escuro e outra para o claro. Use a variável, nunca o código da cor: assim, quando você troca a cor do kit, todas as peças mudam juntas.
 
 ```css
 :root {

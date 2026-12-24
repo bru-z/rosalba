@@ -8,7 +8,7 @@ The colours, type and measures every piece uses. Change them here and everything
 
 ### Colours
 
-Each colour has a dark and a light version. Use the variable, never the raw colour code.
+Each colour has a dark and a light version. Use the variable, never the raw colour code: that way, when you change the kit's colour, every piece changes with it.
 
 ```css
 :root {

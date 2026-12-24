@@ -2,7 +2,7 @@
    The site's component list. Copy is written as {{Portuguese|English}}. */
 const CATALOG = [
 { id: 'base', pt: 'Base', en: 'Foundations', about: ['As cores, letras e medidas que todas as peças usam. Mudou aqui, mudou em tudo.', 'The colours, type and measures every piece uses. Change them here and everything follows.'], items: [
-  { id: 'cores', pt: 'Cores', en: 'Colours', d: ['Cada cor tem uma versão para o tema escuro e outra para o claro. Use a variável, nunca o código da cor.', 'Each colour has a dark and a light version. Use the variable, never the raw colour code.'], colours: true, lang: 'css', html: `
+  { id: 'cores', pt: 'Cores', en: 'Colours', d: ['Cada cor tem uma versão para o tema escuro e outra para o claro. Use a variável, nunca o código da cor: assim, quando você troca a cor do kit, todas as peças mudam juntas.', 'Each colour has a dark and a light version. Use the variable, never the raw colour code: that way, when you change the kit\'s colour, every piece changes with it.'], colours: true, lang: 'css', html: `
 :root {
   --ro-accent: light-dark(#b83464, #f9a1a9);
   --ro-on-accent: light-dark(#ffffff, #2a1628);

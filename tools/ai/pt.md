@@ -1,6 +1,6 @@
 ---
 name: rosalba
-description: Monta páginas e telas com a Rosalba, o kit de componentes em preto e rosa feito em HTML, CSS e JavaScript puros. Use quando a pessoa pedir um site, uma página, um painel, um formulário ou uma tela de chat com a Rosalba, ou quando o projeto já tiver o arquivo rosalba.css.
+description: Monta páginas e telas com a Rosalba, um kit de componentes em HTML, CSS e JavaScript puros que fica na cor que a pessoa quiser (o padrão é preto e rosa). Use quando a pessoa pedir um site, uma página, um painel, um formulário ou uma tela de chat com a Rosalba, ou quando o projeto já tiver o arquivo rosalba.css.
 ---
 
 # Rosalba
@@ -9,7 +9,7 @@ A Rosalba tem %COUNT% componentes em `rosalba.css` e `rosalba.js`, sem dependên
 
 ## Como trabalhar
 
-1. Entenda para que serve a página e qual é a ação principal dela.
+1. Entenda para que serve a página, qual é a ação principal dela e qual é a cor da pessoa ou da marca.
 2. Escolha as peças em `components.md`. Leia o trecho da peça antes de usar: não invente classes que não estão lá.
 3. Monte a página, com textos de verdade sobre o assunto da pessoa. Nada de "lorem ipsum".
 4. Escreva CSS próprio só para o arranjo da página (colunas, espaços), sempre com as variáveis do kit.
@@ -38,10 +38,34 @@ A Rosalba tem %COUNT% componentes em `rosalba.css` e `rosalba.js`, sem dependên
 
 `rosalba.css` procura as letras na pasta `fonts/`, ao lado dele. `data-theme` pode ser `dark`, `light` ou `auto`.
 
+## A cor da página
+
+Preto e rosa é só o padrão do kit. Use a cor que a pessoa pediu ou a da marca dela. Se ela não disse, pergunte uma vez; sem resposta, fique com o padrão.
+
+Para mudar, troque as variáveis em `:root`, no fim do `rosalba.css` ou em um CSS carregado depois dele, com `light-dark(claro, escuro)`. Não mude as regras das peças. Este é o tema em menta:
+
+```css
+:root {
+  --ro-bg: light-dark(#f1faf6, #09170d);
+  --ro-surface: light-dark(#ffffff, #0e2111);
+  --ro-surface-2: light-dark(#def4ea, #112c17);
+  --ro-text: light-dark(#0a2415, #eef9f5);
+  --ro-muted: light-dark(#4b6b59, #a4bbad);
+  --ro-line: light-dark(#bde1d1, #234229);
+  --ro-line-strong: light-dark(#5d927a, #5b8269);
+  --ro-accent: light-dark(#06785f, #50c2a2);
+  --ro-accent-hover: light-dark(#00614d, #7dd1b7);
+  --ro-on-accent: light-dark(#ffffff, #0a2415);
+}
+```
+
+- Com a pasta do projeto, gere o tema inteiro a partir de uma cor: `node -e "const T = require('./site/theme.js'); console.log(T.css(T.make({ hex: '#3fb394' })))"`.
+- Sem ela, siga o exemplo acima e confira o contraste nos dois temas: 4,5 para 1 em `--ro-text`, `--ro-muted` e `--ro-accent` sobre os fundos, e em `--ro-on-accent` sobre `--ro-accent`.
+- As fotos, as cores dos gráficos e as de estado (certo, atenção, erro) continuam as mesmas.
+
 ## Regras do visual
 
 - **Cores:** só com variáveis, como `var(--ro-accent)`. As principais são `--ro-bg`, `--ro-surface`, `--ro-surface-2`, `--ro-text`, `--ro-muted`, `--ro-accent`, `--ro-on-accent`, `--ro-line` e `--ro-line-strong`. Para estados: `--ro-ok`, `--ro-warn`, `--ro-bad`, `--ro-info`.
-- **Um tema novo:** troque as variáveis em `:root`, com `light-dark(claro, escuro)`. Não mude as regras das peças.
 - **Um botão principal por tela** (`ro-btn-primary`). Os outros são `ro-btn`, `ro-btn-soft` ou `ro-btn-ghost`.
 - **A linha dupla** (`ro-card-framed`) marca uma coisa só: o plano recomendado, o item em destaque.
 - **Letras:** `ro-display` só no título da página, `ro-title` nas seções, `ro-heading` nos cartões. O resto usa a letra comum.

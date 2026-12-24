@@ -15,8 +15,12 @@ body { overflow-x: clip; }
 
 .s-hero, .s-use, .s-examples, .s-theme, .s-ai, .s-body, .s-foot { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
 .s-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 3.5rem 0 5rem; }
-.s-hero-text { display: grid; gap: 1.75rem; justify-items: start; }
+.s-hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; justify-items: start; }
 .s-hero .ro-display { font-size: clamp(2.75rem, 5.6vw, 5rem); }
+.s-try { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; width: 100%; }
+.s-try > p { margin: 0; }
+.s-try .ro-swatches { min-width: 0; flex-wrap: nowrap; gap: clamp(0rem, 1vw, .35rem); }
+.s-try .ro-swatches > label { flex: 0 1 2.75rem; }
 .s-art { position: relative; display: grid; justify-items: center; max-width: 34rem; width: 100%; margin-inline: auto; padding-bottom: 1.5rem; }
 .s-art .ro-arch { width: 62%; max-width: 22rem; margin: 7px; background: linear-gradient(light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), color-mix(in oklab, var(--ro-accent) 32%, var(--ro-surface-2))), var(--ro-surface-2)); }
 .s-float { position: absolute; }

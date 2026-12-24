@@ -74,7 +74,7 @@
   const original = new WeakMap();
   const translate = () => {
     root.lang = lang;
-    document.title = pick('Rosalba: componentes em preto e rosa', 'Rosalba: components in black and pink');
+    document.title = pick('Rosalba: componentes prontos, na sua cor', 'Rosalba: ready-made components, in your colour');
     $$('[data-en]').forEach(n => { if (!original.has(n)) original.set(n, n.textContent); n.textContent = pick(original.get(n), n.dataset.en).replace('{c}', items.length - CATALOG[0].items.length).replace('{i}', ICONS.length); });
     for (const [from, to] of Object.entries(ATTRS)) $$(`[${from}]`).forEach(n => { const k = `pt-${to}`; if (!n.dataset[`pt${to.replace(/\W/g, '')}`]) n.dataset[`pt${to.replace(/\W/g, '')}`] = n.getAttribute(to); n.setAttribute(to, pick(n.dataset[`pt${to.replace(/\W/g, '')}`], n.getAttribute(from))); });
     $$('[name="lang"]').forEach(r => { r.checked = r.value === lang; });
@@ -114,10 +114,22 @@
     keep('ro-vars', JSON.stringify(css ? vars : {}));
     tellExample();
   };
+  /* A paleta aparece na abertura e no editor; as duas andam juntas · The palette shows in the opening and in the editor; both move together */
+  const PALETTES = ['h-cores', 't-cores'];
+  const markHue = () => PALETTES.forEach(id => {
+    const box = document.getElementById(id);
+    $$('[type="radio"]', box).forEach(r => { r.checked = r.value === look.hex; });
+    $('[type="color"]', box).value = look.hex;
+    $('.s-swatch-own', box).toggleAttribute('data-on', !HUES.some(h => h[0] === look.hex));
+  });
   const renderTheme = () => {
-    const box = $('#t-cores'), own = !HUES.some(h => h[0] === look.hex);
-    $$('label', box).forEach(l => l.remove());
-    box.insertAdjacentHTML('beforeend', HUES.map(([h, p, e]) => `<label style="--c: ${h}" data-ro-tip="${pick(p, e)}"><input type="radio" name="t-cor" value="${h}" aria-label="${pick(p, e)}"${h === look.hex ? ' checked' : ''}></label>`).join('') + `<label class="s-swatch-own" data-ro-tip="${pick('Escolher outra cor', 'Choose another colour')}"${own ? ' data-on' : ''}><input type="color" value="${look.hex}" aria-label="${pick('Escolher outra cor', 'Choose another colour')}"></label>`);
+    const other = pick('Escolher outra cor', 'Choose another colour');
+    PALETTES.forEach(id => {
+      const box = document.getElementById(id);
+      $$('label', box).forEach(l => l.remove());
+      box.insertAdjacentHTML('beforeend', HUES.map(([h, p, e]) => `<label style="--c: ${h}" data-ro-tip="${pick(p, e)}"><input type="radio" name="${id}" value="${h}" aria-label="${pick(p, e)}"></label>`).join('') + `<label class="s-swatch-own" data-ro-tip="${other}"><input type="color" value="${look.hex}" aria-label="${other}"></label>`);
+    });
+    markHue();
     $('#t-fundo').checked = look.tint;
     $('#t-cantos').value = look.radius;
     $('#t-cantos').dispatchEvent(new Event('input', { bubbles: true }));
@@ -126,13 +138,13 @@
   };
   $('#tema').addEventListener('input', e => {
     const t = e.target;
-    if (t.type === 'radio') { look.hex = t.value; $('.s-swatch-own').removeAttribute('data-on'); }
-    else if (t.type === 'color') { look.hex = t.value; $$('#t-cores [type="radio"]').forEach(r => { r.checked = false; }); $('.s-swatch-own').setAttribute('data-on', ''); }
+    if (t.closest('#t-cores')) { look.hex = t.value; markHue(); }
     else if (t.id === 't-fundo') look.tint = t.checked;
     else if (t.id === 't-cantos') look.radius = +t.value;
     else if (t.id === 't-letra') look.font = t.value;
     wear();
   });
+  $('#h-cores').addEventListener('input', e => { look.hex = e.target.value; markHue(); wear(); });
   $('#t-voltar').addEventListener('click', () => { look = { ...START }; renderTheme(); $('#t-cores input').focus(); });
   $('#t-copiar').addEventListener('click', async () => { const ok = await Rosalba.copy(ThemeMaker.css(ThemeMaker.make(look))); Rosalba.toast(ok ? { title: pick('Tema copiado', 'Theme copied'), text: pick('Cole no fim do rosalba.css.', 'Paste it at the end of rosalba.css.'), type: 'ok' } : { title: pick('O tema não foi copiado', 'The theme was not copied'), text: pick('Selecione o texto da caixa e copie à mão.', 'Select the text in the box and copy it by hand.'), type: 'bad' }); });
 

@@ -1,4 +1,4 @@
-<img src="docs/banner.webp" width="100%" alt="Rosalba. Componentes em preto e rosa, prontos para copiar. Black and pink components, ready to copy. O busto do Davi de Michelangelo em um arco, cercado de botões, cartões e corações do kit.">
+<img src="docs/banner.webp" width="100%" alt="Rosalba. Componentes prontos para copiar, na cor que você quiser. Ready-to-copy components, in any colour you like. Uma paleta com sete cores e o busto do Davi de Michelangelo em um arco, cercado de botões, cartões e corações do kit.">
 
 <p align="center">
   <b><a href="#português">Português</a></b> &nbsp;·&nbsp; <b><a href="#english">English</a></b>
@@ -6,14 +6,30 @@
 
 ## Português
 
-A **Rosalba** é um kit de componentes de interface em **preto e rosa**: 92 peças e 56 ícones,
+A **Rosalba** é um kit de componentes de interface **na cor que você quiser**: 92 peças e 56 ícones,
 do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa instalar nada.
 
+- 🎨 **Na sua cor:** escolha uma cor e o editor cria o tema inteiro. O preto e rosa é só o padrão
 - 🩷 **Completa:** formulários, cartões, navegação, janelas, gráficos, loja e peças para chats e agentes de IA
-- 🌗 **Escura e clara:** os dois temas já vêm prontos, e um editor cria um tema inteiro a partir de uma cor
+- 🌗 **Escura e clara:** toda cor sai nas duas versões, e a página pode seguir o aparelho de cada pessoa
 - 🤖 **Com guia para IA:** ensine o Claude a montar páginas com o kit
 - ♿ **Para todo mundo:** feita para teclado e leitor de tela, com contraste conferido nos dois temas
 - 🌎 **Em português e em inglês**
+
+### A cor é você quem escolhe
+
+<img src="docs/cores.webp" width="100%" alt="A mesma página de portfólio em cinco cores: rosa, que é o padrão, menta, céu, dourado e lavanda.">
+
+É a mesma página, só com a cor trocada. Para usar a sua:
+
+1. Abra o `index.html` e vá até **Deixe com a sua cor**.
+2. Escolha uma cor. O tema claro e o escuro saem prontos, com o contraste já ajustado.
+3. Clique em **Copiar o tema** e cole no fim do `rosalba.css`.
+
+As suas fotos, os gráficos e os avisos (certo, atenção, erro) ficam com as cores deles; na imagem acima, a foto
+do Davi foi tingida para combinar. Gostou do preto e rosa? É só não mexer.
+
+### Páginas de exemplo
 
 <img src="docs/paginas.webp" width="100%" alt="Quatro páginas de exemplo feitas com a Rosalba: portfólio, loja, painel de dados e chat com agente.">
 
@@ -37,11 +53,6 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 3. Baixe o projeto, abra o `index.html` no navegador, escolha uma peça e clique em **Copiar HTML**.
 
 O tema pode ser `dark` (escuro), `light` (claro) ou `auto`, que segue o aparelho de cada pessoa.
-
-### Mude para a sua cor
-
-No `index.html`, a parte **Deixe com a sua cor** cria o tema claro e o escuro a partir de uma cor
-só, sem perder a leitura. Copie o resultado para o fim do `rosalba.css`.
 
 ### Peça para a IA montar
 
@@ -76,14 +87,30 @@ Feita para o Chrome, o Edge, o Firefox e o Safari de meados de 2024 em diante. A
 
 ## English
 
-**Rosalba** is a **black and pink** interface component kit: 92 pieces and 56 icons, from
+**Rosalba** is an interface component kit **in any colour you like**: 92 pieces and 56 icons, from
 buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is nothing to install.
 
+- 🎨 **In your colour:** pick a colour and the editor builds the whole theme. Black and pink is just the default
 - 🩷 **Complete:** forms, cards, navigation, dialogs, charts, shop and pieces for AI chats and agents
-- 🌗 **Dark and light:** both themes are ready, and an editor builds a whole theme from one colour
+- 🌗 **Dark and light:** every colour comes in both versions, and the page can follow each person's device
 - 🤖 **With an AI guide:** teach Claude to build pages with the kit
 - ♿ **For everyone:** made for keyboards and screen readers, with contrast checked in both themes
 - 🌎 **In English and in Portuguese**
+
+### You choose the colour
+
+<img src="docs/colours.webp" width="100%" alt="The same portfolio page in five colours: pink, which is the default, mint, sky, gold and lavender.">
+
+The same page, with only the colour changed. To use yours:
+
+1. Open `index.html` and go to **Give it your colour**.
+2. Pick a colour. The light and dark themes come out ready, with the contrast already adjusted.
+3. Click **Copy theme** and paste it at the end of `rosalba.css`.
+
+Your photos, the charts and the notices (success, warning, error) keep their own colours; in the picture above,
+the photo of David was tinted to match. Happy with black and pink? Just leave it.
+
+### Example pages
 
 <img src="docs/pages.webp" width="100%" alt="Four example pages made with Rosalba: portfolio, shop, dashboard and agent chat.">
 
@@ -107,11 +134,6 @@ buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is nothing t
 3. Download the project, open `index.html` in your browser, pick a piece and click **Copy HTML**.
 
 The theme can be `dark`, `light` or `auto`, which follows each person's device.
-
-### Make it your colour
-
-In `index.html`, the **Give it your colour** section builds the light and dark themes from a single
-colour and keeps the text readable. Copy the result to the end of `rosalba.css`.
 
 ### Have an AI build it
 

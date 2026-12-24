@@ -2,8 +2,11 @@
 
 *Versão em português: [TUTORIAL.md](TUTORIAL.md)*
 
-In about 30 minutes you go from nothing to a page of your own, in black and pink or any colour you
-like, ready to put online. No coding needed: you copy, paste and change the words.
+In about 30 minutes you go from nothing to a page of your own, **in any colour you like**, ready to put
+online. No coding needed: you copy, paste and change the words.
+
+> The kit comes in black and pink, but that is just the default. In [Step 5](#step-5-make-it-your-colour)
+> you switch to your colour, and the whole page changes with it.
 
 ---
 
@@ -40,6 +43,7 @@ like, ready to put online. No coding needed: you copy, paste and change the word
 
 Double-click the `index.html` file. The kit's site opens in your browser, straight from the folder.
 
+- Right at the top, click a colour in the palette and watch the whole site change.
 - Press **Ctrl + K** to look for a piece by name.
 - Play with the pieces: the buttons, menus and charts work right there.
 - At the top, switch the theme (sun and moon) and the language (PT and EN). Copied code comes in the chosen language.
@@ -100,7 +104,10 @@ Three things to watch:
 3. Click **Copy theme**.
 4. Open `rosalba.css` in your editor, go to the last line, paste and save.
 
-The text stays easy to read, because the editor adjusts the colour until the contrast is good.
+The text stays easy to read, because the editor adjusts the colour until the contrast is good. Your photos,
+the charts and the notices (success, warning, error) keep their own colours.
+
+Happy with black and pink? Then skip this step.
 
 ## Step 6: put it online
 

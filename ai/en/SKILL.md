@@ -1,6 +1,6 @@
 ---
 name: rosalba
-description: Builds pages and screens with Rosalba, the black and pink component kit in plain HTML, CSS and JavaScript. Use it when someone asks for a website, page, dashboard, form or chat screen made with Rosalba, or when the project already has a rosalba.css file.
+description: Builds pages and screens with Rosalba, a component kit in plain HTML, CSS and JavaScript that takes any colour the person wants (black and pink by default). Use it when someone asks for a website, page, dashboard, form or chat screen made with Rosalba, or when the project already has a rosalba.css file.
 ---
 
 # Rosalba
@@ -9,7 +9,7 @@ Rosalba has 92 components in `rosalba.css` and `rosalba.js`, with no dependencie
 
 ## How to work
 
-1. Understand what the page is for and what its main action is.
+1. Understand what the page is for, what its main action is and what colour the person or brand uses.
 2. Pick the pieces in `components.md`. Read a piece's snippet before using it: do not make up classes that are not there.
 3. Build the page with real copy about the person's subject. No "lorem ipsum".
 4. Write your own CSS only for the page's arrangement (columns, spacing), always with the kit's variables.
@@ -38,10 +38,34 @@ Rosalba has 92 components in `rosalba.css` and `rosalba.js`, with no dependencie
 
 `rosalba.css` looks for its typefaces in the `fonts/` folder beside it. `data-theme` can be `dark`, `light` or `auto`.
 
+## The page's colour
+
+Black and pink is just the kit's default. Use the colour the person asked for, or their brand's. If they did not say, ask once; with no answer, keep the default.
+
+To change it, set the variables in `:root`, at the end of `rosalba.css` or in a CSS file loaded after it, with `light-dark(light, dark)`. Do not change the pieces' own rules. This is the mint theme:
+
+```css
+:root {
+  --ro-bg: light-dark(#f1faf6, #09170d);
+  --ro-surface: light-dark(#ffffff, #0e2111);
+  --ro-surface-2: light-dark(#def4ea, #112c17);
+  --ro-text: light-dark(#0a2415, #eef9f5);
+  --ro-muted: light-dark(#4b6b59, #a4bbad);
+  --ro-line: light-dark(#bde1d1, #234229);
+  --ro-line-strong: light-dark(#5d927a, #5b8269);
+  --ro-accent: light-dark(#06785f, #50c2a2);
+  --ro-accent-hover: light-dark(#00614d, #7dd1b7);
+  --ro-on-accent: light-dark(#ffffff, #0a2415);
+}
+```
+
+- With the project folder, build the whole theme from one colour: `node -e "const T = require('./site/theme.js'); console.log(T.css(T.make({ hex: '#3fb394' })))"`.
+- Without it, follow the example above and check the contrast in both themes: 4.5 to 1 for `--ro-text`, `--ro-muted` and `--ro-accent` on the backgrounds, and for `--ro-on-accent` on `--ro-accent`.
+- Photos, chart colours and state colours (success, warning, error) stay the same.
+
 ## Visual rules
 
 - **Colours:** only through variables, such as `var(--ro-accent)`. The main ones are `--ro-bg`, `--ro-surface`, `--ro-surface-2`, `--ro-text`, `--ro-muted`, `--ro-accent`, `--ro-on-accent`, `--ro-line` and `--ro-line-strong`. For states: `--ro-ok`, `--ro-warn`, `--ro-bad`, `--ro-info`.
-- **A new theme:** change the variables in `:root`, with `light-dark(light, dark)`. Do not change the pieces' own rules.
 - **One primary button per screen** (`ro-btn-primary`). The others are `ro-btn`, `ro-btn-soft` or `ro-btn-ghost`.
 - **The double line** (`ro-card-framed`) marks one thing only: the recommended plan, the featured item.
 - **Type:** `ro-display` only for the page title, `ro-title` for sections, `ro-heading` for cards. Everything else uses the body typeface.
