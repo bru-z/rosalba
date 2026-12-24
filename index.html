@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosalba: componentes em preto e rosa</title>
+<meta name="claude:search" content="Rosalba, a component kit in black and pink. A catalog of ready-made interface pieces in plain HTML, CSS and JavaScript, in Portuguese and English: buttons, forms, cards, charts, dialogs and AI chat. Try each one, copy its code, change the colour of the whole kit, see full example pages and copy a guide that teaches an AI to use it.">
+<meta name="description" content="Componentes de interface em preto e rosa, em HTML, CSS e JavaScript puros. Black and pink interface components in plain HTML, CSS and JavaScript.">
+<link rel="icon" href="site/icon.svg">
+<link rel="stylesheet" href="rosalba.css">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body class="ro">
+<a class="s-skip ro-btn ro-btn-primary" href="#componentes" data-en="Skip to the components">Ir para os componentes</a>
+
+<header class="s-top">
+  <a class="ro-brand" href="#inicio">Rosalba <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+  <button class="ro-btn ro-btn-sm s-search" data-ro-open="#busca-site"><i class="ro-i ro-i-search" aria-hidden="true"></i> <span data-en="Find a piece">Buscar uma peça</span> <kbd class="ro-kbd" aria-hidden="true">Ctrl K</kbd></button>
+  <div class="s-top-end">
+    <div class="ro-segmented s-lang" role="radiogroup" aria-label="Idioma / Language">
+      <label><input type="radio" name="lang" value="pt-BR" aria-label="Português"> PT</label>
+      <label><input type="radio" name="lang" value="en" aria-label="English"> EN</label>
+    </div>
+    <button class="ro-btn ro-btn-icon ro-btn-ghost" data-ro-theme aria-label="Trocar o tema" data-en-label="Switch theme"><i class="ro-i ro-i-sun s-sun"></i><i class="ro-i ro-i-moon s-moon"></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="s-hero" id="inicio">
+    <div class="s-hero-text">
+      <h1 class="ro-display" data-en="Black and pink pieces, ready to copy">Peças em preto e rosa, prontas para copiar</h1>
+      <p class="ro-lead"><span data-en="{c} components and {i} icons, from buttons to AI chat. Plain HTML, CSS and JavaScript, with nothing to install.">{c} componentes e {i} ícones, do botão ao chat de IA. HTML, CSS e JavaScript puros, sem nada para instalar.</span></p>
+      <div class="ro-row">
+        <a class="ro-btn ro-btn-primary ro-btn-lg" href="#componentes" data-en="Browse the components">Ver os componentes</a>
+        <a class="ro-btn ro-btn-lg" href="#usar" data-en="How to use">Como usar</a>
+      </div>
+    </div>
+    <div class="s-art">
+      <figure class="ro-arch"><img src="site/davi.webp" width="656" height="820" alt="Busto do Davi de Michelangelo em tons de rosa" data-en-alt="Bust of Michelangelo's David in pink tones"></figure>
+      <div class="s-float s-f-msg ro-msg ro-msg-me" data-en="Can you build me a website?">Você faz um site para mim?</div>
+      <div class="s-float s-f-think ro-card"><span class="ro-thinking" data-en="Choosing the colours">Escolhendo as cores</span></div>
+      <div class="s-float s-f-switch ro-card"><label class="ro-switch"><input type="checkbox" role="switch" id="noite"> <span data-en="Night mode">Modo noite</span></label></div>
+      <div class="s-float s-f-rate ro-card">
+        <fieldset class="ro-rating"><legend class="ro-sr" data-en="Rate this statue">Nota para a estátua</legend>
+          <label><input type="radio" name="davi" aria-label="1"><i class="ro-i ro-i-heart"></i></label>
+          <label><input type="radio" name="davi" aria-label="2"><i class="ro-i ro-i-heart"></i></label>
+          <label><input type="radio" name="davi" aria-label="3"><i class="ro-i ro-i-heart"></i></label>
+          <label><input type="radio" name="davi" aria-label="4" checked><i class="ro-i ro-i-heart"></i></label>
+          <label><input type="radio" name="davi" aria-label="5"><i class="ro-i ro-i-heart"></i></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-use" id="usar">
+    <div>
+      <h2 class="ro-title" data-en="Three lines and it works">Três linhas e já funciona</h2>
+      <p class="ro-text ro-muted" data-en="Put the two files and the fonts folder next to your page, add these lines and copy the pieces you want. The theme can be dark, light or auto, which follows each person's device.">Coloque os dois arquivos e a pasta de fontes ao lado da sua página, adicione estas linhas e copie as peças que quiser. O tema pode ser dark (escuro), light (claro) ou auto, que segue o aparelho de cada pessoa.</p>
+    </div>
+    <figure class="ro-code">
+      <figcaption>index.html <button class="ro-btn ro-btn-ghost ro-btn-sm ro-btn-icon" data-ro-copy aria-label="Copiar código" data-en-label="Copy code"><i class="ro-i ro-i-copy"></i></button></figcaption>
+      <pre><code data-lang="html">&lt;html data-theme="dark"&gt;
+&lt;link rel="stylesheet" href="rosalba.css"&gt;
+&lt;script src="rosalba.js" defer&gt;&lt;/script&gt;</code></pre>
+    </figure>
+  </section>
+
+  <section class="s-examples" id="exemplos">
+    <div class="s-examples-head">
+      <h2 class="ro-title" data-en="Full pages, made only with these pieces">Páginas inteiras, feitas só com estas peças</h2>
+      <div class="ro-row">
+        <div class="ro-chips s-pages" id="ex-pages" role="group" aria-label="Exemplos" data-en-label="Examples"></div>
+        <div class="ro-segmented s-device" id="ex-size" role="radiogroup" aria-label="Tamanho da tela" data-en-label="Screen size">
+          <label><input type="radio" name="size" value="full" checked> <span data-en="Computer">Computador</span></label>
+          <label><input type="radio" name="size" value="phone"> <span data-en="Phone">Celular</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="s-stage" id="stage"><iframe id="ex-frame" title="Exemplo" data-en-title="Example"></iframe></div>
+    <p class="ro-row s-stage-note"><span class="ro-muted" id="ex-note"></span> <a class="ro-link" id="ex-open" data-en="Open on its own page">Abrir em uma página só</a></p>
+  </section>
+
+  <section class="s-theme" id="tema">
+    <div class="s-theme-form">
+      <div>
+        <h2 class="ro-title" data-en="Give it your colour">Deixe com a sua cor</h2>
+        <p class="ro-text ro-muted" data-en="Pick a colour and this whole site changes with it. The light and dark versions are worked out together, and the text always stays easy to read.">Escolha uma cor e este site inteiro muda junto. As versões clara e escura saem prontas, e o texto continua fácil de ler.</p>
+      </div>
+      <fieldset class="ro-swatches" id="t-cores"><legend data-en="Colour">Cor</legend></fieldset>
+      <label class="ro-switch"><input type="checkbox" role="switch" id="t-fundo" checked> <span data-en="Tint the background too">Tingir o fundo também</span></label>
+      <div class="ro-field">
+        <div class="ro-row ro-row-between"><label class="ro-label" for="t-cantos" data-en="Rounded corners">Cantos arredondados</label><output for="t-cantos" data-suffix=" px">12 px</output></div>
+        <input class="ro-slider" id="t-cantos" type="range" min="0" max="22" value="12">
+      </div>
+      <div class="ro-field">
+        <label for="t-letra" data-en="Typeface for titles">Letra dos títulos</label>
+        <div class="ro-select"><select class="ro-input" id="t-letra">
+          <option value="bodoni" data-en="Bodoni, italic">Bodoni, em itálico</option>
+          <option value="sans" data-en="Instrument Sans, upright">Instrument Sans, reta</option>
+          <option value="mono" data-en="JetBrains Mono, like code">JetBrains Mono, como código</option>
+        </select></div>
+      </div>
+    </div>
+    <div class="s-theme-out">
+      <div class="ro-card s-theme-card">
+        <div class="ro-row"><span class="ro-avatar ro-avatar-arch"><img src="site/davi-rosto.webp" alt=""></span>
+          <div><h3 class="ro-heading" data-en="How it looks">Como fica</h3><span class="ro-badge ro-badge-solid" data-en="New">Novo</span> <span class="ro-badge" data-en="Draft">Rascunho</span></div></div>
+        <progress class="ro-progress" value="64" max="100" aria-label="Exemplo" data-en-label="Example">64%</progress>
+        <div class="ro-row"><button class="ro-btn ro-btn-primary" data-en="Primary">Principal</button><button class="ro-btn" data-en="Secondary">Secundário</button><span class="ro-link" data-en="A link">Um link</span></div>
+      </div>
+      <figure class="ro-code"><figcaption>theme.css</figcaption><pre><code id="t-css" data-lang="css"></code></pre></figure>
+      <div class="ro-row"><button class="ro-btn ro-btn-primary" id="t-copiar"><i class="ro-i ro-i-copy" aria-hidden="true"></i> <span data-en="Copy theme">Copiar o tema</span></button><button class="ro-btn ro-btn-ghost" id="t-voltar"><i class="ro-i ro-i-refresh" aria-hidden="true"></i> <span data-en="Back to the original">Voltar ao original</span></button></div>
+      <p class="ro-small ro-muted" data-en="Paste it at the end of rosalba.css. Chart colours stay the same, because they were tested together for colour blindness.">Cole no fim do rosalba.css. As cores dos gráficos não mudam, porque foram testadas juntas para daltonismo.</p>
+    </div>
+  </section>
+
+  <section class="s-ai" id="ia-guia">
+    <div class="s-ai-text">
+      <h2 class="ro-title" data-en="Have an AI build it">Peça para a IA montar</h2>
+      <p class="ro-text ro-muted" data-en="The kit comes with a guide that teaches an AI how to use it: every piece, the visual rules and a list to check at the end. Copy the guide, paste it into a chat with Claude and ask for the page you want.">O kit vem com um guia que ensina a IA a usar tudo: cada peça, as regras do visual e uma lista para conferir no final. Copie o guia, cole em uma conversa com o Claude e peça a página que você quer.</p>
+      <div class="ro-row"><button class="ro-btn ro-btn-primary" id="guia"><i class="ro-i ro-i-spark" aria-hidden="true"></i> <span data-en="Copy the full guide">Copiar o guia completo</span></button></div>
+      <p class="ro-small ro-muted" data-en="It is a long text, about 30 pages. If you use Claude skills or Claude Code, take the ai/en folder from the project instead.">É um texto longo, de umas 30 páginas. Se você usa skills do Claude ou o Claude Code, pegue a pasta ai/pt do projeto.</p>
+    </div>
+    <ol class="ro-chat s-ai-chat">
+      <li class="ro-msg ro-msg-me" data-en="Use the Rosalba guide to build a page for my flower shop, with a catalogue and an order form.">Use o guia da Rosalba para criar a página da minha floricultura, com catálogo e formulário de encomenda.</li>
+      <li class="ro-msg">
+        <span class="ro-avatar ro-avatar-sm" aria-hidden="true"><i class="ro-i ro-i-spark"></i></span>
+        <div class="ro-msg-body ro-stack">
+          <div class="ro-tools">
+            <div class="ro-tool"><div class="s-step"><i class="ro-i ro-i-book" aria-hidden="true"></i> <span data-en="Read the guide">Leu o guia</span> <span class="ro-badge ro-badge-ok" data-en="Done">Pronto</span></div></div>
+            <div class="ro-tool"><div class="s-step"><i class="ro-i ro-i-code" aria-hidden="true"></i> <span data-en="Put the page together">Montou a página</span> <span class="ro-badge ro-badge-ok" data-en="Done">Pronto</span></div></div>
+          </div>
+          <p class="ro-muted ro-small" data-en="An illustration of how the chat goes.">Ilustração de como fica a conversa.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="s-body" id="componentes">
+    <nav class="s-nav" aria-label="Componentes" data-en-label="Components" id="nav"></nav>
+    <div id="catalog"></div>
+  </div>
+</main>
+
+<footer class="s-foot">
+  <div class="ro-divider" role="separator"><i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></div>
+  <p class="ro-text" data-en="The name honours Rosalba Carriera, the Venetian painter who turned pastel portraits into an art of their own in the 18th century.">O nome é uma homenagem a Rosalba Carriera, a pintora veneziana que fez dos retratos em pastel uma arte própria no século 18.</p>
+  <p class="ro-text ro-small ro-muted"><span data-en="Names, numbers and texts in the pieces are made up. Made by">Os nomes, números e textos das peças são inventados. Feito por</span> <a class="ro-link" href="https://github.com/bru-z">Bru Z.</a> <span data-en="with Claude. The bust is a render of the 3D scan that SMK, the National Gallery of Denmark, released to the public domain.">com o Claude. O busto é uma imagem do escaneamento 3D que o SMK, a Galeria Nacional da Dinamarca, colocou em domínio público.</span></p>
+</footer>
+
+<dialog class="ro-command" id="busca-site" data-ro-hotkey="k" aria-label="Buscar uma peça" data-en-label="Find a piece">
+  <div class="ro-command-search"><i class="ro-i ro-i-search" aria-hidden="true"></i><input placeholder="Botão, gráfico, chat…" data-en-placeholder="Button, chart, chat…" aria-label="Buscar uma peça" data-en-label="Find a piece"></div>
+  <div class="ro-command-list" id="busca-lista"></div>
+</dialog>
+
+<script src="site/catalog.js"></script>
+<script src="rosalba.js"></script>
+<script src="site/theme.js"></script>
+<script src="site/site.js"></script>
+</body>
+</html>
