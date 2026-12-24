@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="{{pt-BR|en}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Flora, estúdio de sites|Flora, a website studio}}</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: center; gap: 3rem; padding-block: 3.5rem 4.5rem; }
+  .hero .ro-arch { margin-inline: auto; background: linear-gradient(light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), color-mix(in oklab, var(--ro-accent) 32%, var(--ro-surface-2))), var(--ro-surface-2)); }
+  .part { padding-block: 4rem; }
+  .part > .ro-title { margin-bottom: 2rem; }
+  .prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.25rem; }
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; }
+</style>
+</head>
+<body class="ro">
+<header class="ro-navbar">
+  <div class="ro-navbar-in">
+    <a class="ro-brand" href="#">Flora <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+    <button class="ro-btn ro-btn-icon ro-btn-ghost ro-navbar-toggle" aria-expanded="false" aria-label="Menu"><i class="ro-i ro-i-menu"></i></button>
+    <nav class="ro-navbar-links" aria-label="{{Principal|Main}}">
+      <a href="#fazemos">{{O que fazemos|What we do}}</a>
+      <a href="#precos">{{Preços|Pricing}}</a>
+      <a href="#duvidas">{{Dúvidas|FAQ}}</a>
+      <a class="ro-btn ro-btn-primary ro-btn-sm" href="#contato">{{Pedir orçamento|Get a quote}}</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ro-container">
+  <section class="hero">
+    <div class="ro-stack" style="--gap: 1.5rem">
+      <h1 class="ro-display">{{Seu ateliê merece uma vitrine à altura|Your studio deserves a window to match}}</h1>
+      <p class="ro-lead">{{Desenhamos e construímos sites para quem trabalha com arte, moda e artesanato. Prontos em quatro semanas.|We design and build websites for people in art, fashion and craft. Ready in four weeks.}}</p>
+      <div class="ro-row">
+        <a class="ro-btn ro-btn-primary ro-btn-lg" href="#contato">{{Pedir orçamento|Get a quote}}</a>
+        <a class="ro-btn ro-btn-lg" href="#precos">{{Ver preços|See pricing}}</a>
+      </div>
+    </div>
+    <figure class="ro-arch"><img src="../../site/davi.webp" alt="{{Busto do Davi de Michelangelo em tons de rosa|Bust of Michelangelo's David in pink tones}}"></figure>
+  </section>
+
+  <div class="ro-divider" role="separator"><i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></div>
+
+  <section class="part" id="fazemos">
+    <h2 class="ro-title">{{Da primeira conversa ao site no ar|From the first chat to launch}}</h2>
+    <ol class="ro-steps">
+      <li data-done>{{Conversa|Chat}}</li>
+      <li data-done>{{Desenho|Design}}</li>
+      <li aria-current="step">{{Construção|Build}}</li>
+      <li>{{No ar|Launch}}</li>
+    </ol>
+    <div class="ro-grid" style="margin-top: 2.5rem; --gap: 2rem">
+      <div><h3 class="ro-heading">{{Loja|Shop}}</h3><p class="ro-muted">{{Suas peças, com pagamento e frete calculado.|Your pieces, with payment and shipping worked out.}}</p></div>
+      <div><h3 class="ro-heading">{{Agenda|Calendar}}</h3><p class="ro-muted">{{Quem visita marca o horário sem trocar mensagens.|Visitors book a time without swapping messages.}}</p></div>
+      <div><h3 class="ro-heading">{{Atendimento com IA|AI assistant}}</h3><p class="ro-muted">{{Responde dúvidas simples e chama você nas outras.|Answers simple questions and calls you for the rest.}}</p></div>
+    </div>
+  </section>
+
+  <section class="part" id="precos">
+    <h2 class="ro-title">{{Dois jeitos de começar|Two ways to start}}</h2>
+    <div class="prices">
+      <div class="ro-card">
+        <h3 class="ro-heading">{{Vitrine|Window}}</h3>
+        <p class="ro-price"><strong>{{R$ 1.900|$390}}</strong><span>{{uma vez|one time}}</span></p>
+        <ul class="ro-ticks"><li>{{Até 5 páginas|Up to 5 pages}}</li><li>{{Português e inglês|Portuguese and English}}</li><li data-off>{{Loja e agenda|Shop and calendar}}</li></ul>
+        <div class="ro-card-foot"><a class="ro-btn ro-btn-block" href="#contato">{{Quero a Vitrine|Choose Window}}</a></div>
+      </div>
+      <div class="ro-card ro-card-framed">
+        <h3 class="ro-heading">{{Ateliê|Studio}} <span class="ro-badge ro-badge-solid" style="vertical-align: middle">{{Mais escolhido|Most chosen}}</span></h3>
+        <p class="ro-price"><strong>{{R$ 3.400|$690}}</strong><span>{{uma vez|one time}}</span></p>
+        <ul class="ro-ticks"><li>{{Páginas sem limite|Unlimited pages}}</li><li>{{Português e inglês|Portuguese and English}}</li><li>{{Loja e agenda|Shop and calendar}}</li></ul>
+        <div class="ro-card-foot"><a class="ro-btn ro-btn-primary ro-btn-block" href="#contato">{{Quero o Ateliê|Choose Studio}}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="duvidas">
+    <h2 class="ro-title">{{Dúvidas comuns|Common questions}}</h2>
+    <div class="ro-accordion">
+      <details name="faq" open><summary>{{Consigo mudar os textos depois?|Can I change the text later?}}</summary><p>{{Sim. Entregamos com um guia curto e uma chamada para tirar dúvidas.|Yes. You get a short guide and a call to walk you through it.}}</p></details>
+      <details name="faq"><summary>{{E se eu não tiver fotos boas?|What if I don't have good photos?}}</summary><p>{{Mandamos uma lista do que fotografar com o celular e tratamos as imagens.|We send a list of what to shoot on your phone and edit the pictures for you.}}</p></details>
+      <details name="faq"><summary>{{O domínio está incluído?|Is the domain included?}}</summary><p>{{O primeiro ano está. Depois a renovação fica no seu nome.|The first year is. After that, renewal is in your name.}}</p></details>
+    </div>
+  </section>
+
+  <section class="part contact" id="contato">
+    <div>
+      <h2 class="ro-title">{{Conte sobre o seu ateliê|Tell us about your studio}}</h2>
+      <p class="ro-lead" style="margin-top: 1rem">{{Respondemos em até dois dias úteis, com um valor fechado.|We reply within two working days, with a fixed price.}}</p>
+    </div>
+    <form class="ro-stack" data-ro-validate novalidate id="form">
+      <div class="ro-field"><label for="nome">{{Seu nome|Your name}}</label><input class="ro-input" id="nome" autocomplete="name" required><p class="ro-error">{{Escreva seu nome.|Enter your name.}}</p></div>
+      <div class="ro-field"><label for="email">E-mail</label><input class="ro-input" id="email" type="email" autocomplete="email" required><p class="ro-error">{{Escreva um e-mail completo, como nome@site.com.|Enter a full email address, like name@site.com.}}</p></div>
+      <div class="ro-field"><label for="msg">{{O que você faz?|What do you make?}}</label><textarea class="ro-input" id="msg" maxlength="400"></textarea><span class="ro-counter" aria-hidden="true"></span></div>
+      <button class="ro-btn ro-btn-primary">{{Pedir orçamento|Get a quote}}</button>
+    </form>
+  </section>
+</main>
+
+<footer class="ro-footer">
+  <div class="ro-footer-in ro-container">
+    <div><a class="ro-brand" href="#">Flora</a><p>{{Estúdio inventado para mostrar os componentes.|A made-up studio to show the components.}}</p></div>
+    <ul><li>{{Estúdio|Studio}}</li><li><a href="#fazemos">{{O que fazemos|What we do}}</a></li><li><a href="#precos">{{Preços|Pricing}}</a></li></ul>
+    <ul><li>{{Ajuda|Help}}</li><li><a href="#duvidas">{{Dúvidas|FAQ}}</a></li><li><a href="#contato">{{Contato|Contact}}</a></li></ul>
+  </div>
+</footer>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  document.querySelector('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.reset();
+    Rosalba.toast({ title: '{{Pedido recebido|Request received}}', text: '{{É só um exemplo: nada foi enviado.|This is an example: nothing was sent.}}', type: 'ok' });
+  });
+</script>
+</body>
+</html>

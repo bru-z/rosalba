@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="{{pt-BR|en}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Conversa com um agente|Chat with an agent}}</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .app { display: grid; grid-template-columns: 16rem minmax(0, 1fr); height: 100dvh; }
+  .app > aside { display: flex; flex-direction: column; border-right: 1px solid var(--ro-line); background: var(--ro-surface); overflow-y: auto; }
+  .app > aside > .ro-meter { margin: auto 1.5rem 1.5rem; }
+  .talk { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+  .talk > header { display: flex; align-items: center; gap: .9rem; padding: .75rem 1.5rem; border-bottom: 1px solid var(--ro-line); }
+  .talk > header h1 { margin: 0; font-size: 1rem; line-height: 1.3; }
+  .scroll { padding: 1.75rem 1.5rem; overflow-y: auto; }
+  .scroll > ol, .talk > footer > * { max-width: 46rem; margin-inline: auto; }
+  .talk > footer { padding: .5rem 1.5rem 1.25rem; }
+  .talk > footer > p { margin-block: .6rem 0; text-align: center; }
+  @media (max-width: 52rem) { .app { grid-template-columns: minmax(0, 1fr); } .app > aside { display: none; } .scroll, .talk > footer, .talk > header { padding-inline: 1rem; } }
+</style>
+</head>
+<body class="ro">
+<div class="app">
+  <aside>
+    <nav class="ro-sidebar" aria-label="{{Conversas|Chats}}">
+      <a class="ro-brand" href="#">Flora <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+      <button class="ro-btn ro-btn-soft" type="button" id="nova"><i class="ro-i ro-i-plus" aria-hidden="true"></i> {{Nova conversa|New chat}}</button>
+      <p class="ro-sidebar-label">{{Hoje|Today}}</p>
+      <a href="#" aria-current="page">{{Convite da exposição|Exhibition invite}}</a>
+      <a href="#">{{Legendas das fotos|Photo captions}}</a>
+      <p class="ro-sidebar-label">{{Ontem|Yesterday}}</p>
+      <a href="#">{{Roteiro em Florença|Florence itinerary}}</a>
+    </nav>
+    <div class="ro-meter"><div><span id="uso">{{Uso do dia|Daily use}}</span> <b>38%</b></div><progress class="ro-progress" value="38" max="100" aria-labelledby="uso">38%</progress></div>
+  </aside>
+
+  <main class="talk">
+    <header>
+      <span class="ro-avatar" data-status="online" aria-hidden="true"><i class="ro-i ro-i-spark"></i></span>
+      <div><h1>{{Curadora|Curator}}</h1><small class="ro-muted">{{Escreve, pesquisa e envia convites|Writes, researches and sends invites}}</small></div>
+    </header>
+
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="{{Mensagens|Messages}}">
+      <ol class="ro-chat" id="chat">
+        <li class="ro-msg ro-msg-me">{{Escreve o convite da exposição e manda para a lista?|Can you write the exhibition invite and send it to the list?}}</li>
+        <li class="ro-msg">
+          <span class="ro-avatar ro-avatar-sm" aria-hidden="true">C</span>
+          <div class="ro-msg-body ro-stack">
+            <div class="ro-tools">
+              <details class="ro-tool"><summary><i class="ro-i ro-i-file" aria-hidden="true"></i> {{Leu o texto da exposição|Read the exhibition text}} <span class="ro-badge ro-badge-ok">{{Pronto|Done}}</span></summary><div>{{12 obras, abertura em 14 de março, às 19h.|12 works, opening on 14 March at 7 pm.}}</div></details>
+              <details class="ro-tool"><summary><i class="ro-i ro-i-database" aria-hidden="true"></i> {{Abriu a lista de convidados|Opened the guest list}} <span class="ro-badge ro-badge-ok">{{Pronto|Done}}</span></summary><div>{{48 pessoas. Duas saíram da lista na semana passada e ficaram de fora.|48 people. Two left the list last week and were skipped.}}</div></details>
+            </div>
+            <p>{{O convite ficou assim:|Here is the invite:}}</p>
+            <div class="ro-card"><h2 class="ro-heading">{{Pedra e pele|Stone and skin}}</h2><p>{{Doze esculturas para ver de perto. Abertura em 14 de março, às 19h, com a artista.|Twelve sculptures to see up close. Opening on 14 March at 7 pm, with the artist.}}</p></div>
+            <section class="ro-card ro-approval" id="pedido" aria-labelledby="pedido-titulo">
+              <header id="pedido-titulo"><i class="ro-i ro-i-lock" aria-hidden="true"></i> {{Posso enviar para 48 pessoas?|Can I send it to 48 people?}}</header>
+              <div class="ro-row"><button class="ro-btn ro-btn-primary" id="sim">{{Enviar agora|Send now}}</button><button class="ro-btn" id="nao">{{Não enviar|Don't send}}</button></div>
+            </section>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <footer>
+      <form class="ro-composer" id="escrever">
+        <textarea rows="1" placeholder="{{Escreva uma mensagem|Write a message}}" aria-label="{{Mensagem|Message}}"></textarea>
+        <div class="ro-composer-bar">
+          <button class="ro-btn ro-btn-ghost ro-btn-icon" type="button" aria-label="{{Anexar arquivo|Attach a file}}"><i class="ro-i ro-i-plus"></i></button>
+          <button class="ro-btn ro-btn-primary ro-btn-icon" aria-label="{{Enviar|Send}}"><i class="ro-i ro-i-send"></i></button>
+        </div>
+      </form>
+      <p class="ro-small ro-muted">{{Conversa de exemplo, sem IA de verdade por trás.|A sample chat, with no real AI behind it.}}</p>
+    </footer>
+  </main>
+</div>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  const chat = document.querySelector('#chat'), scroll = document.querySelector('#scroll');
+  const add = (html, text) => {
+    const li = document.createElement('li');
+    li.className = 'ro-msg';
+    li.innerHTML = html;
+    if (text) li.querySelector('p, span:last-child').textContent = text;
+    chat.append(li);
+    scroll.scrollTop = scroll.scrollHeight;
+    return li;
+  };
+  const reply = text => {
+    const wait = add('<span class="ro-avatar ro-avatar-sm" aria-hidden="true">C</span><span class="ro-thinking" role="status">{{Pensando|Thinking}}</span>');
+    setTimeout(() => { wait.remove(); add('<span class="ro-avatar ro-avatar-sm" aria-hidden="true">C</span><div class="ro-msg-body"><p></p></div>', text); }, 1400);
+  };
+  // {{Aqui você chamaria a sua IA|This is where you would call your AI}}
+  document.querySelector('#escrever').addEventListener('ro:send', e => {
+    const li = document.createElement('li');
+    li.className = 'ro-msg ro-msg-me';
+    li.textContent = e.detail;
+    chat.append(li);
+    reply('{{Este é um exemplo, então respondo sempre a mesma coisa. Ligue a sua IA no evento ro:send.|This is an example, so I always say the same thing. Connect your AI to the ro:send event.}}');
+  });
+  const answer = (badge, kind, text) => {
+    document.querySelector('#pedido .ro-row').innerHTML = `<span class="ro-badge ro-badge-${kind}">${badge}</span>`;
+    reply(text);
+  };
+  document.querySelector('#sim').onclick = () => answer('{{Aprovado|Approved}}', 'ok', '{{Pronto. Os 48 convites saíram.|Done. All 48 invites are out.}}');
+  document.querySelector('#nao').onclick = () => answer('{{Não enviado|Not sent}}', 'warn', '{{Certo, não enviei. O texto fica guardado aqui.|Okay, I didn’t send it. The text stays here.}}');
+  document.querySelector('#nova').onclick = () => { chat.replaceChildren(); reply('{{Oi! Sobre o que vamos conversar?|Hi! What shall we talk about?}}'); };
+</script>
+</body>
+</html>

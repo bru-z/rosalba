@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{pt-BR|en}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Configurações|Settings}}</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .page { width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding-block: 2.5rem 4rem; }
+  .block { padding-block: 1.75rem; border-bottom: 1px solid var(--ro-line); }
+  .block:last-child { border: 0; }
+  .block > h2 { margin: 0 0 1rem; font-size: 1.125rem; }
+</style>
+</head>
+<body class="ro">
+<header class="ro-navbar"><div class="ro-navbar-in"><a class="ro-brand" href="#">Flora <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a><button class="ro-btn ro-btn-ghost ro-btn-sm" popovertarget="conta" style="margin-inline-start: auto"><span class="ro-avatar ro-avatar-sm">L</span> Lia <i class="ro-i ro-i-down" aria-hidden="true"></i></button></div></header>
+<div class="ro-menu" id="conta" popover><button><i class="ro-i ro-i-user" aria-hidden="true"></i> {{Ver perfil|View profile}}</button><hr><button><i class="ro-i ro-i-logout" aria-hidden="true"></i> {{Sair|Sign out}}</button></div>
+
+<main class="page">
+  <h1 class="ro-title" style="margin-bottom: 1.5rem">{{Configurações|Settings}}</h1>
+  <div data-ro-tabs>
+    <div class="ro-tabs-list" role="tablist" aria-label="{{Configurações|Settings}}">
+      <button role="tab" aria-selected="true">{{Perfil|Profile}}</button>
+      <button role="tab">{{Aparência|Appearance}}</button>
+      <button role="tab">{{Avisos|Notifications}}</button>
+      <button role="tab">{{Conta|Account}}</button>
+    </div>
+
+    <div class="ro-tabs-panel" role="tabpanel">
+      <form id="perfil" data-ro-validate novalidate>
+        <div class="block ro-stack">
+          <div class="ro-row"><span class="ro-avatar ro-avatar-lg">L</span><div><button class="ro-btn ro-btn-sm" type="button">{{Trocar foto|Change photo}}</button><p class="ro-help" style="margin-top: .35rem">{{JPG ou PNG, até 5 MB.|JPG or PNG, up to 5 MB.}}</p></div></div>
+          <div class="ro-field"><label for="nome">{{Nome|Name}}</label><input class="ro-input" id="nome" value="Lia Campos" autocomplete="name" required><p class="ro-error">{{Escreva seu nome.|Enter your name.}}</p></div>
+          <div class="ro-field"><label for="bio">{{Apresentação|About you}}</label><textarea class="ro-input" id="bio" maxlength="160">{{Sites e agentes de IA para pequenos negócios.|Websites and AI agents for small businesses.}}</textarea><span class="ro-counter" aria-hidden="true"></span></div>
+          <div class="ro-field"><label for="cidade">{{Cidade|City}}</label><div class="ro-combo" data-ro-combo><input class="ro-input" id="cidade" list="cidades" value="São Paulo"><datalist id="cidades"><option value="Belo Horizonte"></option><option value="Curitiba"></option><option value="Lisboa"></option><option value="Recife"></option><option value="Rio de Janeiro"></option><option value="São Paulo"></option></datalist></div></div>
+        </div>
+        <div class="block"><button class="ro-btn ro-btn-primary">{{Salvar perfil|Save profile}}</button></div>
+      </form>
+    </div>
+
+    <div class="ro-tabs-panel" role="tabpanel" hidden>
+      <div class="block">
+        <h2 id="tema-nome">{{Tema|Theme}}</h2>
+        <div class="ro-choices" role="radiogroup" aria-labelledby="tema-nome" id="tema">
+          <label class="ro-choice"><input type="radio" name="tema" value="dark" checked><strong>{{Noite|Night}}</strong><span>{{Preto e rosa.|Black and pink.}}</span></label>
+          <label class="ro-choice"><input type="radio" name="tema" value="light"><strong>Blush</strong><span>{{Claro e rosado.|Light and rosy.}}</span></label>
+          <label class="ro-choice"><input type="radio" name="tema" value="auto"><strong>{{Automático|Automatic}}</strong><span>{{Segue o aparelho.|Follows your device.}}</span></label>
+        </div>
+      </div>
+      <div class="block"><div class="ro-field"><div class="ro-row ro-row-between"><label class="ro-label" for="letra">{{Tamanho da letra|Text size}}</label><output for="letra" data-suffix="%">100%</output></div><input class="ro-slider" id="letra" type="range" min="90" max="130" step="5" value="100"></div></div>
+    </div>
+
+    <div class="ro-tabs-panel" role="tabpanel" hidden>
+      <div class="block">
+        <h2>{{Por e-mail|By email}}</h2>
+        <label class="ro-switch ro-switch-end"><input type="checkbox" role="switch" checked> {{Pedidos novos|New orders}}</label>
+        <label class="ro-switch ro-switch-end"><input type="checkbox" role="switch" checked> {{Quando um agente pedir aprovação|When an agent needs approval}}</label>
+        <label class="ro-switch ro-switch-end"><input type="checkbox" role="switch"> {{Resumo da semana|Weekly summary}}</label>
+      </div>
+      <div class="block"><fieldset class="ro-field"><legend>{{Horário de silêncio|Quiet hours}}</legend>
+        <label class="ro-check"><input type="radio" name="silencio" checked> {{Das 20h às 8h|From 8 pm to 8 am}}</label>
+        <label class="ro-check"><input type="radio" name="silencio"> {{Só no fim de semana|Weekends only}}</label>
+        <label class="ro-check"><input type="radio" name="silencio"> {{Nunca|Never}}</label></fieldset></div>
+    </div>
+
+    <div class="ro-tabs-panel" role="tabpanel" hidden>
+      <div class="block ro-stack"><h2 style="margin: 0">{{Uso do plano|Plan usage}}</h2><div class="ro-meter"><div><span id="m1">{{Mensagens dos agentes|Agent messages}}</span> <b>{{1.206 de 2.000|1,206 of 2,000}}</b></div><progress class="ro-progress" value="60.3" max="100" aria-labelledby="m1">60%</progress></div></div>
+      <div class="block"><h2>{{Excluir a conta|Delete the account}}</h2><p class="ro-text ro-muted" style="margin-bottom: 1rem">{{Apaga seus projetos e conversas. Baixe o que quiser guardar antes.|Deletes your projects and chats. Download anything you want to keep first.}}</p><button class="ro-btn ro-btn-danger" id="excluir">{{Excluir minha conta|Delete my account}}</button></div>
+    </div>
+  </div>
+</main>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  const root = document.documentElement;
+  document.querySelector('#perfil').addEventListener('submit', e => { e.preventDefault(); Rosalba.toast({ title: '{{Perfil salvo|Profile saved}}', text: '{{Só nesta tela de exemplo.|Only on this example screen.}}', type: 'ok' }); });
+  const mark = () => { const r = document.querySelector(`[name=tema][value="${root.dataset.theme}"]`); if (r) r.checked = true; };
+  document.querySelector('#tema').addEventListener('change', e => { root.dataset.theme = e.target.value; });
+  new MutationObserver(mark).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  mark();
+  document.querySelector('#letra').addEventListener('input', e => { root.style.fontSize = `${e.target.value}%`; });
+  document.querySelector('#excluir').onclick = async () => {
+    const sim = await Rosalba.confirm({ title: '{{Excluir a conta da Lia?|Delete Lia’s account?}}', text: '{{Os 12 projetos somem para sempre.|All 12 projects will be gone for good.}}', yes: '{{Excluir conta|Delete account}}', danger: true });
+    if (sim) Rosalba.toast({ title: '{{É só um exemplo|This is only an example}}', text: '{{Nada foi excluído.|Nothing was deleted.}}', type: 'info' });
+  };
+</script>
+</body>
+</html>

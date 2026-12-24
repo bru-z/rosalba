@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{pt-BR|en}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{O mármore que ninguém queria|The marble nobody wanted}}</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  .cover { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 3rem; padding-top: 3rem; border-bottom: 1px solid var(--ro-line); }
+  .cover > div { padding-bottom: 3rem; }
+  .cover > img { display: block; width: 100%; max-height: 27rem; object-fit: contain; object-position: 50% 100%; }
+  .read { display: grid; grid-template-columns: 12rem minmax(0, 40rem); justify-content: center; gap: 4rem; padding-block: 3rem 4rem; }
+  .read nav { position: sticky; top: 2rem; align-self: start; font-size: .9375rem; }
+  .read nav a { display: block; padding: .35rem 0; color: var(--ro-muted); text-decoration: none; }
+  .read nav a:hover { color: var(--ro-accent); text-decoration: underline; }
+  .prose { font-size: 1.125rem; line-height: 1.7; }
+  .prose > h2 { margin: 2.75rem 0 .75rem; }
+  .prose > p { margin: 0 0 1.25rem; text-wrap: pretty; }
+  .prose > figure { margin: 2.5rem 0; }
+  .prose figcaption { margin-top: .75rem; font-size: .9375rem; color: var(--ro-muted); }
+  @media (max-width: 56rem) { .read, .cover { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .read nav { position: static; } .cover > div { padding-bottom: 0; } .cover > img { max-height: 20rem; } }
+</style>
+</head>
+<body class="ro">
+<main class="ro-container">
+  <progress class="ro-progress" id="lido" value="0" max="100" aria-label="{{Quanto já foi lido|Reading progress}}" style="position: fixed; inset: 0 0 auto; z-index: 2; height: 4px; border-radius: 0"></progress>
+  <article>
+    <header class="cover">
+      <div class="ro-stack" style="--gap: 1.25rem">
+        <nav aria-label="{{Caminho|Breadcrumbs}}"><ol class="ro-crumbs"><li><a href="#">{{Caderno|Notebook}}</a></li><li><a href="#">{{Escultura|Sculpture}}</a></li></ol></nav>
+        <h1 class="ro-display" style="font-size: clamp(2.5rem, 6vw, 4.25rem)">{{O mármore que ninguém queria|The marble nobody wanted}}</h1>
+        <p class="ro-lead">{{Dois escultores começaram e desistiram. O terceiro tinha 26 anos.|Two sculptors started and gave up. The third was 26 years old.}}</p>
+        <div class="ro-row"><span class="ro-avatar">N</span><div>Nina Prado<br><small class="ro-muted">{{Leitura de 3 minutos|3 minute read}}</small></div></div>
+      </div>
+      <img src="../../site/davi.webp" alt="{{Busto do Davi de Michelangelo em tons de rosa|Bust of Michelangelo's David in pink tones}}">
+    </header>
+
+    <div class="read">
+      <nav aria-label="{{Neste texto|In this article}}"><strong>{{Neste texto|In this article}}</strong><a href="#bloco">{{O bloco|The block}}</a><a href="#praca">{{Da igreja para a praça|From church to square}}</a><a href="#olhos">{{Os olhos|The eyes}}</a><a href="#hoje">{{Onde ver hoje|Where to see it}}</a></nav>
+      <div class="prose">
+        <p>{{Antes de ser o Davi, a estátua mais famosa de Florença era um problema: um bloco enorme de mármore de Carrara, já começado e parado havia décadas no pátio da catedral.|Before it was David, the most famous statue in Florence was a problem: a huge block of Carrara marble, already started and left for decades in the cathedral yard.}}</p>
+
+        <h2 class="ro-title" id="bloco" style="font-size: 2rem">{{O bloco|The block}}</h2>
+        <p>{{Agostino di Duccio trabalhou nele em 1464 e parou. Antonio Rossellino foi chamado depois e também não seguiu. Em agosto de 1501, a encomenda passou para Michelangelo.|Agostino di Duccio worked on it in 1464 and stopped. Antonio Rossellino was called in later and did not carry on either. In August 1501 the commission went to Michelangelo.}}</p>
+        <p>{{Ele não recebeu uma pedra nova. Precisou encontrar a figura dentro do que os outros tinham deixado, sem espaço para errar.|He was not given a new stone. He had to find the figure inside what the others had left, with no room for mistakes.}}</p>
+
+        <figure class="ro-compare">
+          <img src="../../site/arte/davi-gesso.webp" alt="{{O busto em gesso branco|The bust in white plaster}}">
+          <img src="../../site/davi.webp" alt="{{O mesmo busto em rosa|The same bust in pink}}">
+          <input type="range" value="50" aria-label="{{Comparar gesso e rosa|Compare plaster and pink}}">
+        </figure>
+
+        <h2 class="ro-title" id="praca" style="font-size: 2rem">{{Da igreja para a praça|From church to square}}</h2>
+        <p>{{A ideia era pôr a estátua no alto da catedral. Quando ficou quase pronta, com mais de cinco metros, a cidade mudou de plano. Um grupo de cerca de trinta pessoas, com Leonardo da Vinci e Botticelli entre elas, discutiu o melhor lugar.|The plan was to place the statue high up on the cathedral. When it was nearly done, at over five metres tall, the city changed its mind. A group of about thirty people, Leonardo da Vinci and Botticelli among them, discussed the best spot.}}</p>
+        <p>{{Em 1504, o Davi foi para a frente do palácio do governo, no meio da vida da cidade.|In 1504 David went to the front of the government palace, in the middle of city life.}}</p>
+
+        <h2 class="ro-title" id="olhos" style="font-size: 2rem">{{Os olhos|The eyes}}</h2>
+        <figure><img src="../../site/arte/olhar.webp" alt="{{Detalhe dos olhos do Davi|Detail of David's eyes}}" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 62%; border-radius: var(--ro-r); background: var(--ro-surface-2)"><figcaption>{{As pupilas foram cavadas para segurar a sombra.|The pupils were carved deep to hold the shadow.}}</figcaption></figure>
+        <p>{{Chegue bem perto e as pupilas lembram dois corações. Há quem veja carinho nisso, mas a explicação mais aceita é a da luz: o recorte deixa um ponto claro no meio da sombra e dá vida ao olhar.|Get close and the pupils look like two hearts. Some people read tenderness into it, but the usual explanation is light: the cut leaves a bright point inside the shadow and brings the gaze to life.}}</p>
+
+        <h2 class="ro-title" id="hoje" style="font-size: 2rem">{{Onde ver hoje|Where to see it}}</h2>
+        <p>{{Desde 1873 o original fica na Galeria da Academia, em Florença, protegido do tempo. A praça ganhou uma cópia em 1910.|Since 1873 the original has been in the Accademia Gallery in Florence, sheltered from the weather. The square got a copy in 1910.}}</p>
+        <div class="ro-divider" role="separator" style="margin-block: 2.5rem"><i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></div>
+        <div class="ro-row ro-row-between">
+          <button class="ro-like" aria-pressed="false" data-ro-toggle><i class="ro-i ro-i-heart" aria-hidden="true"></i><span class="ro-sr">{{Gostei do texto|I liked this}}</span> <span data-count>42</span></button>
+          <button class="ro-btn ro-btn-sm" id="copiar"><i class="ro-i ro-i-link" aria-hidden="true"></i> {{Copiar o link|Copy the link}}</button>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  const lido = document.querySelector('#lido'), texto = document.querySelector('.prose');
+  addEventListener('scroll', () => { const r = texto.getBoundingClientRect(); lido.value = Math.min(100, Math.max(0, (innerHeight - r.top) / r.height * 100)); }, { passive: true });
+  document.querySelector('#copiar').onclick = async () => { const ok = await Rosalba.copy(location.href.split('#')[0]); Rosalba.toast({ title: ok ? '{{Link copiado|Link copied}}' : '{{O link não foi copiado|The link was not copied}}', type: ok ? 'ok' : 'bad' }); };
+</script>
+</body>
+</html>

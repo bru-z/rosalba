@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="{{pt-BR|en}}" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Lia Campos, sites e agentes de IA|Lia Campos, websites and AI agents}}</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding-block: 3.5rem 4.5rem; }
+  .hero .ro-code { align-self: end; }
+  .art { position: relative; display: grid; justify-items: center; padding-bottom: 6.5rem; }
+  .art .ro-arch { max-width: 17rem; background: linear-gradient(light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), color-mix(in oklab, var(--ro-accent) 32%, var(--ro-surface-2))), var(--ro-surface-2)); }
+  .art .ro-code { position: absolute; bottom: 0; width: min(100%, 23rem); box-shadow: var(--ro-shadow); }
+  .part { padding-block: 4rem; }
+  .part > .ro-title { margin-bottom: 2rem; }
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .works > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .works img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--ro-r); background: var(--ro-surface-2); object-fit: cover; object-position: 50% 30%; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; }
+  @media (max-width: 50rem) { .hero, .two, .works, .works > :first-child { grid-template-columns: minmax(0, 1fr); } .hero { padding-top: 2.5rem; } }
+</style>
+</head>
+<body class="ro">
+<header class="ro-navbar">
+  <div class="ro-navbar-in ro-container">
+    <a class="ro-brand" href="#">Lia Campos <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+    <button class="ro-btn ro-btn-icon ro-btn-ghost ro-navbar-toggle" aria-expanded="false" aria-label="Menu"><i class="ro-i ro-i-menu"></i></button>
+    <nav class="ro-navbar-links" aria-label="{{Principal|Main}}">
+      <a href="#projetos">{{Projetos|Projects}}</a>
+      <a href="#sobre">{{Sobre|About}}</a>
+      <a class="ro-btn ro-btn-primary ro-btn-sm" href="#contato">{{Falar comigo|Get in touch}}</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ro-container">
+  <section class="hero">
+    <div class="ro-stack" style="--gap: 1.5rem">
+      <h1 class="ro-display">{{Sites bonitos e agentes que trabalham|Lovely websites and agents that get work done}}</h1>
+      <p class="ro-lead">{{Sou a Lia, desenvolvedora full stack. Faço sites, sistemas e agentes de IA para pequenos negócios.|I'm Lia, a full stack developer. I build websites, apps and AI agents for small businesses.}}</p>
+      <div class="ro-row">
+        <a class="ro-btn ro-btn-primary ro-btn-lg" href="#projetos">{{Ver projetos|See projects}}</a>
+        <a class="ro-btn ro-btn-lg" href="#contato">{{Falar comigo|Get in touch}}</a>
+      </div>
+      <span class="ro-badge ro-badge-ok ro-badge-dot" style="align-self: flex-start">{{Livre para projetos em março|Open for projects in March}}</span>
+    </div>
+    <div class="art">
+      <figure class="ro-arch"><img src="../../site/arte/frente.webp" alt="{{Busto do Davi visto de frente|David's bust from the front}}"></figure>
+      <figure class="ro-code">
+        <figcaption>lia.js</figcaption>
+        <pre><code data-lang="code">const lia = {
+  {{faz|builds}}: ['sites', '{{agentes de IA|AI agents}}'],
+  {{cafe|coffee}}: true,
+};</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part" id="projetos">
+    <h2 class="ro-title">{{Projetos recentes|Recent projects}}</h2>
+    <div class="works">
+      <article class="ro-card ro-card-link">
+        <img src="../../site/arte/olhar.webp" alt="{{Detalhe dos olhos do Davi|Detail of David's eyes}}">
+        <div class="ro-stack">
+          <h3 class="ro-heading"><a href="#">{{Guia do museu|Museum guide}}</a></h3>
+          <p class="ro-text">{{A pessoa aponta a câmera para uma obra e ouve a história dela, em português ou inglês. O agente só responde com o que está no catálogo.|People point their camera at an artwork and hear its story, in Portuguese or English. The agent only answers from the catalogue.}}</p>
+          <div class="ro-row" style="--gap: .4rem"><span class="ro-badge">{{Agente de IA|AI agent}}</span><span class="ro-badge">Python</span><span class="ro-badge">{{Visão|Vision}}</span></div>
+        </div>
+      </article>
+      <article class="ro-card ro-card-link">
+        <h3 class="ro-heading"><a href="#">{{Agenda da clínica|Clinic calendar}}</a></h3>
+        <p>{{Marcação de consultas com lembrete no dia anterior. As faltas caíram pela metade.|Bookings with a reminder the day before. Missed visits dropped by half.}}</p>
+        <div class="ro-card-foot" style="--gap: .4rem"><span class="ro-badge">{{Sistema|Web app}}</span><span class="ro-badge">JavaScript</span></div>
+      </article>
+      <article class="ro-card ro-card-link">
+        <h3 class="ro-heading"><a href="#">{{Loja de gessos|Plaster shop}}</a></h3>
+        <p>{{Catálogo, carrinho e entrega calculada para um ateliê de esculturas.|Catalogue, cart and shipping for a sculpture studio.}}</p>
+        <div class="ro-card-foot" style="--gap: .4rem"><span class="ro-badge">Site</span><span class="ro-badge">{{Loja|Shop}}</span></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="ro-divider" role="separator"><i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></div>
+
+  <section class="part two" id="sobre">
+    <div class="ro-stack" style="--gap: 1.5rem">
+      <h2 class="ro-title">{{Como eu trabalho|How I work}}</h2>
+      <p class="ro-text">{{Começo pelo problema, não pela ferramenta. Mostro uma prévia na primeira semana e ajusto com você até ficar bom. No fim, você recebe o código e um guia para cuidar dele.|I start from the problem, not the tool. You see a preview in the first week and we adjust it together. At the end you get the code and a guide to look after it.}}</p>
+      <div class="ro-chips"><span class="ro-chip">HTML, CSS, JavaScript</span><span class="ro-chip">Python</span><span class="ro-chip">SQL</span><span class="ro-chip">{{Agentes de IA|AI agents}}</span><span class="ro-chip">{{Acessibilidade|Accessibility}}</span></div>
+    </div>
+    <ol class="ro-timeline">
+      <li><time datetime="2026">2026</time><strong>{{Trabalho por conta própria|Working on my own}}</strong><p>{{Sites e agentes para lojas, clínicas e museus.|Websites and agents for shops, clinics and museums.}}</p></li>
+      <li><time datetime="2023">2023</time><strong>{{Desenvolvedora em um estúdio|Developer at a studio}}</strong><p>{{Doze sites no ar em dois anos.|Twelve websites launched in two years.}}</p></li>
+      <li><time datetime="2020">2020</time><strong>{{História da arte|Art history}}</strong><p>{{A faculdade que me ensinou a olhar antes de fazer.|The degree that taught me to look before making.}}</p></li>
+    </ol>
+  </section>
+
+  <section class="part two" id="contato">
+    <div>
+      <h2 class="ro-title">{{Vamos conversar?|Shall we talk?}}</h2>
+      <p class="ro-lead" style="margin-top: 1rem">{{Conte em poucas linhas o que você precisa. Respondo em até dois dias.|Tell me what you need in a few lines. I reply within two days.}}</p>
+    </div>
+    <form class="ro-stack" data-ro-validate novalidate id="form">
+      <div class="ro-field"><label for="email">{{Seu e-mail|Your email}}</label><input class="ro-input" id="email" type="email" autocomplete="email" required><p class="ro-error">{{Escreva um e-mail completo, como nome@site.com.|Enter a full email address, like name@site.com.}}</p></div>
+      <div class="ro-field"><label for="msg">{{Sua ideia|Your idea}}</label><textarea class="ro-input" id="msg" maxlength="600" required></textarea><p class="ro-error">{{Conte um pouco da sua ideia.|Tell me a little about your idea.}}</p><span class="ro-counter" aria-hidden="true"></span></div>
+      <button class="ro-btn ro-btn-primary">{{Enviar mensagem|Send message}}</button>
+    </form>
+  </section>
+</main>
+<footer class="ro-footer"><p class="ro-container ro-small ro-muted" style="padding-block: 1.5rem">{{Pessoa e projetos inventados para o exemplo.|A made-up person and projects, for the example.}}</p></footer>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  document.querySelector('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.reset();
+    Rosalba.toast({ title: '{{Mensagem pronta|Message ready}}', text: '{{É só um exemplo: nada foi enviado.|This is an example: nothing was sent.}}', type: 'ok' });
+  });
+</script>
+</body>
+</html>

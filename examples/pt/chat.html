@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversa com um agente</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .app { display: grid; grid-template-columns: 16rem minmax(0, 1fr); height: 100dvh; }
+  .app > aside { display: flex; flex-direction: column; border-right: 1px solid var(--ro-line); background: var(--ro-surface); overflow-y: auto; }
+  .app > aside > .ro-meter { margin: auto 1.5rem 1.5rem; }
+  .talk { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+  .talk > header { display: flex; align-items: center; gap: .9rem; padding: .75rem 1.5rem; border-bottom: 1px solid var(--ro-line); }
+  .talk > header h1 { margin: 0; font-size: 1rem; line-height: 1.3; }
+  .scroll { padding: 1.75rem 1.5rem; overflow-y: auto; }
+  .scroll > ol, .talk > footer > * { max-width: 46rem; margin-inline: auto; }
+  .talk > footer { padding: .5rem 1.5rem 1.25rem; }
+  .talk > footer > p { margin-block: .6rem 0; text-align: center; }
+  @media (max-width: 52rem) { .app { grid-template-columns: minmax(0, 1fr); } .app > aside { display: none; } .scroll, .talk > footer, .talk > header { padding-inline: 1rem; } }
+</style>
+</head>
+<body class="ro">
+<div class="app">
+  <aside>
+    <nav class="ro-sidebar" aria-label="Conversas">
+      <a class="ro-brand" href="#">Flora <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+      <button class="ro-btn ro-btn-soft" type="button" id="nova"><i class="ro-i ro-i-plus" aria-hidden="true"></i> Nova conversa</button>
+      <p class="ro-sidebar-label">Hoje</p>
+      <a href="#" aria-current="page">Convite da exposição</a>
+      <a href="#">Legendas das fotos</a>
+      <p class="ro-sidebar-label">Ontem</p>
+      <a href="#">Roteiro em Florença</a>
+    </nav>
+    <div class="ro-meter"><div><span id="uso">Uso do dia</span> <b>38%</b></div><progress class="ro-progress" value="38" max="100" aria-labelledby="uso">38%</progress></div>
+  </aside>
+
+  <main class="talk">
+    <header>
+      <span class="ro-avatar" data-status="online" aria-hidden="true"><i class="ro-i ro-i-spark"></i></span>
+      <div><h1>Curadora</h1><small class="ro-muted">Escreve, pesquisa e envia convites</small></div>
+    </header>
+
+    <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Mensagens">
+      <ol class="ro-chat" id="chat">
+        <li class="ro-msg ro-msg-me">Escreve o convite da exposição e manda para a lista?</li>
+        <li class="ro-msg">
+          <span class="ro-avatar ro-avatar-sm" aria-hidden="true">C</span>
+          <div class="ro-msg-body ro-stack">
+            <div class="ro-tools">
+              <details class="ro-tool"><summary><i class="ro-i ro-i-file" aria-hidden="true"></i> Leu o texto da exposição <span class="ro-badge ro-badge-ok">Pronto</span></summary><div>12 obras, abertura em 14 de março, às 19h.</div></details>
+              <details class="ro-tool"><summary><i class="ro-i ro-i-database" aria-hidden="true"></i> Abriu a lista de convidados <span class="ro-badge ro-badge-ok">Pronto</span></summary><div>48 pessoas. Duas saíram da lista na semana passada e ficaram de fora.</div></details>
+            </div>
+            <p>O convite ficou assim:</p>
+            <div class="ro-card"><h2 class="ro-heading">Pedra e pele</h2><p>Doze esculturas para ver de perto. Abertura em 14 de março, às 19h, com a artista.</p></div>
+            <section class="ro-card ro-approval" id="pedido" aria-labelledby="pedido-titulo">
+              <header id="pedido-titulo"><i class="ro-i ro-i-lock" aria-hidden="true"></i> Posso enviar para 48 pessoas?</header>
+              <div class="ro-row"><button class="ro-btn ro-btn-primary" id="sim">Enviar agora</button><button class="ro-btn" id="nao">Não enviar</button></div>
+            </section>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <footer>
+      <form class="ro-composer" id="escrever">
+        <textarea rows="1" placeholder="Escreva uma mensagem" aria-label="Mensagem"></textarea>
+        <div class="ro-composer-bar">
+          <button class="ro-btn ro-btn-ghost ro-btn-icon" type="button" aria-label="Anexar arquivo"><i class="ro-i ro-i-plus"></i></button>
+          <button class="ro-btn ro-btn-primary ro-btn-icon" aria-label="Enviar"><i class="ro-i ro-i-send"></i></button>
+        </div>
+      </form>
+      <p class="ro-small ro-muted">Conversa de exemplo, sem IA de verdade por trás.</p>
+    </footer>
+  </main>
+</div>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  const chat = document.querySelector('#chat'), scroll = document.querySelector('#scroll');
+  const add = (html, text) => {
+    const li = document.createElement('li');
+    li.className = 'ro-msg';
+    li.innerHTML = html;
+    if (text) li.querySelector('p, span:last-child').textContent = text;
+    chat.append(li);
+    scroll.scrollTop = scroll.scrollHeight;
+    return li;
+  };
+  const reply = text => {
+    const wait = add('<span class="ro-avatar ro-avatar-sm" aria-hidden="true">C</span><span class="ro-thinking" role="status">Pensando</span>');
+    setTimeout(() => { wait.remove(); add('<span class="ro-avatar ro-avatar-sm" aria-hidden="true">C</span><div class="ro-msg-body"><p></p></div>', text); }, 1400);
+  };
+  // Aqui você chamaria a sua IA
+  document.querySelector('#escrever').addEventListener('ro:send', e => {
+    const li = document.createElement('li');
+    li.className = 'ro-msg ro-msg-me';
+    li.textContent = e.detail;
+    chat.append(li);
+    reply('Este é um exemplo, então respondo sempre a mesma coisa. Ligue a sua IA no evento ro:send.');
+  });
+  const answer = (badge, kind, text) => {
+    document.querySelector('#pedido .ro-row').innerHTML = `<span class="ro-badge ro-badge-${kind}">${badge}</span>`;
+    reply(text);
+  };
+  document.querySelector('#sim').onclick = () => answer('Aprovado', 'ok', 'Pronto. Os 48 convites saíram.');
+  document.querySelector('#nao').onclick = () => answer('Não enviado', 'warn', 'Certo, não enviei. O texto fica guardado aqui.');
+  document.querySelector('#nova').onclick = () => { chat.replaceChildren(); reply('Oi! Sobre o que vamos conversar?'); };
+</script>
+</body>
+</html>

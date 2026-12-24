@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do estúdio</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .app { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 100vh; }
+  .app > aside { border-right: 1px solid var(--ro-line); background: var(--ro-surface); }
+  .main { padding: 1.5rem clamp(1rem, 3vw, 2.25rem) 3rem; }
+  .charts { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1rem; margin-block: 1rem; }
+  .open-menu { display: none; }
+  @media (max-width: 62rem) { .app { grid-template-columns: minmax(0, 1fr); } .app > aside { display: none; } .open-menu { display: inline-flex; } }
+  @media (max-width: 48rem) { .charts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="ro">
+<div class="app">
+  <aside>
+    <nav class="ro-sidebar" aria-label="Sistema" id="nav">
+      <a class="ro-brand" href="#">Flora <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+      <a href="#" aria-current="page"><i class="ro-i ro-i-home" aria-hidden="true"></i> Início</a>
+      <a href="#"><i class="ro-i ro-i-bag" aria-hidden="true"></i> Pedidos <span class="ro-badge">5</span></a>
+      <a href="#"><i class="ro-i ro-i-calendar" aria-hidden="true"></i> Agenda</a>
+      <a href="#"><i class="ro-i ro-i-spark" aria-hidden="true"></i> Agentes</a>
+      <p class="ro-sidebar-label">Conta</p>
+      <a href="#"><i class="ro-i ro-i-user" aria-hidden="true"></i> Perfil</a>
+      <a href="#"><i class="ro-i ro-i-sliders" aria-hidden="true"></i> Ajustes</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="ro-row ro-row-between" style="margin-bottom: 1.5rem">
+      <div class="ro-row">
+        <button class="ro-btn ro-btn-icon ro-btn-ghost open-menu" data-ro-open="#menu" aria-label="Menu"><i class="ro-i ro-i-menu"></i></button>
+        <h1 class="ro-title">Dezembro</h1>
+      </div>
+      <button class="ro-btn ro-btn-primary" data-ro-open="#novo"><i class="ro-i ro-i-plus" aria-hidden="true"></i> Novo projeto</button>
+    </header>
+
+    <section class="ro-grid" style="--min: 13rem" aria-label="Números do mês">
+      <div class="ro-card ro-stat"><span class="ro-stat-label">Visitas</span><span class="ro-stat-value">8.420</span><span class="ro-stat-delta"><b>+12%</b> em relação a novembro</span><svg class="ro-spark" data-ro-spark="4,5,4,6,5,7,6,8,7,9,10,12"></svg></div>
+      <div class="ro-card ro-stat"><span class="ro-stat-label">Pedidos</span><span class="ro-stat-value">312</span><span class="ro-stat-delta" data-down><b>−4%</b> em relação a novembro</span><svg class="ro-spark" data-ro-spark="9,10,8,9,11,10,9,8,9,8,7,8"></svg></div>
+      <div class="ro-card ro-stat"><span class="ro-stat-label">Respostas da IA</span><span class="ro-stat-value">1.206</span><span class="ro-stat-delta"><b>+31%</b> em relação a novembro</span><svg class="ro-spark" data-ro-spark="2,3,3,4,4,5,7,6,8,9,11,12"></svg></div>
+    </section>
+
+    <section class="charts">
+      <div class="ro-card">
+        <figure class="ro-chart" data-type="line">
+          <figcaption>Visitas por mês</figcaption>
+          <table>
+            <thead><tr><th>Mês</th><th>Site</th><th>Loja</th></tr></thead>
+            <tbody>
+              <tr><th>jul</th><td>5.100</td><td>2.300</td></tr>
+              <tr><th>ago</th><td>5.900</td><td>2.150</td></tr>
+              <tr><th>set</th><td>6.400</td><td>2.800</td></tr>
+              <tr><th>out</th><td>6.200</td><td>3.400</td></tr>
+              <tr><th>nov</th><td>7.500</td><td>3.900</td></tr>
+              <tr><th>dez</th><td>8.420</td><td>4.700</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+      <div class="ro-card">
+        <figure class="ro-chart" data-type="donut">
+          <figcaption>Projetos por tipo</figcaption>
+          <table>
+            <thead><tr><th>Tipo</th><th>Projetos</th></tr></thead>
+            <tbody>
+              <tr><th>Sites</th><td>14</td></tr>
+              <tr><th>Sistemas</th><td>9</td></tr>
+              <tr><th>Agentes</th><td>7</td></tr>
+              <tr><th>Painéis</th><td>4</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </div>
+    </section>
+
+    <div class="ro-table-wrap">
+      <table class="ro-table">
+        <caption>Projetos em andamento</caption>
+        <thead><tr><th scope="col" data-ro-sort>Nome</th><th scope="col" data-ro-sort>Situação</th><th scope="col" class="ro-num" data-ro-sort="number">Horas</th></tr></thead>
+        <tbody id="linhas">
+          <tr><th scope="row">Ateliê de flores</th><td><span class="ro-badge ro-badge-ok ro-badge-dot">No ar</span></td><td class="ro-num">42</td></tr>
+          <tr><th scope="row">Agenda da clínica</th><td><span class="ro-badge ro-badge-warn ro-badge-dot">Em revisão</span></td><td class="ro-num">118</td></tr>
+          <tr><th scope="row">Leitor de notas</th><td><span class="ro-badge ro-badge-info ro-badge-dot">Na fila</span></td><td class="ro-num">7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ro-small ro-muted">Números inventados, só para o exemplo.</p>
+  </main>
+</div>
+
+<dialog class="ro-drawer ro-drawer-left" id="menu" aria-label="Menu"></dialog>
+
+<dialog class="ro-modal" id="novo" aria-labelledby="novo-titulo">
+  <div class="ro-modal-head"><h2 class="ro-heading" id="novo-titulo">Novo projeto</h2><button class="ro-btn ro-btn-ghost ro-btn-icon" data-ro-close aria-label="Fechar"><i class="ro-i ro-i-x"></i></button></div>
+  <form class="ro-stack" id="criar" data-ro-validate novalidate>
+    <div class="ro-field"><label for="p-nome">Nome do projeto</label><input class="ro-input" id="p-nome" required><p class="ro-error">Dê um nome ao projeto.</p></div>
+    <div class="ro-field"><label for="p-horas">Horas previstas</label><input class="ro-input" id="p-horas" type="number" min="1" value="20" required><p class="ro-error">Use um número a partir de 1.</p></div>
+    <div class="ro-modal-foot"><button class="ro-btn" type="button" data-ro-close>Cancelar</button><button class="ro-btn ro-btn-primary">Criar projeto</button></div>
+  </form>
+</dialog>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  // O menu do celular usa os mesmos links da barra lateral
+  const menu = document.querySelector('#nav').cloneNode(true);
+  menu.id = 'nav-celular';
+  document.querySelector('#menu').append(menu);
+
+  document.querySelector('#criar').addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = document.querySelector('#p-nome').value, row = document.querySelector('#linhas').insertRow(0);
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = nome;
+    row.append(th);
+    row.insertCell().innerHTML = '<span class="ro-badge ro-badge-info ro-badge-dot">Na fila</span>';
+    const horas = row.insertCell();
+    horas.className = 'ro-num';
+    horas.textContent = document.querySelector('#p-horas').value;
+    e.target.closest('dialog').close();
+    e.target.reset();
+    Rosalba.toast({ title: 'Projeto criado', type: 'ok' });
+  });
+</script>
+</body>
+</html>

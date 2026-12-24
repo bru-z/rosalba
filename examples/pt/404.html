@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .lost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; min-height: 100dvh; padding-block: 2.5rem; }
+  .lost .ro-arch { justify-self: center; max-width: min(21rem, 52dvh); background: linear-gradient(light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), color-mix(in oklab, var(--ro-accent) 32%, var(--ro-surface-2))), var(--ro-surface-2)); }
+  @media (max-width: 48rem) { .lost { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 2rem; } .lost .ro-arch { order: -1; justify-self: start; max-width: 11rem; } }
+</style>
+</head>
+<body class="ro">
+<main class="ro-container lost">
+  <div class="ro-stack" style="--gap: 1.5rem; align-items: flex-start">
+    <h1 class="ro-display">Esta página saiu do pedestal</h1>
+    <p class="ro-lead">O endereço mudou ou a página não existe mais. Procure pelo nome ou volte para o início.</p>
+    <form class="ro-input-group" role="search" id="busca" style="width: min(100%, 26rem)">
+      <i class="ro-i ro-i-search" aria-hidden="true"></i>
+      <input class="ro-input" type="search" placeholder="Buscar no site" aria-label="Buscar no site">
+    </form>
+    <div class="ro-row"><a class="ro-btn ro-btn-primary" href="#">Voltar ao início</a><a class="ro-btn ro-btn-ghost" href="#">Avisar sobre o erro</a></div>
+    <p class="ro-small ro-muted" style="margin: 0">Erro 404</p>
+  </div>
+  <figure class="ro-arch"><img src="../../site/arte/costas.webp" alt="O busto do Davi de costas, de saída"></figure>
+</main>
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>document.querySelector('#busca').addEventListener('submit', e => { e.preventDefault(); Rosalba.toast({ title: 'É só um exemplo', text: 'A busca entraria aqui.', type: 'info' }); });</script>
+</body>
+</html>

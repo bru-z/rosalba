@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrara, loja de gessos</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem; padding-block: 3rem 2rem; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 2.25rem 1.5rem; padding-bottom: 4rem; }
+  .shelf > [hidden] { display: none; }
+  .cart-btn { position: relative; }
+  .cart-btn > .ro-badge { position: absolute; top: -.35rem; right: -.45rem; min-width: 1.4rem; justify-content: center; padding: 0 .35rem; }
+</style>
+</head>
+<body class="ro">
+<div class="ro-banner" role="region" aria-label="Novidade"><p>Entrega grátis acima de R$ 250 até domingo.</p><button class="ro-btn ro-btn-ghost ro-btn-sm ro-btn-icon" data-ro-dismiss aria-label="Fechar"><i class="ro-i ro-i-x"></i></button></div>
+<header class="ro-navbar">
+  <div class="ro-navbar-in ro-container">
+    <a class="ro-brand" href="#">Carrara <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+    <div class="ro-navbar-links">
+      <a href="#" aria-current="page">Loja</a>
+      <button class="ro-btn ro-btn-icon cart-btn" data-ro-open="#carrinho" aria-label="Abrir o carrinho"><i class="ro-i ro-i-cart"></i><span class="ro-badge ro-badge-solid" id="conta" aria-hidden="true">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="ro-container">
+  <div class="top">
+    <div><h1 class="ro-title">Gessos e impressões</h1><p class="ro-lead" style="margin-top: .5rem">Feitos em pequenas séries e pintados à mão.</p></div>
+    <div class="ro-segmented" id="filtro" role="radiogroup" aria-label="Mostrar">
+      <label><input type="radio" name="f" value="" checked> Tudo</label>
+      <label><input type="radio" name="f" value="gesso"> Gessos</label>
+      <label><input type="radio" name="f" value="papel"> Impressões</label>
+    </div>
+  </div>
+
+  <div class="shelf" id="vitrine"></div>
+  <p class="ro-small ro-muted" style="padding-bottom: 2rem">Loja inventada para o exemplo.</p>
+</main>
+
+<dialog class="ro-drawer" id="carrinho" aria-labelledby="carrinho-titulo">
+  <div class="ro-modal-head"><h2 class="ro-heading" id="carrinho-titulo">Seu carrinho</h2><button class="ro-btn ro-btn-ghost ro-btn-icon" data-ro-close aria-label="Fechar"><i class="ro-i ro-i-x"></i></button></div>
+  <div class="ro-cart" data-ro-cart data-currency="BRL" id="cesta">
+    <ul></ul>
+    <p class="ro-cart-total">Total <b data-total></b></p>
+    <button class="ro-btn ro-btn-primary ro-btn-lg ro-btn-block" id="pagar">Ir para o pagamento</button>
+    <p class="ro-cart-none ro-muted">Seu carrinho está vazio. Escolha uma peça para começar.</p>
+  </div>
+</dialog>
+
+<dialog class="ro-modal" id="ver" aria-labelledby="ver-nome" style="width: min(46rem, calc(100vw - 2rem))">
+  <div class="ro-modal-head"><h2 class="ro-heading" id="ver-nome"></h2><button class="ro-btn ro-btn-ghost ro-btn-icon" data-ro-close aria-label="Fechar"><i class="ro-i ro-i-x"></i></button></div>
+  <div class="ro-grid" style="--min: 15rem; --gap: 1.5rem; margin-top: 1rem">
+    <img id="ver-foto" alt="" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--ro-r); background: var(--ro-surface-2)">
+    <div class="ro-stack">
+      <p id="ver-texto"></p>
+      <p style="margin: 0; color: var(--ro-text)"><strong id="ver-preco" style="font-size: 1.5rem"></strong></p>
+      <button class="ro-btn ro-btn-primary" id="ver-comprar">Pôr no carrinho</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  const ART = '../../site/arte/';
+  const ITEMS = [
+    { id: 'rosa', tipo: 'gesso', foto: ART + 'frente.webp', nome: 'Busto rosa', medida: '28 cm', preco: 189, novo: true, texto: 'Gesso pintado em três camadas de rosa, com a base lixada.' },
+    { id: 'gesso', tipo: 'gesso', foto: ART + 'davi-gesso.webp', nome: 'Busto em gesso cru', medida: '28 cm', preco: 149, texto: 'Sem pintura, para deixar como está ou pintar em casa.' },
+    { id: 'olhar', tipo: 'papel', foto: ART + 'olhar.webp', nome: 'O olhar', medida: 'Impressão 30 x 40', preco: 79, texto: 'Papel de algodão. Repare nas pupilas: parecem dois corações.' },
+    { id: 'cachos', tipo: 'papel', foto: ART + 'cachos.webp', nome: 'Cachos', medida: 'Impressão 30 x 40', preco: 59, antes: 79, texto: 'Os cachos vistos de cima, em papel de algodão.' },
+    { id: 'perfil', tipo: 'gesso', foto: ART + 'perfil.webp', nome: 'Busto pequeno', medida: '14 cm', preco: 89, texto: 'A metade do tamanho, para a mesa ou a estante.' },
+    { id: 'boca', tipo: 'papel', foto: ART + 'boca.webp', nome: 'Silêncio', medida: 'Impressão 30 x 40', preco: 79, texto: 'O instante antes da pedra, em papel de algodão.' },
+  ];
+  const money = v => v.toLocaleString(document.documentElement.lang, { style: 'currency', currency: 'BRL' });
+  const vitrine = document.querySelector('#vitrine'), cesta = document.querySelector('#cesta');
+  const saved = new Set();
+
+  vitrine.innerHTML = ITEMS.map(p => `
+    <article class="ro-product" data-tipo="${p.tipo}">
+      ${p.novo ? '<span class="ro-badge ro-badge-solid">Novo</span>' : ''}
+      <button class="ro-like" data-ro-toggle aria-pressed="false" aria-label="Guardar ${p.nome}"><i class="ro-i ro-i-heart"></i></button>
+      <a class="ro-product-photo" href="#" data-ver="${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.foto}" alt="" loading="lazy"></a>
+      <h2 style="margin: 0; font-size: 1.0625rem"><a class="ro-link" style="color: inherit; text-decoration: none" href="#" data-ver="${p.id}">${p.nome}</a></h2>
+      <p class="ro-small ro-muted">${p.medida}</p>
+      <p>${money(p.preco)} ${p.antes ? `<del>${money(p.antes)}</del>` : ''}</p>
+      <button class="ro-btn ro-btn-sm" data-por="${p.id}">Pôr no carrinho<span class="ro-sr">: ${p.nome}</span></button>
+    </article>`).join('');
+
+  const add = id => {
+    const p = ITEMS.find(x => x.id === id), row = cesta.querySelector(`[data-id="${id}"]`);
+    if (row) { const n = row.querySelector('input'); n.stepUp(); n.dispatchEvent(new Event('input', { bubbles: true })); }
+    else {
+      cesta.querySelector('ul').insertAdjacentHTML('beforeend', `
+        <li data-id="${p.id}" data-price="${p.preco}">
+          <img src="${p.foto}" alt="">
+          <div><strong>${p.nome}</strong><small>${p.medida}</small></div>
+          <b></b>
+          <div>
+            <div class="ro-stepper"><button class="ro-btn ro-btn-icon" type="button" data-ro-step="-1" aria-label="Diminuir"><i class="ro-i ro-i-minus"></i></button><input type="number" value="1" min="1" max="9" aria-label="Quantidade de ${p.nome}"><button class="ro-btn ro-btn-icon" type="button" data-ro-step="1" aria-label="Aumentar"><i class="ro-i ro-i-plus"></i></button></div>
+            <button class="ro-btn ro-btn-ghost ro-btn-sm" data-ro-remove>Tirar</button>
+          </div>
+        </li>`);
+      cesta.querySelector('li:last-child input').dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    Rosalba.toast({ title: `${p.nome} está no carrinho`, type: 'ok', time: 3500, action: { label: 'Ver', run: () => document.querySelector('#carrinho').showModal() } });
+  };
+
+  let aberto;
+  document.addEventListener('click', e => {
+    const por = e.target.closest('[data-por]'), ver = e.target.closest('[data-ver]');
+    if (por) add(por.dataset.por);
+    if (ver) {
+      const p = aberto = ITEMS.find(x => x.id === ver.dataset.ver);
+      document.querySelector('#ver-nome').textContent = p.nome;
+      document.querySelector('#ver-texto').textContent = `${p.texto} ${p.medida}.`;
+      document.querySelector('#ver-preco').textContent = money(p.preco);
+      document.querySelector('#ver-foto').src = p.foto;
+      document.querySelector('#ver').showModal();
+    }
+  });
+  document.querySelector('#ver-comprar').onclick = () => { document.querySelector('#ver').close(); add(aberto.id); };
+  document.querySelector('#filtro').addEventListener('change', e => { for (const card of vitrine.children) card.hidden = !!e.target.value && card.dataset.tipo !== e.target.value; });
+  cesta.addEventListener('ro:cart', e => { document.querySelector('#conta').textContent = e.detail.items; document.querySelector('.cart-btn').setAttribute('aria-label', `Abrir o carrinho, itens: ${e.detail.items}`); });
+  document.querySelector('#pagar').onclick = () => { document.querySelector('#carrinho').close(); Rosalba.toast({ title: 'Aqui entraria o pagamento', text: 'É só um exemplo: nada foi cobrado.', type: 'info' }); };
+</script>
+</body>
+</html>

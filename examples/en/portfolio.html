@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lia Campos, websites and AI agents</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding-block: 3.5rem 4.5rem; }
+  .hero .ro-code { align-self: end; }
+  .art { position: relative; display: grid; justify-items: center; padding-bottom: 6.5rem; }
+  .art .ro-arch { max-width: 17rem; background: linear-gradient(light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), color-mix(in oklab, var(--ro-accent) 32%, var(--ro-surface-2))), var(--ro-surface-2)); }
+  .art .ro-code { position: absolute; bottom: 0; width: min(100%, 23rem); box-shadow: var(--ro-shadow); }
+  .part { padding-block: 4rem; }
+  .part > .ro-title { margin-bottom: 2rem; }
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .works > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+  .works img { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--ro-r); background: var(--ro-surface-2); object-fit: cover; object-position: 50% 30%; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; }
+  @media (max-width: 50rem) { .hero, .two, .works, .works > :first-child { grid-template-columns: minmax(0, 1fr); } .hero { padding-top: 2.5rem; } }
+</style>
+</head>
+<body class="ro">
+<header class="ro-navbar">
+  <div class="ro-navbar-in ro-container">
+    <a class="ro-brand" href="#">Lia Campos <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+    <button class="ro-btn ro-btn-icon ro-btn-ghost ro-navbar-toggle" aria-expanded="false" aria-label="Menu"><i class="ro-i ro-i-menu"></i></button>
+    <nav class="ro-navbar-links" aria-label="Main">
+      <a href="#projetos">Projects</a>
+      <a href="#sobre">About</a>
+      <a class="ro-btn ro-btn-primary ro-btn-sm" href="#contato">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main class="ro-container">
+  <section class="hero">
+    <div class="ro-stack" style="--gap: 1.5rem">
+      <h1 class="ro-display">Lovely websites and agents that get work done</h1>
+      <p class="ro-lead">I'm Lia, a full stack developer. I build websites, apps and AI agents for small businesses.</p>
+      <div class="ro-row">
+        <a class="ro-btn ro-btn-primary ro-btn-lg" href="#projetos">See projects</a>
+        <a class="ro-btn ro-btn-lg" href="#contato">Get in touch</a>
+      </div>
+      <span class="ro-badge ro-badge-ok ro-badge-dot" style="align-self: flex-start">Open for projects in March</span>
+    </div>
+    <div class="art">
+      <figure class="ro-arch"><img src="../../site/arte/frente.webp" alt="David's bust from the front"></figure>
+      <figure class="ro-code">
+        <figcaption>lia.js</figcaption>
+        <pre><code data-lang="code">const lia = {
+  builds: ['sites', 'AI agents'],
+  coffee: true,
+};</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part" id="projetos">
+    <h2 class="ro-title">Recent projects</h2>
+    <div class="works">
+      <article class="ro-card ro-card-link">
+        <img src="../../site/arte/olhar.webp" alt="Detail of David's eyes">
+        <div class="ro-stack">
+          <h3 class="ro-heading"><a href="#">Museum guide</a></h3>
+          <p class="ro-text">People point their camera at an artwork and hear its story, in Portuguese or English. The agent only answers from the catalogue.</p>
+          <div class="ro-row" style="--gap: .4rem"><span class="ro-badge">AI agent</span><span class="ro-badge">Python</span><span class="ro-badge">Vision</span></div>
+        </div>
+      </article>
+      <article class="ro-card ro-card-link">
+        <h3 class="ro-heading"><a href="#">Clinic calendar</a></h3>
+        <p>Bookings with a reminder the day before. Missed visits dropped by half.</p>
+        <div class="ro-card-foot" style="--gap: .4rem"><span class="ro-badge">Web app</span><span class="ro-badge">JavaScript</span></div>
+      </article>
+      <article class="ro-card ro-card-link">
+        <h3 class="ro-heading"><a href="#">Plaster shop</a></h3>
+        <p>Catalogue, cart and shipping for a sculpture studio.</p>
+        <div class="ro-card-foot" style="--gap: .4rem"><span class="ro-badge">Site</span><span class="ro-badge">Shop</span></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="ro-divider" role="separator"><i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></div>
+
+  <section class="part two" id="sobre">
+    <div class="ro-stack" style="--gap: 1.5rem">
+      <h2 class="ro-title">How I work</h2>
+      <p class="ro-text">I start from the problem, not the tool. You see a preview in the first week and we adjust it together. At the end you get the code and a guide to look after it.</p>
+      <div class="ro-chips"><span class="ro-chip">HTML, CSS, JavaScript</span><span class="ro-chip">Python</span><span class="ro-chip">SQL</span><span class="ro-chip">AI agents</span><span class="ro-chip">Accessibility</span></div>
+    </div>
+    <ol class="ro-timeline">
+      <li><time datetime="2026">2026</time><strong>Working on my own</strong><p>Websites and agents for shops, clinics and museums.</p></li>
+      <li><time datetime="2023">2023</time><strong>Developer at a studio</strong><p>Twelve websites launched in two years.</p></li>
+      <li><time datetime="2020">2020</time><strong>Art history</strong><p>The degree that taught me to look before making.</p></li>
+    </ol>
+  </section>
+
+  <section class="part two" id="contato">
+    <div>
+      <h2 class="ro-title">Shall we talk?</h2>
+      <p class="ro-lead" style="margin-top: 1rem">Tell me what you need in a few lines. I reply within two days.</p>
+    </div>
+    <form class="ro-stack" data-ro-validate novalidate id="form">
+      <div class="ro-field"><label for="email">Your email</label><input class="ro-input" id="email" type="email" autocomplete="email" required><p class="ro-error">Enter a full email address, like name@site.com.</p></div>
+      <div class="ro-field"><label for="msg">Your idea</label><textarea class="ro-input" id="msg" maxlength="600" required></textarea><p class="ro-error">Tell me a little about your idea.</p><span class="ro-counter" aria-hidden="true"></span></div>
+      <button class="ro-btn ro-btn-primary">Send message</button>
+    </form>
+  </section>
+</main>
+<footer class="ro-footer"><p class="ro-container ro-small ro-muted" style="padding-block: 1.5rem">A made-up person and projects, for the example.</p></footer>
+
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  document.querySelector('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.reset();
+    Rosalba.toast({ title: 'Message ready', text: 'This is an example: nothing was sent.', type: 'ok' });
+  });
+</script>
+</body>
+</html>

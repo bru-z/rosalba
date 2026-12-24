@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar</title>
+<link rel="icon" href="../../site/icon.svg">
+<link rel="stylesheet" href="../../rosalba.css">
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; }
+  .art { display: grid; place-items: end center; padding: 3rem 3rem 0; background: linear-gradient(light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), color-mix(in oklab, var(--ro-accent) 26%, var(--ro-surface-2))), var(--ro-surface)); overflow: hidden; }
+  .art .ro-arch { max-width: min(28rem, 66dvh); margin-bottom: 0; background: linear-gradient(light-dark(var(--ro-bg), color-mix(in oklab, var(--ro-accent) 44%, var(--ro-surface-2))), light-dark(color-mix(in oklab, var(--ro-accent) 24%, #fff), var(--ro-surface-2))); }
+  .form { display: grid; align-content: center; gap: 1.5rem; width: min(100% - 2.5rem, 24rem); margin-inline: auto; padding-block: 2.5rem; }
+  @media (max-width: 50rem) { .page { grid-template-columns: minmax(0, 1fr); } .art { display: none; } }
+</style>
+</head>
+<body class="ro">
+<main class="page">
+  <div class="art"><figure class="ro-arch"><img src="../../site/davi.webp" alt=""></figure></div>
+  <div class="form">
+    <a class="ro-brand" href="#">Flora <i class="ro-i ro-i-heart-fill" aria-hidden="true"></i></a>
+    <h1 class="ro-title">Que bom ter você aqui</h1>
+    <button class="ro-btn ro-btn-lg" type="button" id="chave"><i class="ro-i ro-i-lock" aria-hidden="true"></i> Entrar com chave de acesso</button>
+    <div class="ro-divider ro-divider-line">ou use o seu e-mail</div>
+    <form class="ro-stack" data-ro-validate novalidate id="entrar">
+      <div class="ro-field">
+        <label for="email">E-mail</label>
+        <input class="ro-input" id="email" type="email" autocomplete="username" required>
+        <p class="ro-error">Escreva um e-mail completo, como nome@site.com.</p>
+      </div>
+      <div class="ro-field">
+        <label for="senha">Senha</label>
+        <div class="ro-input-group">
+          <input class="ro-input" id="senha" type="password" autocomplete="current-password" required>
+          <button class="ro-btn ro-btn-icon ro-btn-sm" type="button" data-ro-password aria-pressed="false" aria-label="Mostrar a senha"><i class="ro-i ro-i-eye"></i></button>
+        </div>
+        <p class="ro-error">Escreva a sua senha.</p>
+      </div>
+      <div class="ro-row ro-row-between">
+        <label class="ro-check"><input type="checkbox"> Continuar conectada</label>
+        <a class="ro-link" href="#">Esqueci a senha</a>
+      </div>
+      <button class="ro-btn ro-btn-primary ro-btn-lg">Entrar</button>
+    </form>
+    <p class="ro-text ro-muted">Primeira vez? <a class="ro-link" href="#">Criar uma conta</a></p>
+  </div>
+</main>
+<script src="../../rosalba.js"></script>
+<script src="../../site/example.js"></script>
+<script>
+  const demo = () => Rosalba.toast({ title: 'É só um exemplo', text: 'Nenhum dado foi enviado.', type: 'info' });
+  document.querySelector('#entrar').addEventListener('submit', e => { e.preventDefault(); demo(); });
+  document.querySelector('#chave').onclick = demo;
+</script>
+</body>
+</html>
