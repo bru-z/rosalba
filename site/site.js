@@ -20,7 +20,7 @@
     if (it.heat) { let x = 7; const days = Array.from({ length: 182 }, (_, i) => { x = (x * 1103515245 + 12345) % 2147483648; const r = x / 2147483648; return i % 7 === 0 || i % 7 === 6 ? (r > .8 ? 1 : 0) : Math.floor(r * 3.2 + i / 110); }); return `<div class="ro-heat" role="img" aria-label="${pick('Atividade em 26 semanas', 'Activity over 26 weeks')}">${days.map(n => `<i style="--n:${Math.min(n, 4)}"></i>`).join('')}</div>`; }
     return T(it.html);
   };
-  const codeBox = (code, name, kind, id) => `<figure class="ro-code"><figcaption>${name}</figcaption><pre><code id="${id}" data-lang="${kind}">${esc(code)}</code></pre></figure>`;
+  const codeBox = (code, name, kind, id) => `<figure class="ro-code"><figcaption>${name} <button class="ro-btn ro-btn-ghost ro-btn-sm ro-btn-icon" data-ro-copy="#${id}" aria-label="${pick('Copiar', 'Copy')} ${name}"><i class="ro-i ro-i-copy"></i></button></figcaption><pre><code id="${id}" data-lang="${kind}">${esc(code)}</code></pre></figure>`;
 
   const renderCatalog = () => {
     $('#catalog').innerHTML = CATALOG.map(g => `

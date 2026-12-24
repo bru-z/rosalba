@@ -17,7 +17,13 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 
 <img src="docs/paginas.webp" width="100%" alt="Quatro páginas de exemplo feitas com a Rosalba: portfólio, loja, painel de dados e chat com agente.">
 
-### Como usar
+### Como funciona
+
+<img src="docs/como-funciona.svg" width="100%" alt="Você escolhe as peças no site do kit, ou pede para a IA com o guia. As peças em HTML ficam prontas para copiar e colar. Com o CSS e o JavaScript da Rosalba, viram a sua página, na sua cor: um site, um painel ou um chat.">
+
+### Crie a sua página
+
+**👉 O [TUTORIAL.md](TUTORIAL.md) explica tudo passo a passo, sem precisar programar.** Em resumo:
 
 1. Copie `rosalba.css`, `rosalba.js` e a pasta `fonts` para o seu projeto.
 2. Ligue os dois arquivos na sua página:
@@ -43,6 +49,16 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 
 - **Em uma conversa:** clique em **Copiar o guia completo** no `index.html`, cole no chat e peça a página.
 - **Como skill do Claude:** use a pasta [`ai/pt`](ai/pt), com o `SKILL.md` e a lista de peças.
+
+### Como foi feito
+
+| Parte | Tecnologia |
+|---|---|
+| Visual e temas | CSS com variáveis e `light-dark()` |
+| Menus, janelas e balões | `dialog`, `popover` e `details`, do próprio HTML |
+| Comportamento e gráficos | JavaScript puro e SVG |
+| Editor de tema | Cores em OKLCH, com contraste calculado |
+| Imagens do Davi | Escaneamento 3D e Blender |
 
 ### O que tem em cada pasta
 
@@ -71,7 +87,13 @@ buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is nothing t
 
 <img src="docs/pages.webp" width="100%" alt="Four example pages made with Rosalba: portfolio, shop, dashboard and agent chat.">
 
-### How to use
+### How it works
+
+<img src="docs/how-it-works.svg" width="100%" alt="You pick the pieces on the kit's site, or ask an AI with the guide. The HTML pieces are ready to copy and paste. With Rosalba's CSS and JavaScript they become your page, in your colour: a website, a dashboard or a chat.">
+
+### Make your page
+
+**👉 [TUTORIAL.en.md](TUTORIAL.en.md) explains everything step by step, no coding needed.** In short:
 
 1. Copy `rosalba.css`, `rosalba.js` and the `fonts` folder into your project.
 2. Link both files on your page:
@@ -98,6 +120,16 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 - **In a chat:** click **Copy the full guide** in `index.html`, paste it into the chat and ask for your page.
 - **As a Claude skill:** use the [`ai/en`](ai/en) folder, with `SKILL.md` and the list of pieces.
 
+### How it was built
+
+| Part | Technology |
+|---|---|
+| Look and themes | CSS with variables and `light-dark()` |
+| Menus, dialogs and popovers | Native `dialog`, `popover` and `details` |
+| Behaviour and charts | Plain JavaScript and SVG |
+| Theme editor | OKLCH colours, with calculated contrast |
+| Images of David | 3D scan and Blender |
+
 ### What is in each folder
 
 | Where | What |
@@ -114,16 +146,19 @@ Made for Chrome, Edge, Firefox and Safari from mid-2024 on. Tested in Chrome so 
 
 ## Créditos e licença · Credits and license
 
-**PT:** O nome homenageia Rosalba Carriera, pintora veneziana do século 18 conhecida pelos retratos em
-pastel. Feito por [Bru Z.](https://github.com/bru-z) com o Claude, sob a licença [MIT](LICENSE): use onde
-quiser, mantendo o aviso de autoria. As imagens do Davi vêm do escaneamento 3D que o
-[SMK, a Galeria Nacional da Dinamarca](https://www.smk.dk), colocou em domínio público. As letras Bodoni Moda,
-Instrument Sans e JetBrains Mono têm licença própria, a SIL Open Font License, na pasta `fonts`. Pessoas,
-lojas e números dos exemplos são inventados.
+🇧🇷 Projeto criado por **[Bru Z.](https://github.com/bru-z)** com o Claude. Você pode usar, copiar e adaptar
+onde quiser, até em trabalhos pagos, mantendo o arquivo [LICENSE](LICENSE) e o crédito no código. Vale a
+licença [MIT](LICENSE). O nome homenageia Rosalba Carriera, pintora veneziana do século 18 conhecida pelos
+retratos em pastel. Pessoas, lojas e números dos exemplos são inventados.
 
-**EN:** The name honours Rosalba Carriera, an 18th-century Venetian painter known for her pastel portraits.
-Made by [Bru Z.](https://github.com/bru-z) with Claude, under the [MIT](LICENSE) license: use it anywhere,
-keeping the copyright notice. The images of David come from the 3D scan that
-[SMK, the National Gallery of Denmark](https://www.smk.dk), released to the public domain. The Bodoni Moda, Instrument
-Sans and JetBrains Mono typefaces have their own license, the SIL Open Font License, in the `fonts` folder.
-The people, shops and numbers in the examples are made up.
+🇺🇸 Created by **[Bru Z.](https://github.com/bru-z)** with Claude. You may use, copy and adapt it anywhere, even
+in paid work, as long as you keep the [LICENSE](LICENSE) file and the credit in the code. Licensed under
+[MIT](LICENSE). The name honours Rosalba Carriera, an 18th-century Venetian painter known for her pastel
+portraits. The people, shops and numbers in the examples are made up.
+
+As letras (`fonts/`) têm licença própria, a SIL Open Font License. As imagens do Davi vêm do escaneamento 3D
+que o [SMK, a Galeria Nacional da Dinamarca](https://www.smk.dk), colocou em domínio público. · The typefaces
+(`fonts/`) have their own license, the SIL Open Font License. The images of David come from the 3D scan that
+[SMK, the National Gallery of Denmark](https://www.smk.dk), released to the public domain.
+
+<p align="center">Feito por · Made by <a href="https://github.com/bru-z">Bru Z.</a> 🩷</p>
