@@ -1,6 +1,6 @@
 ---
 name: rosalba
-description: Builds pages and screens with Rosalba, a component kit in plain HTML, CSS and JavaScript that takes any colour the person wants (black and pink by default). Use it when someone asks for a website, page, dashboard, form or chat screen made with Rosalba, or when the project already has a rosalba.css file.
+description: Builds pages and screens with Rosalba, a kit of ready-made components in plain HTML, CSS and JavaScript. Use it when someone asks for a website, page, dashboard, form or chat screen made with Rosalba, or when the project already has a rosalba.css file.
 ---
 
 # Rosalba
@@ -54,7 +54,6 @@ To change it, set the variables in `:root`, at the end of `rosalba.css` or in a 
   --ro-line: light-dark(#bde1d1, #234229);
   --ro-line-strong: light-dark(#5d927a, #5b8269);
   --ro-accent: light-dark(#06785f, #50c2a2);
-  --ro-accent-hover: light-dark(#00614d, #7dd1b7);
   --ro-on-accent: light-dark(#ffffff, #0a2415);
 }
 ```

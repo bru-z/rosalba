@@ -2,11 +2,8 @@
 
 *English version: [TUTORIAL.en.md](TUTORIAL.en.md)*
 
-Em uns 30 minutos você sai do zero e termina com uma página sua, **na cor que você quiser**, pronta para
-colocar na internet. Não precisa saber programar: é copiar, colar e trocar os textos.
-
-> O kit vem em preto e rosa, mas isso é só o padrão. No [Passo 5](#passo-5-deixe-com-a-sua-cor) você troca
-> pela sua cor, e a página inteira muda junto.
+Em uns 30 minutos você sai do zero e termina com uma página sua, pronta para colocar na internet. Não
+precisa saber programar: é copiar, colar e trocar os textos.
 
 ---
 
@@ -17,10 +14,11 @@ colocar na internet. Não precisa saber programar: é copiar, colar e trocar os 
 3. [Passo 2: conheça as peças](#passo-2-conheça-as-peças)
 4. [Passo 3: crie a página](#passo-3-crie-a-página)
 5. [Passo 4: cole a primeira peça](#passo-4-cole-a-primeira-peça)
-6. [Passo 5: deixe com a sua cor](#passo-5-deixe-com-a-sua-cor)
+6. [Passo 5: troque as cores, se quiser](#passo-5-troque-as-cores-se-quiser)
 7. [Passo 6: coloque na internet](#passo-6-coloque-na-internet)
-8. [Atalho: peça para a IA](#atalho-peça-para-a-ia)
-9. [Quando algo dá errado](#quando-algo-dá-errado)
+8. [Atalho: comece por uma página pronta](#atalho-comece-por-uma-página-pronta)
+9. [Atalho: peça para a IA](#atalho-peça-para-a-ia)
+10. [Quando algo dá errado](#quando-algo-dá-errado)
 
 ---
 
@@ -43,11 +41,11 @@ colocar na internet. Não precisa saber programar: é copiar, colar e trocar os 
 
 Abra o arquivo `index.html` com dois cliques. O site do kit abre no navegador, direto da pasta.
 
-- Logo na abertura, clique em uma cor da paleta e veja o site inteiro mudar.
 - Aperte **Ctrl + K** para procurar uma peça pelo nome.
 - Mexa nas peças: os botões, menus e gráficos funcionam ali mesmo.
 - No alto, troque o tema (sol e lua) e o idioma (PT e EN). O código copiado sai no idioma escolhido.
-- Em **Páginas inteiras**, veja nove páginas prontas. Elas estão na pasta `examples/pt`.
+- Em **Páginas inteiras**, veja nove páginas prontas. Elas estão na pasta `examples/pt`, e
+  dá para [começar por uma delas](#atalho-comece-por-uma-página-pronta).
 
 ## Passo 3: crie a página
 
@@ -97,7 +95,11 @@ Três cuidados:
 - **Peças com JavaScript:** algumas, como a Confirmação, têm um segundo código em **Ver o código**. Cole esse
   no fim da página, entre `<script>` e `</script>`, depois da linha do `rosalba.js`.
 
-## Passo 5: deixe com a sua cor
+## Passo 5: troque as cores, se quiser
+
+O kit vem em preto e rosa. Se gostou assim, pule este passo.
+
+<img src="docs/cores.webp" width="100%" alt="A mesma página de portfólio em cinco cores: rosa, que é o padrão, menta, céu, dourado e lavanda.">
 
 1. No site do kit, vá até **Deixe com a sua cor** e escolha uma cor. O site muda na hora.
 2. Se quiser, mude também os cantos e a letra dos títulos.
@@ -105,9 +107,8 @@ Três cuidados:
 4. Abra o `rosalba.css` no editor, vá até a última linha, cole e salve.
 
 O texto continua fácil de ler, porque o editor ajusta a cor até o contraste ficar bom. As suas fotos,
-os gráficos e os avisos (certo, atenção, erro) continuam com as cores deles.
-
-Prefere o preto e rosa? Então pule este passo.
+os gráficos e os avisos (certo, atenção, erro) continuam com as cores deles. Na
+imagem acima, a foto do Davi foi tingida para combinar.
 
 ## Passo 6: coloque na internet
 
@@ -122,6 +123,27 @@ O GitHub Pages publica sites de graça. Com ele, a página fica visível para qu
 6. Espere uns minutos e atualize. O endereço aparece no alto, parecido com `https://seu-nome.github.io/meu-site/`.
 
 > Separe a sua página antes: o `index.html` que veio no kit é o site de demonstração, não a sua página.
+>
+> Deixe também o crédito e a licença que ficam no começo do `rosalba.css` e do `rosalba.js`. É a única
+> condição para usar o kit de graça, até em trabalhos pagos.
+
+## Atalho: comece por uma página pronta
+
+As nove páginas de exemplo também podem virar a sua: portfólio, apresentação de negócio, loja, painel, chat,
+artigo, configurações, entrada e erro 404.
+
+1. Abra a pasta `examples/pt`, copie a página que quiser, por exemplo `landing.html`, e cole na pasta onde está
+   o `rosalba.css`.
+2. Abra essa cópia no editor e aperte **Ctrl + H** (procurar e substituir).
+3. Procure por `../../`, deixe o outro campo vazio e clique em **Substituir tudo**. Salve.
+4. Abra a página com dois cliques. Ela deve aparecer igual à do site do kit.
+5. Troque os textos e as fotos pelos seus, como no [Passo 4](#passo-4-cole-a-primeira-peça).
+
+Antes de colocar na internet, apague as linhas que têm `site/example.js` e `site/icon.svg`: elas servem só para o
+site do kit. As fotos do Davi estão na pasta `site`. Se ficar com alguma, leve essa pasta junto.
+
+> Os formulários, a loja e o chat dos exemplos são só a aparência. Para receber pedidos ou mensagens de verdade, a
+> página precisa ser ligada a um serviço que faça isso.
 
 ## Atalho: peça para a IA
 
@@ -137,11 +159,15 @@ Em vez de montar peça por peça, você pode descrever a página para o Claude:
 
 Quem usa skills do Claude ou o Claude Code pode usar a pasta [`ai/pt`](ai/pt) no lugar de colar o texto.
 
+> O guia foi feito para o Claude. Outras IAs, como o ChatGPT, o Gemini e o Grok, também conseguem ler, mas ainda
+> não testamos com elas. Confira o resultado com mais cuidado.
+
 ## Quando algo dá errado
 
 | O que aconteceu | O que fazer |
 |---|---|
 | A página abriu sem cor e com letra comum | O arquivo precisa estar na mesma pasta do `rosalba.css`. Se estiver em outra, corrija o caminho em `href="..."`. |
+| Copiei uma página de exemplo e ela veio sem nada | Falta trocar todos os `../../` por nada. Veja o [atalho](#atalho-comece-por-uma-página-pronta). |
 | As cores vieram, mas a letra dos títulos não | Falta a pasta `fonts` ao lado do `rosalba.css`. |
 | Os menus e as janelas não abrem | Confira se a linha `<script src="rosalba.js"></script>` está no fim da página. |
 | Colei uma peça e nada mudou | Salve o arquivo e aperte F5. Para limpar a memória do navegador, use Ctrl + F5. |

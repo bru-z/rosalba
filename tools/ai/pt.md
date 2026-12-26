@@ -1,6 +1,6 @@
 ---
 name: rosalba
-description: Monta páginas e telas com a Rosalba, um kit de componentes em HTML, CSS e JavaScript puros que fica na cor que a pessoa quiser (o padrão é preto e rosa). Use quando a pessoa pedir um site, uma página, um painel, um formulário ou uma tela de chat com a Rosalba, ou quando o projeto já tiver o arquivo rosalba.css.
+description: Monta páginas e telas com a Rosalba, um kit de componentes prontos em HTML, CSS e JavaScript puros. Use quando a pessoa pedir um site, uma página, um painel, um formulário ou uma tela de chat com a Rosalba, ou quando o projeto já tiver o arquivo rosalba.css.
 ---
 
 # Rosalba
@@ -54,7 +54,6 @@ Para mudar, troque as variáveis em `:root`, no fim do `rosalba.css` ou em um CS
   --ro-line: light-dark(#bde1d1, #234229);
   --ro-line-strong: light-dark(#5d927a, #5b8269);
   --ro-accent: light-dark(#06785f, #50c2a2);
-  --ro-accent-hover: light-dark(#00614d, #7dd1b7);
   --ro-on-accent: light-dark(#ffffff, #0a2415);
 }
 ```

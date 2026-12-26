@@ -1,6 +1,28 @@
-/*! Rosalba 0.2.0 · github.com/bru-z
-    Componentes prontos para copiar, na cor que você quiser. O preto e rosa daqui é só o padrão.
-    Ready-to-copy components, in any colour you like. The black and pink in here is just the default. */
+/*! Rosalba 0.2.0 · (c) 2026 Bru Z. · MIT · https://github.com/bru-z/rosalba
+    Componentes prontos para montar a sua página. Ao usar, mantenha este crédito e a licença abaixo.
+    Ready-made components to build your page. When you use it, keep this credit and the license below.
+
+    MIT License
+
+    Copyright (c) 2026 Bru Z. (https://github.com/bru-z)
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE. */
 
 /* ==========================================================================
    Fontes · Fonts  (SIL Open Font License, veja/see fonts/OFL-*.txt)
@@ -22,7 +44,6 @@
   --ro-text: light-dark(#2a1628, #fff3f4);
   --ro-muted: light-dark(#75586a, #c3adbb);
   --ro-accent: light-dark(#b83464, #f9a1a9);
-  --ro-accent-hover: light-dark(#9c2852, #ffbcc6);
   --ro-on-accent: light-dark(#ffffff, #2a1628);
   --ro-line: light-dark(#f1ccd6, #46304d);
   --ro-line-strong: light-dark(#a9778a, #8d6b87);
@@ -540,7 +561,7 @@ button.ro-chip:hover, a.ro-chip:hover { border-color: var(--ro-accent); backgrou
 .ro-cart > ul strong { font-weight: 600; }
 .ro-cart > ul small { display: block; font-size: .875rem; color: var(--ro-muted); }
 .ro-cart > ul > li > b { font-weight: 600; font-variant-numeric: tabular-nums; }
-.ro-cart > ul > li > :last-child { grid-column: 2 / -1; display: flex; align-items: center; justify-content: space-between; }
+.ro-cart > ul > li > :last-child { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; justify-content: space-between; }
 .ro-cart > ul > li > :last-child > .ro-btn { margin-inline-end: -.85rem; }
 .ro-cart-total { display: flex; align-items: baseline; justify-content: space-between; margin: 1.1rem 0; font-size: 1.125rem; }
 .ro-cart-total > b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }

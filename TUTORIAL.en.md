@@ -2,11 +2,8 @@
 
 *Versão em português: [TUTORIAL.md](TUTORIAL.md)*
 
-In about 30 minutes you go from nothing to a page of your own, **in any colour you like**, ready to put
-online. No coding needed: you copy, paste and change the words.
-
-> The kit comes in black and pink, but that is just the default. In [Step 5](#step-5-make-it-your-colour)
-> you switch to your colour, and the whole page changes with it.
+In about 30 minutes you go from nothing to a page of your own, ready to put online. No coding
+needed: you copy, paste and change the words.
 
 ---
 
@@ -17,10 +14,11 @@ online. No coding needed: you copy, paste and change the words.
 3. [Step 2: meet the pieces](#step-2-meet-the-pieces)
 4. [Step 3: create the page](#step-3-create-the-page)
 5. [Step 4: paste your first piece](#step-4-paste-your-first-piece)
-6. [Step 5: make it your colour](#step-5-make-it-your-colour)
+6. [Step 5: change the colours, if you like](#step-5-change-the-colours-if-you-like)
 7. [Step 6: put it online](#step-6-put-it-online)
-8. [Shortcut: ask an AI](#shortcut-ask-an-ai)
-9. [When something goes wrong](#when-something-goes-wrong)
+8. [Shortcut: start from a ready-made page](#shortcut-start-from-a-ready-made-page)
+9. [Shortcut: ask an AI](#shortcut-ask-an-ai)
+10. [When something goes wrong](#when-something-goes-wrong)
 
 ---
 
@@ -43,11 +41,11 @@ online. No coding needed: you copy, paste and change the words.
 
 Double-click the `index.html` file. The kit's site opens in your browser, straight from the folder.
 
-- Right at the top, click a colour in the palette and watch the whole site change.
 - Press **Ctrl + K** to look for a piece by name.
 - Play with the pieces: the buttons, menus and charts work right there.
 - At the top, switch the theme (sun and moon) and the language (PT and EN). Copied code comes in the chosen language.
-- Under **Full pages**, see nine ready-made pages. They are in the `examples/en` folder.
+- Under **Full pages**, see nine ready-made pages. They are in the `examples/en` folder, and you
+  can [start from one of them](#shortcut-start-from-a-ready-made-page).
 
 ## Step 3: create the page
 
@@ -97,7 +95,11 @@ Three things to watch:
 - **Pieces with JavaScript:** some, such as Confirm, have a second snippet under **See the code**. Paste that one
   at the end of the page, between `<script>` and `</script>`, after the `rosalba.js` line.
 
-## Step 5: make it your colour
+## Step 5: change the colours, if you like
+
+The kit comes in black and pink. If you like it that way, skip this step.
+
+<img src="docs/colours.webp" width="100%" alt="The same portfolio page in five colours: pink, which is the default, mint, sky, gold and lavender.">
 
 1. On the kit's site, go to **Give it your colour** and pick one. The site changes right away.
 2. If you like, change the corners and the title typeface too.
@@ -105,9 +107,8 @@ Three things to watch:
 4. Open `rosalba.css` in your editor, go to the last line, paste and save.
 
 The text stays easy to read, because the editor adjusts the colour until the contrast is good. Your photos,
-the charts and the notices (success, warning, error) keep their own colours.
-
-Happy with black and pink? Then skip this step.
+the charts and the notices (success, warning, error) keep their own colours. In the
+picture above, the photo of David was tinted to match.
 
 ## Step 6: put it online
 
@@ -122,6 +123,27 @@ GitHub Pages publishes websites for free. With it, anyone can see your page.
 6. Wait a few minutes and refresh. The address shows at the top, something like `https://your-name.github.io/my-site/`.
 
 > Move your page out first: the `index.html` that comes with the kit is the demo site, not your page.
+>
+> Also leave the credit and the license at the top of `rosalba.css` and `rosalba.js`. It is the only condition
+> for using the kit for free, even in paid work.
+
+## Shortcut: start from a ready-made page
+
+The nine example pages can become yours too: portfolio, business landing page, shop, dashboard, chat, article,
+settings, sign-in and 404 error.
+
+1. Open the `examples/en` folder, copy the page you want, for example `landing.html`, and paste it into the
+   folder with `rosalba.css`.
+2. Open that copy in your editor and press **Ctrl + H** (find and replace).
+3. Search for `../../`, leave the other box empty and click **Replace all**. Save.
+4. Double-click the page. It should look just like the one on the kit's site.
+5. Swap the words and photos for yours, as in [Step 4](#step-4-paste-your-first-piece).
+
+Before you put it online, delete the lines with `site/example.js` and `site/icon.svg`: they are only for the kit's
+site. The photos of David are in the `site` folder. If you keep any of them, take that folder along.
+
+> The forms, the shop and the chat in the examples are only the look. To receive real orders or messages, the page
+> has to be connected to a service that does it.
 
 ## Shortcut: ask an AI
 
@@ -137,11 +159,15 @@ Instead of building piece by piece, you can describe the page to Claude:
 
 If you use Claude skills or Claude Code, take the [`ai/en`](ai/en) folder instead of pasting the text.
 
+> The guide was made for Claude. Other AIs, such as ChatGPT, Gemini and Grok, can read it too, but we have not
+> tested them yet. Check the result more carefully.
+
 ## When something goes wrong
 
 | What happened | What to do |
 |---|---|
 | The page opened with no colour and a plain typeface | The file must be in the same folder as `rosalba.css`. If it is elsewhere, fix the path in `href="..."`. |
+| I copied an example page and it came out bare | Every `../../` still has to be replaced with nothing. See the [shortcut](#shortcut-start-from-a-ready-made-page). |
 | The colours are there, but not the title typeface | The `fonts` folder is missing next to `rosalba.css`. |
 | Menus and dialogs don't open | Check that the `<script src="rosalba.js"></script>` line is at the end of the page. |
 | I pasted a piece and nothing changed | Save the file and press F5. To clear the browser's memory, use Ctrl + F5. |

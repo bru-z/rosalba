@@ -54,7 +54,6 @@ const ThemeMaker = (() => {
       while (d < .97 && (contrast(toHex(d, soft, H), N['surface-2'][1]) < 6.5 || contrast(toHex(d, soft, H), N.text[0]) < 6.5)) d += .01;
       const night = toHex(d, soft, H);
       out['--ro-accent'] = `light-dark(${toHex(l, C, H)}, ${night})`;
-      out['--ro-accent-hover'] = `light-dark(${toHex(l - .07, C, H)}, ${toHex(min(d + .06, .97), soft * .8, H)})`;
       out['--ro-on-accent'] = `light-dark(#ffffff, ${N.text[0]})`;
       out['--ro-code-key'] = night;
       out['--ro-pearl-fill'] = `radial-gradient(circle at 35% 30%, #fff, ${toHex(.92, grey ? 0 : .035, H)} 45%, ${toHex(.7, grey ? 0 : .08, H)})`;

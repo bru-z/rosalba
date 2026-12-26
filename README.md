@@ -1,4 +1,4 @@
-<img src="docs/banner.webp" width="100%" alt="Rosalba. Componentes prontos para copiar, na cor que você quiser. Ready-to-copy components, in any colour you like. Uma paleta com sete cores e o busto do Davi de Michelangelo em um arco, cercado de botões, cartões e corações do kit.">
+<img src="docs/banner.webp" width="100%" alt="Rosalba. Componentes prontos para montar a sua página. Ready-made components to build your page. O busto do Davi de Michelangelo em um arco, cercado de botões, cartões e corações do kit.">
 
 <p align="center">
   <b><a href="#português">Português</a></b> &nbsp;·&nbsp; <b><a href="#english">English</a></b>
@@ -6,28 +6,14 @@
 
 ## Português
 
-A **Rosalba** é um kit de componentes de interface **na cor que você quiser**: 92 peças e 56 ícones,
+A **Rosalba** é um kit de componentes prontos para montar sites, painéis e chats: 92 peças e 56 ícones,
 do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa instalar nada.
 
-- 🎨 **Na sua cor:** escolha uma cor e o editor cria o tema inteiro. O preto e rosa é só o padrão
 - 🩷 **Completa:** formulários, cartões, navegação, janelas, gráficos, loja e peças para chats e agentes de IA
-- 🌗 **Escura e clara:** toda cor sai nas duas versões, e a página pode seguir o aparelho de cada pessoa
-- 🤖 **Com guia para IA:** ensine o Claude a montar páginas com o kit
+- 🌗 **Escura e clara:** os dois temas já vêm prontos, em preto e rosa, e as cores podem ser trocadas
+- 🤖 **Com guia para IA:** cole em uma conversa e peça a página pronta
 - ♿ **Para todo mundo:** feita para teclado e leitor de tela, com contraste conferido nos dois temas
 - 🌎 **Em português e em inglês**
-
-### A cor é você quem escolhe
-
-<img src="docs/cores.webp" width="100%" alt="A mesma página de portfólio em cinco cores: rosa, que é o padrão, menta, céu, dourado e lavanda.">
-
-É a mesma página, só com a cor trocada. Para usar a sua:
-
-1. Abra o `index.html` e vá até **Deixe com a sua cor**.
-2. Escolha uma cor. O tema claro e o escuro saem prontos, com o contraste já ajustado.
-3. Clique em **Copiar o tema** e cole no fim do `rosalba.css`.
-
-As suas fotos, os gráficos e os avisos (certo, atenção, erro) ficam com as cores deles; na imagem acima, a foto
-do Davi foi tingida para combinar. Gostou do preto e rosa? É só não mexer.
 
 ### Páginas de exemplo
 
@@ -35,7 +21,7 @@ do Davi foi tingida para combinar. Gostou do preto e rosa? É só não mexer.
 
 ### Como funciona
 
-<img src="docs/como-funciona.svg" width="100%" alt="Você escolhe as peças no site do kit, ou pede para a IA com o guia. As peças em HTML ficam prontas para copiar e colar. Com o CSS e o JavaScript da Rosalba, viram a sua página, na sua cor: um site, um painel ou um chat.">
+<img src="docs/como-funciona.svg" width="100%" alt="Você escolhe as peças no site do kit, ou pede para a IA com o guia. As peças em HTML ficam prontas para copiar e colar. Com o CSS e o JavaScript da Rosalba, viram a sua página: um site, um painel ou um chat.">
 
 ### Crie a sua página
 
@@ -52,7 +38,10 @@ do Davi foi tingida para combinar. Gostou do preto e rosa? É só não mexer.
 
 3. Baixe o projeto, abra o `index.html` no navegador, escolha uma peça e clique em **Copiar HTML**.
 
-O tema pode ser `dark` (escuro), `light` (claro) ou `auto`, que segue o aparelho de cada pessoa.
+O tema pode ser `dark` (escuro), `light` (claro) ou `auto`, que segue o aparelho de cada pessoa. Para usar outras
+cores, a parte **Deixe com a sua cor** do `index.html` cria o tema para você.
+
+Prefere partir de uma página pronta? O tutorial mostra [como usar uma das nove de exemplo](TUTORIAL.md#atalho-comece-por-uma-página-pronta).
 
 ### Peça para a IA montar
 
@@ -60,6 +49,9 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 
 - **Em uma conversa:** clique em **Copiar o guia completo** no `index.html`, cole no chat e peça a página.
 - **Como skill do Claude:** use a pasta [`ai/pt`](ai/pt), com o `SKILL.md` e a lista de peças.
+
+> **Funciona em outras IAs?** O guia foi feito para o Claude. Como é só texto, dá para colar no ChatGPT, no Gemini ou
+> no Grok, mas ainda não testamos com eles. A IA precisa aceitar um texto longo, de umas 30 páginas.
 
 ### Como foi feito
 
@@ -81,34 +73,21 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 | `ai/` | O guia para IA |
 | `tools/` | O que gera os exemplos e o guia: `node tools/build.js` |
 
-Feita para o Chrome, o Edge, o Firefox e o Safari de meados de 2024 em diante. Até aqui, testada no Chrome.
+Feita para o Chrome, o Edge, o Firefox e o Safari de meados de 2024 em diante. Testada no Chrome e em um navegador
+com o mesmo motor do Safari (WebKit).
 
 ---
 
 ## English
 
-**Rosalba** is an interface component kit **in any colour you like**: 92 pieces and 56 icons, from
-buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is nothing to install.
+**Rosalba** is a kit of ready-made components for building websites, dashboards and chats: 92 pieces and 56 icons,
+from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is nothing to install.
 
-- 🎨 **In your colour:** pick a colour and the editor builds the whole theme. Black and pink is just the default
 - 🩷 **Complete:** forms, cards, navigation, dialogs, charts, shop and pieces for AI chats and agents
-- 🌗 **Dark and light:** every colour comes in both versions, and the page can follow each person's device
-- 🤖 **With an AI guide:** teach Claude to build pages with the kit
+- 🌗 **Dark and light:** both themes are ready, in black and pink, and the colours can be changed
+- 🤖 **With an AI guide:** paste it into a chat and ask for the finished page
 - ♿ **For everyone:** made for keyboards and screen readers, with contrast checked in both themes
 - 🌎 **In English and in Portuguese**
-
-### You choose the colour
-
-<img src="docs/colours.webp" width="100%" alt="The same portfolio page in five colours: pink, which is the default, mint, sky, gold and lavender.">
-
-The same page, with only the colour changed. To use yours:
-
-1. Open `index.html` and go to **Give it your colour**.
-2. Pick a colour. The light and dark themes come out ready, with the contrast already adjusted.
-3. Click **Copy theme** and paste it at the end of `rosalba.css`.
-
-Your photos, the charts and the notices (success, warning, error) keep their own colours; in the picture above,
-the photo of David was tinted to match. Happy with black and pink? Just leave it.
 
 ### Example pages
 
@@ -116,7 +95,7 @@ the photo of David was tinted to match. Happy with black and pink? Just leave it
 
 ### How it works
 
-<img src="docs/how-it-works.svg" width="100%" alt="You pick the pieces on the kit's site, or ask an AI with the guide. The HTML pieces are ready to copy and paste. With Rosalba's CSS and JavaScript they become your page, in your colour: a website, a dashboard or a chat.">
+<img src="docs/how-it-works.svg" width="100%" alt="You pick the pieces on the kit's site, or ask an AI with the guide. The HTML pieces are ready to copy and paste. With Rosalba's CSS and JavaScript they become your page: a website, a dashboard or a chat.">
 
 ### Make your page
 
@@ -133,7 +112,10 @@ the photo of David was tinted to match. Happy with black and pink? Just leave it
 
 3. Download the project, open `index.html` in your browser, pick a piece and click **Copy HTML**.
 
-The theme can be `dark`, `light` or `auto`, which follows each person's device.
+The theme can be `dark`, `light` or `auto`, which follows each person's device. To use other colours, the **Give it
+your colour** section of `index.html` builds the theme for you.
+
+Rather start from a finished page? The tutorial shows [how to use one of the nine examples](TUTORIAL.en.md#shortcut-start-from-a-ready-made-page).
 
 ### Have an AI build it
 
@@ -141,6 +123,9 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 
 - **In a chat:** click **Copy the full guide** in `index.html`, paste it into the chat and ask for your page.
 - **As a Claude skill:** use the [`ai/en`](ai/en) folder, with `SKILL.md` and the list of pieces.
+
+> **Does it work with other AIs?** The guide was made for Claude. It is plain text, so you can paste it into ChatGPT,
+> Gemini or Grok, but we have not tested them yet. The AI has to accept a long text, about 30 pages.
 
 ### How it was built
 
@@ -162,19 +147,20 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 | `ai/` | The AI guide |
 | `tools/` | What builds the examples and the guide: `node tools/build.js` |
 
-Made for Chrome, Edge, Firefox and Safari from mid-2024 on. Tested in Chrome so far.
+Made for Chrome, Edge, Firefox and Safari from mid-2024 on. Tested in Chrome and in a browser with Safari's engine
+(WebKit).
 
 ---
 
 ## Créditos e licença · Credits and license
 
 🇧🇷 Projeto criado por **[Bru Z.](https://github.com/bru-z)** com o Claude. Você pode usar, copiar e adaptar
-onde quiser, até em trabalhos pagos, mantendo o arquivo [LICENSE](LICENSE) e o crédito no código. Vale a
+onde quiser, até em trabalhos pagos, mantendo o crédito e a licença que ficam no começo do código. Vale a
 licença [MIT](LICENSE). O nome homenageia Rosalba Carriera, pintora veneziana do século 18 conhecida pelos
 retratos em pastel. Pessoas, lojas e números dos exemplos são inventados.
 
 🇺🇸 Created by **[Bru Z.](https://github.com/bru-z)** with Claude. You may use, copy and adapt it anywhere, even
-in paid work, as long as you keep the [LICENSE](LICENSE) file and the credit in the code. Licensed under
+in paid work, as long as you keep the credit and the license at the top of the code. Licensed under
 [MIT](LICENSE). The name honours Rosalba Carriera, an 18th-century Venetian painter known for her pastel
 portraits. The people, shops and numbers in the examples are made up.
 

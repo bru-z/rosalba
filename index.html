@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rosalba: componentes prontos, na sua cor</title>
-<meta name="claude:search" content="Rosalba, a component kit in any colour you pick, black and pink by default. A catalog of ready-made interface pieces in plain HTML, CSS and JavaScript, in Portuguese and English: buttons, forms, cards, charts, dialogs and AI chat. Try each one, copy its code, change the colour of the whole kit, see full example pages and copy a guide that teaches an AI to use it.">
-<meta name="description" content="Componentes de interface em HTML, CSS e JavaScript puros, na cor que você quiser. Interface components in plain HTML, CSS and JavaScript, in any colour you like.">
+<title>Rosalba: componentes prontos para copiar</title>
+<meta name="description" content="Componentes de interface em HTML, CSS e JavaScript puros, prontos para montar a sua página. Interface components in plain HTML, CSS and JavaScript, ready to build your page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rosalba">
+<meta property="og:description" content="Componentes prontos para montar a sua página. Ready-made components to build your page.">
+<meta property="og:url" content="https://bru-z.github.io/rosalba/">
+<meta property="og:image" content="https://bru-z.github.io/rosalba/docs/compartilhar.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Rosalba. Componentes prontos para montar a sua página.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="site/icon.svg">
 <link rel="stylesheet" href="rosalba.css">
 <link rel="stylesheet" href="site/site.css">
@@ -28,21 +36,17 @@
 <main>
   <section class="s-hero" id="inicio">
     <div class="s-hero-text">
-      <h1 class="ro-display" data-en="Ready-to-copy pieces, in any colour you like">Peças prontas para copiar, na cor que você quiser</h1>
+      <h1 class="ro-display" data-en="Ready-made pieces to build your page">Peças prontas para montar a sua página</h1>
       <p class="ro-lead"><span data-en="{c} components and {i} icons, from buttons to AI chat. Plain HTML, CSS and JavaScript, with nothing to install.">{c} componentes e {i} ícones, do botão ao chat de IA. HTML, CSS e JavaScript puros, sem nada para instalar.</span></p>
       <div class="ro-row">
         <a class="ro-btn ro-btn-primary ro-btn-lg" href="#componentes" data-en="Browse the components">Ver os componentes</a>
         <a class="ro-btn ro-btn-lg" href="#usar" data-en="How to use">Como usar</a>
       </div>
-      <div class="s-try">
-        <fieldset class="ro-swatches" id="h-cores"><legend data-en="Try a colour">Experimente uma cor</legend></fieldset>
-        <p class="ro-small ro-muted"><span data-en="Black and pink is just the default.">Preto e rosa é só o padrão.</span> <a class="ro-link" href="#tema" data-en="Make your own theme">Crie o seu tema</a></p>
-      </div>
     </div>
     <div class="s-art">
       <figure class="ro-arch"><img src="site/davi.webp" width="656" height="820" alt="Busto do Davi de Michelangelo" data-en-alt="Bust of Michelangelo's David"></figure>
       <div class="s-float s-f-msg ro-msg ro-msg-me" data-en="Can you build me a website?">Você faz um site para mim?</div>
-      <div class="s-float s-f-think ro-card"><span class="ro-thinking" data-en="Choosing the colours">Escolhendo as cores</span></div>
+      <div class="s-float s-f-think ro-card"><span class="ro-thinking" data-en="Building the page">Montando a página</span></div>
       <div class="s-float s-f-switch ro-card"><label class="ro-switch"><input type="checkbox" role="switch" id="noite"> <span data-en="Night mode">Modo noite</span></label></div>
       <div class="s-float s-f-rate ro-card">
         <fieldset class="ro-rating"><legend class="ro-sr" data-en="Rate this statue">Nota para a estátua</legend>
@@ -124,6 +128,7 @@
       <p class="ro-text ro-muted" data-en="The kit comes with a guide that teaches an AI how to use it: every piece, the visual rules and a list to check at the end. Copy the guide, paste it into a chat with Claude and ask for the page you want.">O kit vem com um guia que ensina a IA a usar tudo: cada peça, as regras do visual e uma lista para conferir no final. Copie o guia, cole em uma conversa com o Claude e peça a página que você quer.</p>
       <div class="ro-row"><button class="ro-btn ro-btn-primary" id="guia"><i class="ro-i ro-i-spark" aria-hidden="true"></i> <span data-en="Copy the full guide">Copiar o guia completo</span></button></div>
       <p class="ro-small ro-muted" data-en="It is a long text, about 30 pages. If you use Claude skills or Claude Code, take the ai/en folder from the project instead.">É um texto longo, de umas 30 páginas. Se você usa skills do Claude ou o Claude Code, pegue a pasta ai/pt do projeto.</p>
+      <p class="ro-small ro-muted" data-en="The guide was made for Claude. It is plain text, so other AIs can read it too, but we have not tested them yet.">O guia foi feito para o Claude. Como é só texto, outras IAs também conseguem ler, mas ainda não testamos com elas.</p>
     </div>
     <ol class="ro-chat s-ai-chat">
       <li class="ro-msg ro-msg-me" data-en="Use the Rosalba guide to build a page for my flower shop, with a catalogue and an order form.">Use o guia da Rosalba para criar a página da minha floricultura, com catálogo e formulário de encomenda.</li>

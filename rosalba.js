@@ -1,6 +1,7 @@
-/*! Rosalba 0.2.0 · github.com/bru-z
+/*! Rosalba 0.2.0 · (c) 2026 Bru Z. · MIT · https://github.com/bru-z/rosalba
     Só o que o HTML e o CSS não fazem sozinhos. Sem dependências.
-    Only what HTML and CSS can't do on their own. No dependencies. */
+    Only what HTML and CSS can't do on their own. No dependencies.
+    Mantenha este crédito; a licença está no rosalba.css · Keep this credit; the license is in rosalba.css */
 (() => {
   'use strict';
 
@@ -495,7 +496,7 @@
         return svg('path', { d: down ? `M${ax} ${ay}C${ax} ${mid} ${bx} ${mid} ${bx} ${by}` : `M${ax} ${ay}C${mid} ${ay} ${mid} ${by} ${bx} ${by}`, 'data-on': b.dataset.state === 'running' });
       })));
     };
-    new ResizeObserver(draw).observe(box);
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(box);
     new MutationObserver(draw).observe(box, { attributes: true, subtree: true, attributeFilter: ['data-state', 'data-to'] });
   };
 
@@ -635,7 +636,7 @@
     };
     plot.append(tipBox);
     let last = 0;
-    new ResizeObserver(() => { if (plot.clientWidth !== last) { last = plot.clientWidth; draw(); } }).observe(plot);
+    new ResizeObserver(() => requestAnimationFrame(() => { if (plot.clientWidth !== last) { last = plot.clientWidth; draw(); } })).observe(plot);
   };
   const spark = node => {
     const v = node.dataset.roSpark.split(/[\s,]+/).map(Number), lo = Math.min(...v), hi = Math.max(...v);
