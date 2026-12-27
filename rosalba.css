@@ -401,6 +401,9 @@ button.ro-chip:hover, a.ro-chip:hover { border-color: var(--ro-accent); backgrou
 .ro-accordion > details { border-bottom: 1px solid var(--ro-line); }
 .ro-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.05rem .25rem; font: 600 1.0625rem/1.4 var(--ro-font-body); list-style: none; cursor: pointer; }
 .ro-accordion summary::-webkit-details-marker { display: none; }
+.ro-accordion summary > h3 { margin: 0; font: inherit; }
+.ro-accordion > h3 { margin: 1.05rem .25rem .5rem; font: 600 1.0625rem/1.4 var(--ro-font-body); }
+.ro-accordion > h3 ~ :not(h3, details) { margin: 0 .25rem 1.05rem; max-width: 68ch; color: var(--ro-muted); }
 .ro-accordion summary::after { content: ""; flex: none; width: 1.1rem; height: 1.1rem; background: var(--ro-accent); mask: var(--ro-icon-plus) center / contain no-repeat; transition: transform .25s var(--ro-ease); }
 .ro-accordion details[open] > summary::after { transform: rotate(135deg); }
 .ro-accordion details > :not(summary) { margin: 0; padding: 0 2.5rem 1.2rem .25rem; max-width: 68ch; color: var(--ro-muted); }

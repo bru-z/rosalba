@@ -51,9 +51,9 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 - **Como skill do Claude:** use a pasta [`ai/pt`](ai/pt), com o `SKILL.md` e a lista de peças.
 
 > **Funciona em outras IAs?** O guia foi feito para o Claude. Em dezembro de 2026, fizemos um mesmo pedido em outras duas:
-> o **Gemini** entregou a página completa e funcionando. O **Grok** acertou o visual e o formulário, mas as perguntas que
-> abrem e fecham vieram quebradas e precisaram de conserto. O ChatGPT ainda não foi testado. A IA precisa aceitar um
-> texto longo, de umas 30 páginas.
+> o **Gemini** entregou a página completa e funcionando. O **Grok** acertou o visual e o formulário, mas o código das
+> perguntas que abrem e fecham chegou quebrado. Mudamos essa parte do guia para evitar isso. O ChatGPT ainda não foi
+> testado. A IA precisa aceitar um texto longo, de umas 30 páginas.
 
 ### Como foi feito
 
@@ -127,9 +127,9 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 - **As a Claude skill:** use the [`ai/en`](ai/en) folder, with `SKILL.md` and the list of pieces.
 
 > **Does it work with other AIs?** The guide was made for Claude. In December 2026 we gave the same request to two others:
-> **Gemini** delivered a complete, working page. **Grok** got the look and the form right, but the questions that open and
-> close came out broken and had to be fixed. ChatGPT has not been tested yet. The AI has to accept a long text, about
-> 30 pages.
+> **Gemini** delivered a complete, working page. **Grok** got the look and the form right, but the code for the questions
+> that open and close arrived broken. We changed that part of the guide to avoid it. ChatGPT has not been tested yet. The
+> AI has to accept a long text, about 30 pages.
 
 ### How it was built
 

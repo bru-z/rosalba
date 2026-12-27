@@ -135,8 +135,9 @@ An icon-only button takes an `aria-label` that says what it does.
 
 - [ ] Every `ro-` class exists in `components.md`.
 - [ ] It works at 360 px wide, with no sideways scrolling.
-- [ ] Questions that open and close use real `<details>` and `<summary>` tags, with no Markdown inside the HTML.
-- [ ] Everything needed to fulfil the request is mandatory in the form (`required` on fields, `data-required` on `ro-calendar`), each with a `ro-error`.
+- [ ] Questions that open and close are pairs of `<h3>` and `<p>` inside `ro-accordion`, with no `<details>` or `<summary>`.
+- [ ] There is no Markdown, such as `**`, inside the HTML.
+- [ ] Everything needed to fulfil the request is mandatory in the form (`required` on fields, `data-required` on `ro-calendar`), each with a `ro-error`. Deliveries and visits use `data-min="today"`.
 - [ ] Every field has a `label`, every image has an `alt`, there is a single `h1`.
 - [ ] No colour written directly in the HTML or CSS.
 - [ ] It looks good with `data-theme="light"` too.

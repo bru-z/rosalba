@@ -340,7 +340,7 @@ Um campo só, desenhado como seis. Aceita colar e o preenchimento automático do
 
 ### Calendário
 
-As setas andam pelos dias e Page Up e Page Down trocam o mês. data-min e data-max limitam as datas.
+As setas andam pelos dias e Page Up e Page Down trocam o mês. data-min e data-max limitam as datas, e data-min="today" tira os dias que já passaram.
 
 ```html
 <div class="ro-calendar" data-ro-calendar data-name="visita" data-value="2027-03-14" data-min="2027-03-02"></div>
@@ -561,22 +561,14 @@ Imagem ou ícone, texto e uma ação no fim da linha.
 
 ### Sanfona
 
-Feita com details, do próprio HTML. Abrir uma fecha a outra.
+Escreva cada pergunta em h3 e a resposta logo abaixo. O rosalba.js transforma em perguntas que abrem e fecham.
 
 ```html
 <div class="ro-accordion">
-  <details name="duvidas" open>
-    <summary>Preciso instalar alguma coisa?</summary>
-    <p>Não. São dois arquivos: um de estilo e um de comportamento.</p>
-  </details>
-  <details name="duvidas">
-    <summary>Funciona com React ou Vue?</summary>
-    <p>Sim. As peças são classes de CSS. Depois de criar algo novo na tela, chame Rosalba.init().</p>
-  </details>
-  <details name="duvidas">
-    <summary>Posso trocar o rosa por outra cor?</summary>
-    <p>Pode. Mude --ro-accent e --ro-on-accent e tudo acompanha.</p>
-  </details>
+  <h3>Preciso instalar alguma coisa?</h3>
+  <p>Não. São dois arquivos: um de estilo e um de comportamento.</p>
+  <h3>Funciona com React ou Vue?</h3>
+  <p>Sim. As peças são classes de CSS.</p>
 </div>
 ```
 

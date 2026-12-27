@@ -23,7 +23,8 @@ for (const lang of ['pt', 'en']) {
   const count = CATALOG.slice(1).reduce((n, g) => n + g.items.length, 0);
   const pieces = CATALOG.flatMap(g => [
     `## ${say(g.pt, g.en)}\n\n${say(...g.about)}\n`,
-    ...g.items.map(i => {
+    ...g.items.map(item => {
+      const i = { ...item, ...item.ai };
       const code = speak(i.html, en).trim().replace(/(src|href)="site\/[^"]+"/g, `$1="${say('sua-imagem.webp', 'your-image.webp')}"`);
       return `### ${say(i.pt, i.en)}\n\n${say(...i.d)}\n\n\`\`\`${i.lang || 'html'}\n${code}\n\`\`\`\n${i.js ? `\n\`\`\`js\n${speak(i.js, en).trim()}\n\`\`\`\n` : ''}`;
     }),

@@ -135,8 +135,9 @@ Botão só com ícone leva `aria-label` com o que ele faz.
 
 - [ ] Todas as classes `ro-` existem em `components.md`.
 - [ ] Funciona em 360 px de largura, sem rolar para o lado.
-- [ ] As perguntas que abrem e fecham usam as tags `<details>` e `<summary>` de verdade, sem Markdown no meio do HTML.
-- [ ] Tudo o que é preciso para atender o pedido é obrigatório no formulário (`required` nos campos, `data-required` no `ro-calendar`), com um `ro-error` em cada um.
+- [ ] As perguntas que abrem e fecham são pares de `<h3>` e `<p>` dentro de `ro-accordion`, sem `<details>` nem `<summary>`.
+- [ ] Não há Markdown, como `**`, no meio do HTML.
+- [ ] Tudo o que é preciso para atender o pedido é obrigatório no formulário (`required` nos campos, `data-required` no `ro-calendar`), com um `ro-error` em cada um. Entregas e visitas usam `data-min="today"`.
 - [ ] Todo campo tem `label`, toda imagem tem `alt`, há um só `h1`.
 - [ ] Nenhuma cor escrita direto no HTML ou no CSS.
 - [ ] Fica bom com `data-theme="light"` também.

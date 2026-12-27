@@ -188,7 +188,7 @@ const CATALOG = [
   <label for="codigo">{{Código de 6 números|6-digit code}}</label>
   <input class="ro-otp" id="codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
 </div>` },
-  { id: 'calendario', pt: 'Calendário', en: 'Calendar', d: ['As setas andam pelos dias e Page Up e Page Down trocam o mês. data-min e data-max limitam as datas.', 'Arrow keys walk through the days, Page Up and Page Down change the month. data-min and data-max limit the dates.'], html: `
+  { id: 'calendario', pt: 'Calendário', en: 'Calendar', d: ['As setas andam pelos dias e Page Up e Page Down trocam o mês. data-min e data-max limitam as datas, e data-min="today" tira os dias que já passaram.', 'Arrow keys walk through the days, Page Up and Page Down change the month. data-min and data-max limit the dates, and data-min="today" removes days gone by.'], html: `
 <div class="ro-calendar" data-ro-calendar data-name="visita" data-value="2027-03-14" data-min="2027-03-02"></div>` },
   { id: 'data', pt: 'Campo de data', en: 'Date field', d: ['O calendário dentro de um balão. A data escolhida vai para o campo e para o formulário. Com data-required, o dia vira obrigatório.', 'The calendar inside a popover. The chosen date goes to the field and to the form. With data-required, a day has to be picked.'], html: `
 <div class="ro-field" style="max-width: 20rem">
@@ -318,7 +318,16 @@ const CATALOG = [
   <li><span class="ro-avatar">T</span><div><strong>Theo Ramos</strong><small>{{Dados e automação|Data and automation}}</small></div><button class="ro-btn ro-btn-sm">{{Convidar|Invite}}</button></li>
   <li><span class="ro-avatar">N</span><div><strong>Nina Prado</strong><small>{{Conteúdo|Content}}</small></div><span class="ro-badge">{{Convidada|Invited}}</span></li>
 </ul>` },
-  { id: 'sanfona', pt: 'Sanfona', en: 'Accordion', d: ['Feita com details, do próprio HTML. Abrir uma fecha a outra.', 'Built with the native details element. Opening one closes the other.'], html: `
+  { id: 'sanfona', pt: 'Sanfona', en: 'Accordion', d: ['Feita com details, do próprio HTML. Abrir uma fecha a outra.', 'Built with the native details element. Opening one closes the other.'],
+    /* No guia para IA: algumas trocam details e summary por outra coisa · In the AI guide: some AIs rewrite details and summary */
+    ai: { d: ['Escreva cada pergunta em h3 e a resposta logo abaixo. O rosalba.js transforma em perguntas que abrem e fecham.', 'Write each question in an h3 with its answer right below. rosalba.js turns them into questions that open and close.'], html: `
+<div class="ro-accordion">
+  <h3>{{Preciso instalar alguma coisa?|Do I need to install anything?}}</h3>
+  <p>{{Não. São dois arquivos: um de estilo e um de comportamento.|No. There are two files: one for styles and one for behaviour.}}</p>
+  <h3>{{Funciona com React ou Vue?|Does it work with React or Vue?}}</h3>
+  <p>{{Sim. As peças são classes de CSS.|Yes. The pieces are CSS classes.}}</p>
+</div>` },
+    html: `
 <div class="ro-accordion">
   <details name="duvidas" open>
     <summary>{{Preciso instalar alguma coisa?|Do I need to install anything?}}</summary>

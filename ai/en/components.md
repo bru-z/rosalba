@@ -340,7 +340,7 @@ One single field drawn as six. It accepts paste and phone autofill.
 
 ### Calendar
 
-Arrow keys walk through the days, Page Up and Page Down change the month. data-min and data-max limit the dates.
+Arrow keys walk through the days, Page Up and Page Down change the month. data-min and data-max limit the dates, and data-min="today" removes days gone by.
 
 ```html
 <div class="ro-calendar" data-ro-calendar data-name="visita" data-value="2027-03-14" data-min="2027-03-02"></div>
@@ -561,22 +561,14 @@ An image or icon, text and an action at the end of the row.
 
 ### Accordion
 
-Built with the native details element. Opening one closes the other.
+Write each question in an h3 with its answer right below. rosalba.js turns them into questions that open and close.
 
 ```html
 <div class="ro-accordion">
-  <details name="duvidas" open>
-    <summary>Do I need to install anything?</summary>
-    <p>No. There are two files: one for styles and one for behaviour.</p>
-  </details>
-  <details name="duvidas">
-    <summary>Does it work with React or Vue?</summary>
-    <p>Yes. The pieces are CSS classes. After adding something new to the page, call Rosalba.init().</p>
-  </details>
-  <details name="duvidas">
-    <summary>Can I swap the pink for another colour?</summary>
-    <p>You can. Change --ro-accent and --ro-on-accent and everything follows.</p>
-  </details>
+  <h3>Do I need to install anything?</h3>
+  <p>No. There are two files: one for styles and one for behaviour.</p>
+  <h3>Does it work with React or Vue?</h3>
+  <p>Yes. The pieces are CSS classes.</p>
 </div>
 ```
 

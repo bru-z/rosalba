@@ -399,7 +399,7 @@
   const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const calendar = box => {
     const lang = document.documentElement.lang || undefined, first = Number(box.dataset.first || 0);
-    const { min, max } = box.dataset, field = box.dataset.name ? el('input', { type: 'hidden', name: box.dataset.name }) : null;
+    const today = s => (s === 'today' ? iso(new Date()) : s), min = today(box.dataset.min), max = today(box.dataset.max), field = box.dataset.name ? el('input', { type: 'hidden', name: box.dataset.name }) : null;
     const start = box.dataset.value || '', empty = box.closest('[popover]') && $('span', invoker(box.closest('[popover]')) || box)?.textContent;
     let value = start, focus = value ? day(value) : new Date();
     if (!value && min && iso(focus) < min) focus = day(min);
@@ -693,6 +693,15 @@
     '.ro-carousel-track': t => { t.tabIndex = 0; },
     '[popovertarget]': b => { const box = document.getElementById(b.getAttribute('popovertarget')); if (box?.matches('.ro-menu, .ro-popover')) b.setAttribute('aria-expanded', 'false'); },
     '[data-ro-calendar]': calendar,
+    /* Pergunta em h3 e resposta logo abaixo viram uma sanfona · A question in h3 with its answer below becomes an accordion */
+    '.ro-accordion': box => {
+      for (const h of $$(':scope > h3', box)) {
+        const d = el('details', { name: idOf(box) }, el('summary'));
+        while (h.nextElementSibling && !h.nextElementSibling.matches('h3, details')) d.append(h.nextElementSibling);
+        h.before(d);
+        d.firstChild.append(h);
+      }
+    },
     '[data-ro-combo]': combo,
     '[data-ro-flow]': flow,
     '[data-ro-cart]': total,
