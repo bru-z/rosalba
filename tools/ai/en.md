@@ -14,6 +14,7 @@ Rosalba has %COUNT% components in `rosalba.css` and `rosalba.js`, with no depend
 3. Build the page with real copy about the person's subject. No "lorem ipsum".
 4. Write your own CSS only for the page's arrangement (columns, spacing), always with the kit's variables.
 5. Go through the list at the end before you hand it over.
+6. Hand over the whole code in a single code block (```` ```html ````), so the person can copy it with the button.
 
 ## A page's base
 
@@ -137,6 +138,7 @@ An icon-only button takes an `aria-label` that says what it does.
 - [ ] It works at 360 px wide, with no sideways scrolling.
 - [ ] Questions that open and close are pairs of `<h3>` and `<p>` inside `ro-accordion`, with no `<details>` or `<summary>`.
 - [ ] There is no Markdown, such as `**`, inside the HTML.
+- [ ] The script works even if line breaks get lost when copied: comments only with `/* */`, never `//`, a semicolon at the end of every statement and text in single quotes, with no backticks.
 - [ ] Everything needed to fulfil the request is mandatory in the form (`required` on fields, `data-required` on `ro-calendar`), each with a `ro-error`. Deliveries and visits use `data-min="today"`.
 - [ ] Every field has a `label`, every image has an `alt`, there is a single `h1`.
 - [ ] No colour written directly in the HTML or CSS.

@@ -153,14 +153,16 @@ Instead of building piece by piece, you can describe the page to Claude:
 2. Open a new chat with Claude, paste the guide and write your request at the end. For example:
 
    > Use this guide to build a page for my flower shop, with a catalogue of six bouquets, prices and an
-   > order form. Give it to me as a single file that I can save in the kit's folder.
+   > order form. Give it to me as a single file, inside a code block, that I can save in the kit's folder.
 
-3. Save the result as an `.html` file in the same folder as `rosalba.css` and open it in your browser.
+3. Copy the answer with the copy button on the code block. If you select it with the mouse, the code can lose its
+   line breaks and stop working.
+4. Save it as an `.html` file in the same folder as `rosalba.css` and open it in your browser.
 
 If you use Claude skills or Claude Code, take the [`ai/en`](ai/en) folder instead of pasting the text.
 
-> The guide was made for Claude. We also tested it with Gemini, which did well, and with Grok, where the questions
-> that open and close had to be fixed. With other AIs, check the result more carefully.
+> The guide was made for Claude. We also tested it with Gemini, Grok and the free ChatGPT: all three built the page,
+> but the last two needed a small fix. With other AIs, check the result more carefully.
 
 ## When something goes wrong
 

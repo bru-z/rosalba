@@ -153,14 +153,16 @@ Em vez de montar peça por peça, você pode descrever a página para o Claude:
 2. Abra uma conversa nova no Claude, cole o guia e escreva o pedido no fim. Por exemplo:
 
    > Use este guia para criar a página da minha floricultura, com catálogo de seis buquês, preços e um
-   > formulário de encomenda. Quero em um arquivo só, para eu salvar na pasta do kit.
+   > formulário de encomenda. Quero em um arquivo só, dentro de um bloco de código, para eu salvar na pasta do kit.
 
-3. Salve o resultado como um arquivo `.html` na mesma pasta do `rosalba.css` e abra no navegador.
+3. Copie a resposta pelo botão de copiar do bloco de código. Se você selecionar com o mouse, o código pode perder
+   as quebras de linha e parar de funcionar.
+4. Salve como um arquivo `.html` na mesma pasta do `rosalba.css` e abra no navegador.
 
 Quem usa skills do Claude ou o Claude Code pode usar a pasta [`ai/pt`](ai/pt) no lugar de colar o texto.
 
-> O guia foi feito para o Claude. Também testamos com o Gemini, que foi bem, e com o Grok, em que as perguntas
-> que abrem e fecham precisaram de conserto. Em outras IAs, confira o resultado com mais cuidado.
+> O guia foi feito para o Claude. Também testamos com o Gemini, o Grok e o ChatGPT gratuito: os três montaram a
+> página, mas os dois últimos precisaram de um pequeno conserto. Em outras IAs, confira o resultado com mais cuidado.
 
 ## Quando algo dá errado
 

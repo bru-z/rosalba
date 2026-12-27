@@ -79,9 +79,9 @@
   --ro-shadow: 0 1px 2px rgb(42 22 40 / .10), 0 12px 32px rgb(42 22 40 / .16);
   --ro-ease: cubic-bezier(.2, .8, .3, 1);
 }
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
-[data-theme="auto"] { color-scheme: light dark; }
+[data-theme="light"], :root[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"], :root[data-theme="dark"] { color-scheme: dark; }
+[data-theme="auto"], :root[data-theme="auto"] { color-scheme: light dark; }
 
 /* ==========================================================================
    Base
@@ -114,6 +114,8 @@
 .ro-stack { display: flex; flex-direction: column; align-items: stretch; gap: var(--gap, 1rem); }
 .ro-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, .75rem); }
 .ro-row-between { justify-content: space-between; }
+:where(.ro-stack, .ro-row, .ro-grid) > :where(p, h1, h2, h3, h4, ul, ol, dl, figure, blockquote) { margin-block: 0; }
+.ro-stack > .ro-badge { width: fit-content; }
 .ro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr)); gap: var(--gap, 1rem); }
 
 /* O espaço vale só para a caixa onde foi escrito · Spacing stays with the box it was set on */
