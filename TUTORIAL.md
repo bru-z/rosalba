@@ -57,6 +57,7 @@ exemplos e este tutorial.
 <img src="docs/passo-2.webp" width="100%" alt="A peça Cartão no site do kit, com o botão Copiar HTML destacado embaixo dela.">
 
 Abra o arquivo `index.html` com dois cliques. O site do kit abre no navegador, direto da pasta.
+Para só dar uma olhada antes de baixar, ele também está em [bru-z.github.io/rosalba](https://bru-z.github.io/rosalba/).
 
 - Aperte **Ctrl + K** para procurar uma peça pelo nome.
 - Mexa nas peças: os botões, menus e gráficos funcionam ali mesmo.

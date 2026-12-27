@@ -4,6 +4,10 @@
   <b><a href="#português">Português</a></b> &nbsp;·&nbsp; <b><a href="#english">English</a></b>
 </p>
 
+<p align="center">
+  <b>✨ <a href="https://bru-z.github.io/rosalba/">Ver ao vivo · See it live</a></b>
+</p>
+
 ## Português
 
 A **Rosalba** é um kit de componentes prontos para montar sites, painéis e chats: 92 peças e 56 ícones,
@@ -19,6 +23,12 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 ### Páginas de exemplo
 
 <img src="docs/paginas.webp" width="100%" alt="Quatro páginas de exemplo feitas com a Rosalba: portfólio, loja, painel de dados e chat com agente.">
+
+Abra e mexa em cada uma: [apresentação](https://bru-z.github.io/rosalba/examples/pt/landing.html) · [portfólio](https://bru-z.github.io/rosalba/examples/pt/portfolio.html) ·
+[loja](https://bru-z.github.io/rosalba/examples/pt/shop.html) · [painel](https://bru-z.github.io/rosalba/examples/pt/dashboard.html) ·
+[chat](https://bru-z.github.io/rosalba/examples/pt/chat.html) · [artigo](https://bru-z.github.io/rosalba/examples/pt/article.html) ·
+[configurações](https://bru-z.github.io/rosalba/examples/pt/settings.html) · [entrada](https://bru-z.github.io/rosalba/examples/pt/login.html) ·
+[erro 404](https://bru-z.github.io/rosalba/examples/pt/404.html).
 
 ### Como funciona
 
@@ -57,7 +67,8 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 </html>
 ```
 
-4. Abra o `index.html` do kit no navegador, escolha uma peça, clique em **Copiar HTML** e cole no lugar indicado.
+4. Abra o [site do kit](https://bru-z.github.io/rosalba/) ou o `index.html` da pasta, escolha uma peça,
+   clique em **Copiar HTML** e cole no lugar indicado.
 
 O tema pode ser `dark` (escuro), `light` (claro) ou `auto`, que segue o aparelho de cada pessoa. Para usar outras
 cores, a parte **Deixe com a sua cor** do `index.html` cria o tema para você.
@@ -70,7 +81,8 @@ O tutorial também mostra como [partir de uma das nove páginas prontas](TUTORIA
 
 O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 
-- **Em uma conversa:** clique em **Copiar o guia completo** no `index.html`, cole no chat e peça a página.
+- **Em uma conversa:** clique em **Copiar o guia completo** no [site do kit](https://bru-z.github.io/rosalba/#ia-guia),
+  cole no chat e peça a página.
 - **Como skill do Claude:** use a pasta [`ai/pt/rosalba`](ai/pt/rosalba). O tutorial mostra [como enviar](TUTORIAL.md#atalho-peça-para-a-ia).
 
 > **Funciona em outras IAs?** O guia foi feito para o Claude. Em dezembro de 2026, fizemos um mesmo pedido em outras três,
@@ -133,6 +145,12 @@ from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is noth
 
 <img src="docs/pages.webp" width="100%" alt="Four example pages made with Rosalba: portfolio, shop, dashboard and agent chat.">
 
+Open each one and play with it: [landing page](https://bru-z.github.io/rosalba/examples/en/landing.html) · [portfolio](https://bru-z.github.io/rosalba/examples/en/portfolio.html) ·
+[shop](https://bru-z.github.io/rosalba/examples/en/shop.html) · [dashboard](https://bru-z.github.io/rosalba/examples/en/dashboard.html) ·
+[chat](https://bru-z.github.io/rosalba/examples/en/chat.html) · [article](https://bru-z.github.io/rosalba/examples/en/article.html) ·
+[settings](https://bru-z.github.io/rosalba/examples/en/settings.html) · [sign in](https://bru-z.github.io/rosalba/examples/en/login.html) ·
+[404](https://bru-z.github.io/rosalba/examples/en/404.html).
+
 ### How it works
 
 <img src="docs/how-it-works.svg" width="100%" alt="You pick the pieces on the kit's site, or ask an AI with the guide. The HTML pieces are ready to copy and paste. With Rosalba's CSS and JavaScript they become your page: a website, a dashboard or a chat.">
@@ -170,7 +188,8 @@ from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is noth
 </html>
 ```
 
-4. Open the kit's `index.html` in your browser, pick a piece, click **Copy HTML** and paste it in the marked spot.
+4. Open the [kit's site](https://bru-z.github.io/rosalba/) or the `index.html` in the folder, pick a piece,
+   click **Copy HTML** and paste it in the marked spot.
 
 The theme can be `dark`, `light` or `auto`, which follows each person's device. To use other colours, the **Give it
 your colour** section of `index.html` builds the theme for you.
@@ -183,7 +202,8 @@ The tutorial also shows how to [start from one of the nine finished pages](TUTOR
 
 The guide teaches every piece and the visual rules. There are two ways to use it:
 
-- **In a chat:** click **Copy the full guide** in `index.html`, paste it into the chat and ask for your page.
+- **In a chat:** click **Copy the full guide** on the [kit's site](https://bru-z.github.io/rosalba/#ia-guia),
+  paste it into the chat and ask for your page.
 - **As a Claude skill:** use the [`ai/en/rosalba`](ai/en/rosalba) folder. The tutorial shows [how to add it](TUTORIAL.en.md#shortcut-ask-an-ai).
 
 > **Does it work with other AIs?** The guide was made for Claude. In December 2026 we gave the same request to three others,

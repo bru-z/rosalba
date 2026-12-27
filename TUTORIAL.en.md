@@ -57,6 +57,7 @@ the examples and this tutorial.
 <img src="docs/step-2.webp" width="100%" alt="The Card piece on the kit’s site, with the Copy HTML button highlighted below it.">
 
 Double-click the `index.html` file. The kit's site opens in your browser, straight from the folder.
+To take a look before downloading, it is also at [bru-z.github.io/rosalba](https://bru-z.github.io/rosalba/).
 
 - Press **Ctrl + K** to look for a piece by name.
 - Play with the pieces: the buttons, menus and charts work right there.
