@@ -48,7 +48,7 @@ const ThemeMaker = (() => {
       /* Claro: escurece até o branco e o fundo passarem de 4,5 para 1 · Light: darkens until white and the background pass 4.5 to 1 */
       let l = min(L, .62);
       while (l > .2 && [N.bg[0], N['surface-2'][0], '#ffffff'].some(b => contrast(toHex(l, C, H), b) < 4.55)) l -= .01;
-      /* Escuro: clareia até passar de 7 para 1 · Dark: lightens until it passes 7 to 1 */
+      /* Escuro: clareia até passar de 6,5 para 1 · Dark: lightens until it passes 6.5 to 1 */
       let d = max(L, .74);
       const soft = min(C, .15);
       while (d < .97 && (contrast(toHex(d, soft, H), N['surface-2'][1]) < 6.5 || contrast(toHex(d, soft, H), N.text[0]) < 6.5)) d += .01;

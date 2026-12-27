@@ -85,15 +85,27 @@ Double-click the `index.html` file. The kit's site opens in your browser, straig
 1. On the kit's site, pick a piece, such as **Card**, and click **Copy HTML**.
 2. In your editor, paste it below the `<!-- paste the pieces here -->` line and save.
 3. In the browser, press **F5** to refresh your page.
-4. Swap the words for your own. Change what sits between `>` and `<`; the rest can stay as it is.
+4. Swap the words for your own. They sit between `>` and `<`, like **Featured** in
+   `<h3 class="ro-heading">Featured</h3>`.
 
-Three things to watch:
+What is inside `<` and `>` can stay as it is, except in these cases:
 
 - **Images:** change the address in `src="..."` to your own photo, for example `src="photos/studio.jpg"`, and
   describe the photo in `alt="..."`.
+- **Links:** swap what is in `href="..."` for the address it should open, for example `href="contact.html"`.
 - **Repeated pieces:** if you use the same piece twice, change the `id` of the second one, because it cannot repeat.
-- **Pieces with JavaScript:** some, such as Confirm, have a second snippet under **See the code**. Paste that one
-  at the end of the page, between `<script>` and `</script>`, after the `rosalba.js` line.
+
+Some pieces, such as **Confirm**, have a second snippet, in JavaScript, under **See the code**. It goes at the end of
+the page, after the `rosalba.js` line, like this:
+
+```html
+<script src="rosalba.js"></script>
+<script>
+  /* paste the piece's second snippet here */
+</script>
+</body>
+</html>
+```
 
 ## Step 5: change the colours, if you like
 
@@ -131,7 +143,8 @@ GitHub Pages publishes websites for free. With it, anyone can see your page.
 5. Click **uploading an existing file** and drag in everything inside the `my-site` folder.
 6. Click **Commit changes**.
 7. Go to **Settings > Pages**. Under **Branch**, choose `main` and click **Save**.
-8. Wait a few minutes and refresh. The address shows at the top, something like `https://your-name.github.io/my-site/`.
+8. Wait a few minutes and refresh that same screen, **Settings > Pages**. When the **Visit site** button shows at the
+   top, the page is online. The address is next to it, something like `https://your-name.github.io/my-site/`.
 
 > Do not rename it in the kit's folder: there is already an `index.html` there, which is the demo site.
 >
@@ -185,8 +198,9 @@ If you use Claude skills or Claude Code, take the [`ai/en`](ai/en) folder instea
 | Menus and dialogs don't open | Check that the `<script src="rosalba.js"></script>` line is at the end of the page. |
 | I pasted a piece and nothing changed | Save the file and press F5. To clear the browser's memory, use Ctrl + F5. |
 | The photo doesn't show | The name in `src` must match the file exactly, including capitals, accents and the `.jpg` or `.png` ending. |
+| I sent the form and got nothing | The kit only takes care of the interface. To receive it for real, connect the page to a form service. |
 | Two identical pieces open the same dialog | They share the same `id`. Change it in the second one, on both the button and the dialog. |
-| The chart is blank | The table inside it needs a row of headings and numbers from the second column on. |
+| The chart says there is no data | The table inside it needs a row of headings and numbers from the second column on. |
 | The GitHub Pages address shows a 404 error | Wait a few minutes and check that the file is called `index.html`, all in lower case. |
 
 ---

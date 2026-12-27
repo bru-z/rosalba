@@ -72,14 +72,14 @@ Para mudar, troque as variáveis em `:root`, no fim do `rosalba.css` ou em um CS
 
 ## Regras do visual
 
-- **Cores:** só com variáveis, como `var(--ro-accent)`. As principais são `--ro-bg`, `--ro-surface`, `--ro-surface-2`, `--ro-text`, `--ro-muted`, `--ro-accent`, `--ro-on-accent`, `--ro-line` e `--ro-line-strong`. Para estados: `--ro-ok`, `--ro-warn`, `--ro-bad`, `--ro-info`.
+- **Cores:** nas peças e na página, só com variáveis, como `var(--ro-accent)`. Código de cor, como `#06785f`, só no tema, dentro de `:root`. As principais são `--ro-bg`, `--ro-surface`, `--ro-surface-2`, `--ro-text`, `--ro-muted`, `--ro-accent`, `--ro-on-accent`, `--ro-line` e `--ro-line-strong`. Para estados: `--ro-ok`, `--ro-warn`, `--ro-bad`, `--ro-info`.
 - **Um botão principal por tela** (`ro-btn-primary`). Os outros são `ro-btn`, `ro-btn-soft` ou `ro-btn-ghost`.
 - **A linha dupla** (`ro-card-framed`) marca uma coisa só: o plano recomendado, o item em destaque.
 - **Letras:** `ro-display` só no título da página, `ro-title` nas seções, `ro-heading` nos cartões. O resto usa a letra comum.
 - **Enfeites com cuidado:** no máximo um arco (`ro-arch`) e uma divisória de pérolas (`ro-divider`) por página. Corações só onde o kit já usa.
 - **Nem tudo é cartão.** Texto corrido, listas e colunas simples deixam a página respirar.
 - **Espaços:** `ro-stack`, `ro-row` e `ro-grid`, com `style="--gap: 1.5rem"`. Em `ro-grid`, `--min` é a largura mínima de cada coluna. Os títulos vêm sem margem: ponha cada seção em um `ro-stack`, como na base, para nada ficar colado.
-- **Gráficos:** uma tabela dentro de `ro-chart`, com `data-type` igual a `line`, `columns`, `bars` ou `donut`. Até quatro cores por gráfico.
+- **Gráficos:** uma tabela dentro de `ro-chart`, com `data-type` igual a `line`, `columns`, `bars` ou `donut`. Até quatro cores por gráfico. A rosca (`donut`) só aceita números positivos.
 
 ## Regras dos textos
 
@@ -93,6 +93,8 @@ Para mudar, troque as variáveis em `:root`, no fim do `rosalba.css` ou em um CS
 ## O que o JavaScript faz
 
 Ele liga sozinho tudo o que já está na página. Depois de criar HTML novo, chame `Rosalba.init(elemento)`.
+
+O kit cuida só da interface: não envia formulários, não guarda dados e não cobra. Se a página precisar disso, avise a pessoa de que falta ligar a um serviço ou sistema.
 
 | Função | Para quê |
 |---|---|
@@ -141,6 +143,6 @@ Botão só com ícone leva `aria-label` com o que ele faz.
 - [ ] O script funciona mesmo se as quebras de linha se perderem na cópia: comentários só com `/* */`, nunca com `//`, ponto e vírgula no fim de cada comando e textos entre aspas simples, sem crase.
 - [ ] Tudo o que é preciso para atender o pedido é obrigatório no formulário (`required` nos campos, `data-required` no `ro-calendar`), com um `ro-error` em cada um. Entregas e visitas usam `data-min="today"`.
 - [ ] Todo campo tem `label`, toda imagem tem `alt`, há um só `h1`.
-- [ ] Nenhuma cor escrita direto no HTML ou no CSS.
+- [ ] Nenhum código de cor no HTML ou no CSS, fora das variáveis do tema em `:root`.
 - [ ] Fica bom com `data-theme="light"` também.
 - [ ] Os `id` não se repetem.

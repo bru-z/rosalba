@@ -1,4 +1,4 @@
-/*! Rosalba 0.2.0 · (c) 2026 Bru Z. · MIT · https://github.com/bru-z/rosalba
+/*! Rosalba 0.3.0 · (c) 2026 Bru Z. · MIT · https://github.com/bru-z/rosalba
     Componentes prontos para montar a sua página. Ao usar, mantenha este crédito e a licença abaixo.
     Ready-made components to build your page. When you use it, keep this credit and the license below.
 
@@ -96,7 +96,7 @@
 .ro-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Tipografia · Type */
-.ro-display, .ro-title, .ro-heading { margin: 0; font-family: var(--ro-font-display); font-style: var(--ro-font-display-style); font-weight: 600; text-wrap: balance; }
+.ro-display, .ro-title, .ro-heading { margin: 0; font-family: var(--ro-font-display); font-style: var(--ro-font-display-style); font-weight: 600; text-wrap: balance; overflow-wrap: break-word; }
 .ro-display { font-size: clamp(2.75rem, 7vw, 5rem); line-height: 1; letter-spacing: -.02em; }
 .ro-title { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.01em; }
 .ro-heading { font-size: 1.5rem; line-height: 1.2; }
@@ -152,7 +152,7 @@
 .ro-btn[aria-busy="true"]::before { content: ""; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ro-spin .8s linear infinite; }
 .ro-btn[aria-pressed="true"] { border-color: var(--ro-accent); color: var(--ro-accent); }
 
-.ro-btn-group { display: inline-flex; }
+.ro-btn-group { display: inline-flex; flex-wrap: wrap; max-width: 100%; }
 .ro-btn-group > .ro-btn { border-radius: 0; margin-inline-start: -1px; }
 .ro-btn-group > .ro-btn:first-child { border-start-start-radius: var(--ro-r); border-end-start-radius: var(--ro-r); margin: 0; }
 .ro-btn-group > .ro-btn:last-child { border-start-end-radius: var(--ro-r); border-end-end-radius: var(--ro-r); }
@@ -250,19 +250,19 @@ textarea.ro-input { min-height: 6.5rem; resize: vertical; field-sizing: content;
 .ro-slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ro-accent); outline-offset: 3px; }
 .ro-slider:focus-visible::-moz-range-thumb { outline: 2px solid var(--ro-accent); outline-offset: 3px; }
 
-.ro-stepper { display: inline-flex; align-items: center; width: fit-content; border: 1px solid var(--ro-line-strong); border-radius: var(--ro-r); background: var(--ro-surface); }
+.ro-stepper { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; border: 1px solid var(--ro-line-strong); border-radius: var(--ro-r); background: var(--ro-surface); }
 .ro-stepper > .ro-btn { border-color: transparent; }
 .ro-stepper > .ro-btn:hover { outline-offset: -4px; }
-.ro-stepper > input { appearance: textfield; width: 3.5rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--ro-text); font: 600 1rem var(--ro-font-body); font-variant-numeric: tabular-nums; text-align: center; }
+.ro-stepper > input { appearance: textfield; flex: 0 1 3.5rem; width: 3.5rem; min-width: 1.5rem; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--ro-text); font: 600 1rem var(--ro-font-body); font-variant-numeric: tabular-nums; text-align: center; }
 .ro-stepper > input::-webkit-inner-spin-button { appearance: none; }
 
 .ro-otp {
-  --n: 6; --cell: 2.6rem; --step: 3.1rem; width: calc(var(--n) * var(--step) + 1ch); max-width: none; height: 3.5rem; padding: 0 0 0 calc((var(--cell) - 1ch) / 2); border: 0;
+  --n: 6; --step: 3.1rem; --cell: calc(var(--step) * .84); width: calc(var(--n) * var(--step) + 1ch); max-width: none; height: 3.5rem; padding: 0 0 0 calc((var(--cell) - 1ch) / 2); border: 0;
   background: repeating-linear-gradient(90deg, var(--ro-line-strong) 0 var(--cell), transparent var(--cell) var(--step)) 0 100% / 100% 2px no-repeat, repeating-linear-gradient(90deg, var(--ro-surface-2) 0 var(--cell), transparent var(--cell) var(--step));
   clip-path: inset(0 calc(1ch + var(--step) - var(--cell)) 0 0); color: var(--ro-text); font: 600 1.5rem var(--ro-font-code); letter-spacing: calc(var(--step) - 1ch);
 }
 .ro-otp:focus-visible { outline: none; background-image: repeating-linear-gradient(90deg, var(--ro-accent) 0 var(--cell), transparent var(--cell) var(--step)), repeating-linear-gradient(90deg, var(--ro-surface-2) 0 var(--cell), transparent var(--cell) var(--step)); background-size: 100% 4px, auto; }
-@media (max-width: 420px) { .ro-otp { --cell: 2.1rem; --step: 2.5rem; font-size: 1.25rem; } }
+@media (max-width: 420px) { .ro-otp { --step: min(2.5rem, calc((100vw - 4rem) / (var(--n) + .5))); font-size: 1.25rem; } }
 
 .ro-rating { display: inline-flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; border: 0; }
 .ro-rating > legend { padding: 0; font: 600 .9375rem/1.4 var(--ro-font-body); }
@@ -737,6 +737,8 @@ button.ro-chip:hover, a.ro-chip:hover { border-color: var(--ro-accent); backgrou
 .ro-chart text { fill: var(--ro-muted); font-variant-numeric: tabular-nums; }
 .ro-chart text.ro-chart-strong { fill: var(--ro-text); font-weight: 600; }
 .ro-chart-grid { stroke: var(--ro-line); stroke-width: 1; }
+.ro-chart-none { fill: var(--ro-line); }
+.ro-chart-empty { margin: 0; color: var(--ro-muted); }
 .ro-chart-axis { stroke: var(--ro-line-strong); stroke-width: 1; }
 .ro-chart-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 0 0 .75rem; padding: 0; font-size: .875rem; list-style: none; }
 .ro-chart-legend > li { display: flex; align-items: center; gap: .45rem; }

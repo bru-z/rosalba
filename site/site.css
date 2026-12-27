@@ -112,7 +112,8 @@ body { overflow-x: clip; }
 @media (max-width: 40rem) {
   .s-search { padding-inline: .7rem; }
   .s-search > :not(.ro-i) { display: none; }
-  .s-top { gap: .5rem; }
+  .s-top { flex-wrap: wrap; gap: .5rem; }
+  .s-step { flex-wrap: wrap; }
   .s-view { padding: 1.5rem 1rem; }
   .s-device { display: none; }
   .s-art :is(.s-f-think, .s-f-switch) { display: none; }

@@ -85,15 +85,27 @@ Abra o arquivo `index.html` com dois cliques. O site do kit abre no navegador, d
 1. No site do kit, escolha uma peça, como **Cartão**, e clique em **Copiar HTML**.
 2. No editor, cole embaixo da linha `<!-- cole as peças aqui -->` e salve.
 3. No navegador, aperte **F5** para atualizar a sua página.
-4. Troque os textos pelos seus. O que muda é o que está entre `>` e `<`; o resto pode ficar como está.
+4. Troque os textos pelos seus. Eles ficam entre `>` e `<`, como **Em destaque** em
+   `<h3 class="ro-heading">Em destaque</h3>`.
 
-Três cuidados:
+O que está dentro de `<` e `>` pode ficar como está, menos nestes casos:
 
 - **Imagens:** troque o endereço em `src="..."` pelo da sua foto, por exemplo `src="fotos/atelie.jpg"`, e
   descreva a foto em `alt="..."`.
+- **Links:** troque o que está em `href="..."` pelo endereço que deve abrir, por exemplo `href="contato.html"`.
 - **Peças repetidas:** se usar a mesma peça duas vezes, mude o `id` da segunda, porque ele não pode se repetir.
-- **Peças com JavaScript:** algumas, como a Confirmação, têm um segundo código em **Ver o código**. Cole esse
-  no fim da página, entre `<script>` e `</script>`, depois da linha do `rosalba.js`.
+
+Algumas peças, como a **Confirmação**, têm um segundo código, em JavaScript, dentro de **Ver o código**. Ele vai no
+fim da página, depois da linha do `rosalba.js`, assim:
+
+```html
+<script src="rosalba.js"></script>
+<script>
+  /* cole aqui o segundo código da peça */
+</script>
+</body>
+</html>
+```
 
 ## Passo 5: troque as cores, se quiser
 
@@ -132,7 +144,8 @@ O GitHub Pages publica sites de graça. Com ele, a página fica visível para qu
 5. Clique em **uploading an existing file** e arraste tudo o que está dentro da pasta `meu-site`.
 6. Clique em **Commit changes**.
 7. Vá em **Settings > Pages**. Em **Branch**, escolha `main` e clique em **Save**.
-8. Espere uns minutos e atualize. O endereço aparece no alto, parecido com `https://seu-nome.github.io/meu-site/`.
+8. Espere uns minutos e atualize essa mesma tela, **Settings > Pages**. Quando o botão **Visit site** aparecer no
+   alto, a página está no ar. O endereço fica ao lado, parecido com `https://seu-nome.github.io/meu-site/`.
 
 > Não mude o nome na pasta do kit: lá já existe um `index.html`, que é o site de demonstração.
 >
@@ -186,8 +199,9 @@ Quem usa skills do Claude ou o Claude Code pode usar a pasta [`ai/pt`](ai/pt) no
 | Os menus e as janelas não abrem | Confira se a linha `<script src="rosalba.js"></script>` está no fim da página. |
 | Colei uma peça e nada mudou | Salve o arquivo e aperte F5. Para limpar a memória do navegador, use Ctrl + F5. |
 | A foto não aparece | O nome em `src` precisa ser igual ao do arquivo, com maiúsculas, acentos e o final `.jpg` ou `.png`. |
+| Enviei o formulário e não recebi nada | O kit cuida só da aparência. Para receber de verdade, ligue a página a um serviço de formulários. |
 | Duas peças iguais abrem a mesma janela | As duas têm o mesmo `id`. Mude na segunda, no botão e na janela. |
-| O gráfico saiu em branco | A tabela dentro dele precisa de uma linha de títulos e de números a partir da segunda coluna. |
+| O gráfico diz que não há dados | A tabela dentro dele precisa de uma linha de títulos e de números a partir da segunda coluna. |
 | O endereço do GitHub Pages mostra erro 404 | Espere alguns minutos e confira se o arquivo se chama `index.html`, todo em minúsculas. |
 
 ---

@@ -1,4 +1,4 @@
-/*! Rosalba 0.2.0 · (c) 2026 Bru Z. · MIT · https://github.com/bru-z/rosalba
+/*! Rosalba 0.3.0 · (c) 2026 Bru Z. · MIT · https://github.com/bru-z/rosalba
     Só o que o HTML e o CSS não fazem sozinhos. Sem dependências.
     Only what HTML and CSS can't do on their own. No dependencies.
     Mantenha este crédito; a licença está no rosalba.css · Keep this credit; the license is in rosalba.css */
@@ -540,26 +540,37 @@
 
   /* ---------- Gráficos · Charts  (leem a tabela / they read the table) ---------- */
   const number = s => {
-    s = s.replace(/[^\d.,-]/g, '');
+    s = s.replace(/\u2212/g, '-').replace(/[^\d.,-]/g, '');
     if (/,\d{1,2}$/.test(s) || (pt() && /,/.test(s))) s = s.replace(/\./g, '').replace(',', '.');
     else if (pt() && /^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
     else s = s.replace(/,/g, '');
     return parseFloat(s) || 0;
   };
-  const fmt = v => v.toLocaleString(document.documentElement.lang || undefined, { maximumFractionDigits: 1 });
-  const nice = max => { const p = 10 ** Math.floor(Math.log10(max || 1)); const step = [.2, .25, .5, 1, 2, 2.5].map(k => k * p).find(k => max / k <= 4.5) || p; return { step, top: Math.ceil(max / step - 1e-9) * step || step }; };
+  const fmt = (v, digits = 1) => v.toLocaleString(document.documentElement.lang || undefined, { maximumFractionDigits: digits });
+  /* Escala redonda, sempre com o zero dentro · Round scale, always including zero */
+  const nice = (lo, hi) => {
+    if (lo === hi) return { step: 1, from: 0, to: 1 };
+    const d = hi - lo, p = 10 ** Math.floor(Math.log10(d)), step = [.2, .25, .5, 1, 2, 2.5].map(k => k * p).find(k => d / k <= 4.5) || p;
+    return { step, from: Math.floor(lo / step + 1e-9), to: Math.ceil(hi / step - 1e-9) };
+  };
   const colour = i => `var(--ro-c${i + 1})`;
   const readTable = t => {
     const rows = [...t.rows].map(r => [...r.cells].map(c => c.textContent.trim()));
-    const [head, ...body] = rows;
-    return { names: head.slice(1), labels: body.map(r => r[0]), series: head.slice(1).map((_, i) => body.map(r => number(r[i + 1]))), raw: body.map(r => r.slice(1)) };
+    const [head = [], ...body] = rows, names = head.slice(1), raw = body.map(r => names.map((_, i) => r[i + 1] || ''));
+    return { names, labels: body.map(r => r[0]), series: names.map((_, i) => raw.map(r => number(r[i]))), raw };
   };
   const chart = fig => {
     const table = $('table', fig), type = fig.dataset.type || 'line', data = readTable(table);
+    /* Sem dados: avisa, e desenha quando a tabela for preenchida e Rosalba.init() rodar · No data: says so, and draws once the table is filled and Rosalba.init() runs */
+    $('.ro-chart-empty', fig)?.remove();
+    table.hidden = !data.names.length || !data.labels.length;
+    if (table.hidden) { table.before(el('p', { class: 'ro-chart-empty' }, say('Ainda não há dados para mostrar.', 'There is no data to show yet.'))); done.get(fig)?.delete('.ro-chart'); return; }
     const plot = el('div', { class: 'ro-chart-plot' }), tipBox = el('div', { class: 'ro-chart-tip', hidden: true });
-    const share = type === 'donut', many = share ? data.labels : data.names, total = share ? data.series[0].reduce((a, b) => a + b, 0) : 0;
+    const share = type === 'donut', many = share ? data.labels : data.names;
+    const parts = share ? data.series[0].map(v => Math.max(v, 0)) : [], total = parts.reduce((a, b) => a + b, 0), percent = i => `${total ? Math.round(parts[i] / total * 100) : 0}%`;
+    if (share && data.series[0].some(v => v < 0)) console.warn('Rosalba: a rosca só aceita números positivos / donut charts only take positive numbers', fig);
     if (many.length > 4) console.warn('Rosalba: até 4 cores por gráfico / up to 4 colours per chart', fig);
-    const legend = many.length > 1 ? el('ul', { class: 'ro-chart-legend', 'data-line': type === 'line' }, ...many.map((n, i) => el('li', { '--c': colour(i) }, n, share ? el('b', {}, `${Math.round(data.series[0][i] / total * 100)}%`) : null))) : null;
+    const legend = many.length > 1 ? el('ul', { class: 'ro-chart-legend', 'data-line': type === 'line' }, ...many.map((n, i) => el('li', { '--c': colour(i) }, n, share ? el('b', {}, percent(i)) : null))) : null;
     const wrap = el('div', { class: 'ro-table-wrap' });
     const more = el('details', {}, el('summary', {}, say('Ver os números', 'See the numbers')), wrap);
     table.before(...[legend, plot].filter(Boolean));
@@ -588,12 +599,15 @@
       const text = (x, y, t, a = {}) => s.appendChild(svg('text', { x, y, ...a }, t));
 
       if (type === 'donut') {
-        const R = 92, r = 66, cx = W / 2, cy = H / 2, gap = data.labels.length > 1 ? 2 : 0;
+        const R = 92, r = 66, cx = W / 2, cy = H / 2;
+        const ring = `M${cx - R} ${cy}A${R} ${R} 0 1 1 ${cx + R} ${cy}A${R} ${R} 0 1 1 ${cx - R} ${cy}ZM${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`;
         let a0 = -Math.PI / 2;
-        data.series[0].forEach((v, i) => {
-          const a1 = a0 + v / total * Math.PI * 2, o = gap / 2 / R, n = gap / 2 / r, big = a1 - a0 > Math.PI ? 1 : 0;
+        if (!total) s.append(svg('path', { d: ring, class: 'ro-chart-none' }));
+        parts.forEach((v, i) => {
+          if (!v) return;
+          const turn = v / total * Math.PI * 2, a1 = a0 + turn, o = Math.min(1 / R, turn / 3), n = Math.min(1 / r, turn / 3), big = turn > Math.PI ? 1 : 0;
           const p = (rad, a) => `${cx + rad * Math.cos(a)} ${cy + rad * Math.sin(a)}`, mid = (a0 + a1) / 2;
-          s.append(mark(svg('path', { fill: colour(i), d: `M${p(R, a0 + o)}A${R} ${R} 0 ${big} 1 ${p(R, a1 - o)}L${p(r, a1 - n)}A${r} ${r} 0 ${big} 0 ${p(r, a0 + n)}Z` }), data.labels[i], () => [[colour(i), `${Math.round(v / total * 100)}%`, data.raw[i][0]]], () => [cx + 80 * Math.cos(mid), cy + 80 * Math.sin(mid)]));
+          s.append(mark(svg('path', { fill: colour(i), d: v === total ? ring : `M${p(R, a0 + o)}A${R} ${R} 0 ${big} 1 ${p(R, a1 - o)}L${p(r, a1 - n)}A${r} ${r} 0 ${big} 0 ${p(r, a0 + n)}Z` }), data.labels[i], () => [[colour(i), percent(i), data.raw[i][0]]], () => [cx + 80 * Math.cos(mid), cy + 80 * Math.sin(mid)]));
           a0 = a1;
         });
         text(cx, cy + 2, fmt(total), { 'text-anchor': 'middle', class: 'ro-chart-strong', style: 'font-size:28px' });
@@ -601,40 +615,41 @@
         return;
       }
 
-      const max = Math.max(...flat);
+      const max = Math.max(...flat), lo = Math.min(0, ...flat), hi = Math.max(0, max);
       if (type === 'bars') {
         const names = data.labels.map((l, i) => text(0, i * 38 + 23, l)), left = Math.min(Math.max(...names.map(n => n.getComputedTextLength())) + 12, W * .45);
         const ends = data.raw.map(r => r[0]), right = Math.max(...ends.map(e => e.length)) * 8 + 10;
+        const room = Math.max(W - left - right * (lo < 0 ? 2 : 1), 0), zero = left + (lo < 0 ? right - lo / (hi - lo) * room : 0);
         data.series[0].forEach((v, i) => {
-          const w = Math.max(v / max * (W - left - right), 2), y = i * 38 + 8, r = Math.min(4, w);
-          s.append(mark(svg('path', { fill: colour(0), d: `M${left} ${y}h${w - r}q${r} 0 ${r} ${r}v${20 - 2 * r}q0 ${r} ${-r} ${r}h${r - w}z` }), data.labels[i], () => rowsAt(i), () => [left + w, y]));
-          text(left + w + 7, y + 15, ends[i], { class: 'ro-chart-strong' });
+          const w = Math.max(Math.abs(v) / (hi - lo || 1) * room, 2), y = i * 38 + 8, r = Math.min(4, w), d = v < 0 ? -1 : 1;
+          s.append(mark(svg('path', { fill: colour(0), d: `M${zero} ${y}h${d * (w - r)}q${d * r} 0 ${d * r} ${r}v${20 - 2 * r}q0 ${r} ${-d * r} ${r}h${d * (r - w)}z` }), data.labels[i], () => rowsAt(i), () => [zero + d * w, y]));
+          text(zero + d * (w + 7), y + 15, ends[i], { class: 'ro-chart-strong', 'text-anchor': v < 0 ? 'end' : 'start' });
         });
-        s.append(svg('line', { x1: left, x2: left, y1: 0, y2: H, class: 'ro-chart-axis' }));
+        s.append(svg('line', { x1: zero, x2: zero, y1: 0, y2: H, class: 'ro-chart-axis' }));
         return;
       }
 
-      const { step, top } = nice(max), ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
-      const left = Math.max(...ticks.map(t => fmt(t).length)) * 7.6 + 10, base = H - 26, ceil = 12, right = type === 'line' ? 12 : 0;
-      const y = v => base - v / top * (base - ceil), n = data.labels.length;
-      ticks.forEach(t => { s.append(svg('line', { x1: left, x2: W, y1: y(t), y2: y(t), class: t ? 'ro-chart-grid' : 'ro-chart-axis' })); text(left - 8, y(t) + 4, fmt(t), { 'text-anchor': 'end' }); });
+      const { step, from, to } = nice(lo, hi), ticks = Array.from({ length: to - from + 1 }, (_, i) => (from + i) * step), digits = Math.max(1, 1 - Math.floor(Math.log10(step)));
+      const left = Math.max(...ticks.map(t => fmt(t, digits).length)) * 7.6 + 10, base = H - 26, ceil = 12, right = type === 'line' ? 12 : 0;
+      const y = v => base - (v / step - from) / (to - from) * (base - ceil), zero = y(0), n = data.labels.length;
+      ticks.forEach(t => { s.append(svg('line', { x1: left, x2: W, y1: y(t), y2: y(t), class: t ? 'ro-chart-grid' : 'ro-chart-axis' })); text(left - 8, y(t) + 4, fmt(t, digits), { 'text-anchor': 'end' }); });
       const slot = (W - left - right) / (type === 'line' ? Math.max(n - 1, 1) : n), cx = i => left + (type === 'line' ? 8 + i * ((W - left - right - 8) / Math.max(n - 1, 1)) : slot * (i + .5));
       const every = Math.ceil(Math.max(...data.labels.map(l => l.length * 7.4 + 10)) / slot);
-      data.labels.forEach((l, i) => { if ((n - 1 - i) % every === 0) text(cx(i), H - 6, l, { 'text-anchor': type === 'line' && i === n - 1 ? 'end' : type === 'line' && i === 0 ? 'start' : 'middle' }); });
+      data.labels.forEach((l, i) => { if ((n - 1 - i) % every === 0) text(cx(i), H - 6, l, { 'text-anchor': type === 'line' && i === 0 ? 'start' : type === 'line' && i === n - 1 ? 'end' : 'middle' }); });
 
       if (type === 'columns') {
         const k = data.names.length, w = Math.min(24, (slot * .72 - 2 * (k - 1)) / k);
         data.labels.forEach((l, i) => data.series.forEach((ser, j) => {
-          const v = ser[i], x = cx(i) - (w * k + 2 * (k - 1)) / 2 + j * (w + 2), h = Math.max(base - y(v), 1), r = Math.min(4, h, w / 2);
-          s.append(mark(svg('path', { fill: colour(j), d: `M${x} ${base}v${r - h}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z` }), l, () => [[colour(j), k > 1 ? data.names[j] : '', data.raw[i][j]]], () => [x + w, y(v)]));
+          const v = ser[i], x = cx(i) - (w * k + 2 * (k - 1)) / 2 + j * (w + 2), h = Math.max(Math.abs(zero - y(v)), 1), r = Math.min(4, h, w / 2), d = v < 0 ? -1 : 1;
+          s.append(mark(svg('path', { fill: colour(j), d: `M${x} ${zero}v${d * (r - h)}q0 ${-d * r} ${r} ${-d * r}h${w - 2 * r}q${r} 0 ${r} ${d * r}v${d * (h - r)}z` }), l, () => [[colour(j), k > 1 ? data.names[j] : '', data.raw[i][j]]], () => [x + w, Math.min(y(v), zero)]));
         }));
-        if (k === 1) { const i = data.series[0].indexOf(max); text(cx(i), y(max) - 6, data.raw[i][0], { 'text-anchor': 'middle', class: 'ro-chart-strong' }); }
+        if (k === 1 && max > 0) { const i = data.series[0].indexOf(max); text(cx(i), y(max) - 6, data.raw[i][0], { 'text-anchor': 'middle', class: 'ro-chart-strong' }); }
         return;
       }
 
       data.series.forEach((ser, j) => {
         const pts = ser.map((v, i) => `${cx(i)} ${y(v)}`).join('L');
-        if (data.series.length === 1) s.append(svg('path', { d: `M${cx(0)} ${base}L${pts}L${cx(n - 1)} ${base}Z`, fill: colour(j), opacity: .1 }));
+        if (data.series.length === 1) s.append(svg('path', { d: `M${cx(0)} ${zero}L${pts}L${cx(n - 1)} ${zero}Z`, fill: colour(j), opacity: .1 }));
         s.append(svg('path', { d: `M${pts}`, fill: 'none', stroke: colour(j), 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
       });
       const dots = i => data.series.map((ser, j) => svg('circle', { cx: cx(i), cy: y(ser[i]), r: 5, fill: colour(j), stroke: 'var(--ro-surface)', 'stroke-width': 2 }));
@@ -645,7 +660,7 @@
       const point = i => { at = clamp(i, 0, n - 1); cross.replaceChildren(svg('line', { x1: cx(at), x2: cx(at), y1: ceil, y2: base, class: 'ro-chart-axis' }), ...dots(at)); cross.setAttribute('visibility', 'visible'); show(data.labels[at], rowsAt(at), cx(at), Math.min(...data.series.map(q => y(q[at])))); };
       const off = () => { cross.setAttribute('visibility', 'hidden'); hide(); };
       set(s, { tabindex: 0, 'aria-label': `${cap}. ${say('Use as setas para ver cada ponto.', 'Use the arrow keys to read each point.')}`, role: 'application' });
-      s.addEventListener('pointermove', e => { const x = e.clientX - s.getBoundingClientRect().left; point(Math.round((x - cx(0)) / ((cx(n - 1) - cx(0)) / Math.max(n - 1, 1)))); });
+      s.addEventListener('pointermove', e => { const x = e.clientX - s.getBoundingClientRect().left; point(Math.round((x - cx(0)) / ((cx(n - 1) - cx(0)) / Math.max(n - 1, 1) || 1))); });
       s.addEventListener('pointerleave', off);
       s.addEventListener('focus', () => { if (s.matches(':focus-visible')) point(at); });
       s.addEventListener('blur', off);
@@ -656,7 +671,10 @@
     new ResizeObserver(() => requestAnimationFrame(() => { if (plot.clientWidth !== last) { last = plot.clientWidth; draw(); } })).observe(plot);
   };
   const spark = node => {
-    const v = node.dataset.roSpark.split(/[\s,]+/).map(Number), lo = Math.min(...v), hi = Math.max(...v);
+    const v = node.dataset.roSpark.split(/[\s,]+/).filter(Boolean).map(Number).filter(Number.isFinite);
+    if (!v.length) return;
+    if (v.length < 2) v.push(v[0]);
+    const lo = Math.min(...v), hi = Math.max(...v);
     const xy = v.map((n, i) => `${(i / (v.length - 1)) * 100} ${36 - ((n - lo) / (hi - lo || 1)) * 32}`);
     node.replaceChildren(
       svg('path', { d: `M${xy.join('L')}`, fill: 'none', stroke: 'var(--ro-line-strong)', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
@@ -767,6 +785,6 @@
 
   const saved = store.get('ro-theme');
   if (saved && !document.documentElement.hasAttribute('data-theme-fixed')) document.documentElement.dataset.theme = saved;
-  globalThis.Rosalba = { version: '0.2.0', init, toast, confirm, copy, stream, highlight, theme };
+  globalThis.Rosalba = { version: '0.3.0', init, toast, confirm, copy, stream, highlight, theme };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => init()) : init();
 })();

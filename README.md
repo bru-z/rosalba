@@ -24,20 +24,38 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 
 <img src="docs/como-funciona.svg" width="100%" alt="Você escolhe as peças no site do kit, ou pede para a IA com o guia. As peças em HTML ficam prontas para copiar e colar. Com o CSS e o JavaScript da Rosalba, viram a sua página: um site, um painel ou um chat.">
 
+> **A Rosalba cuida da aparência.** Os formulários, a loja e o chat já respondem aos cliques, mas receber pedidos,
+> guardar dados, fazer login ou cobrar depende de um serviço ou sistema ligado à página.
+
 ### Crie a sua página
 
 **👉 O [TUTORIAL.md](TUTORIAL.md) explica tudo passo a passo, sem precisar programar.** Em resumo:
 
-1. Copie `rosalba.css`, `rosalba.js` e a pasta `fonts` para o seu projeto.
-2. Ligue os dois arquivos na sua página:
+1. Baixe o projeto no botão verde **Code > Download ZIP** e extraia a pasta.
+2. Copie `rosalba.css`, `rosalba.js` e a pasta `fonts` para a pasta da sua página.
+3. Crie nela um arquivo `.html` com esta base:
 
 ```html
+<!doctype html>
 <html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha página</title>
 <link rel="stylesheet" href="rosalba.css">
-<script src="rosalba.js" defer></script>
+</head>
+<body class="ro">
+
+<main class="ro-container ro-stack">
+  <!-- cole as peças aqui -->
+</main>
+
+<script src="rosalba.js"></script>
+</body>
+</html>
 ```
 
-3. Baixe o projeto, abra o `index.html` no navegador, escolha uma peça e clique em **Copiar HTML**.
+4. Abra o `index.html` do kit no navegador, escolha uma peça, clique em **Copiar HTML** e cole no lugar indicado.
 
 O tema pode ser `dark` (escuro), `light` (claro) ou `auto`, que segue o aparelho de cada pessoa. Para usar outras
 cores, a parte **Deixe com a sua cor** do `index.html` cria o tema para você.
@@ -80,10 +98,15 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 | `examples/` | Nove páginas prontas, em português e em inglês |
 | `ai/` | O guia para IA |
 | `tools/` | O que gera os exemplos e o guia: `node tools/build.js` |
+| `CHANGELOG.md` | O que mudou em cada versão |
 
 Feita para o Chrome, o Edge, o Firefox e o Safari de meados de 2024 em diante. Testada no Chrome e em um navegador
 com o mesmo motor do Safari (WebKit). Em alguns navegadores, a sanfona abre sem animação e a caixa de texto não
 cresce sozinha. O resto funciona igual.
+
+**Acessibilidade:** as páginas passaram pelo axe, uma ferramenta de testes, e conferimos o uso só com o teclado, o
+contraste dos dois temas e a letra ampliada. Ainda falta testar com um leitor de tela de verdade, como o NVDA ou o
+VoiceOver. Se você usa um, conte como foi.
 
 **Achou um problema?** Conte em [Issues](https://github.com/bru-z/rosalba/issues), dizendo a peça, o navegador e o
 que aconteceu.
@@ -110,20 +133,38 @@ from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is noth
 
 <img src="docs/how-it-works.svg" width="100%" alt="You pick the pieces on the kit's site, or ask an AI with the guide. The HTML pieces are ready to copy and paste. With Rosalba's CSS and JavaScript they become your page: a website, a dashboard or a chat.">
 
+> **Rosalba takes care of the interface.** The forms, the shop and the chat already respond to clicks, but receiving
+> orders, storing data, signing people in or charging them depends on a service or system connected to the page.
+
 ### Make your page
 
 **👉 [TUTORIAL.en.md](TUTORIAL.en.md) explains everything step by step, no coding needed.** In short:
 
-1. Copy `rosalba.css`, `rosalba.js` and the `fonts` folder into your project.
-2. Link both files on your page:
+1. Download the project with the green **Code > Download ZIP** button and extract the folder.
+2. Copy `rosalba.css`, `rosalba.js` and the `fonts` folder into your page's folder.
+3. Create an `.html` file there with this base:
 
 ```html
+<!doctype html>
 <html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My page</title>
 <link rel="stylesheet" href="rosalba.css">
-<script src="rosalba.js" defer></script>
+</head>
+<body class="ro">
+
+<main class="ro-container ro-stack">
+  <!-- paste the pieces here -->
+</main>
+
+<script src="rosalba.js"></script>
+</body>
+</html>
 ```
 
-3. Download the project, open `index.html` in your browser, pick a piece and click **Copy HTML**.
+4. Open the kit's `index.html` in your browser, pick a piece, click **Copy HTML** and paste it in the marked spot.
 
 The theme can be `dark`, `light` or `auto`, which follows each person's device. To use other colours, the **Give it
 your colour** section of `index.html` builds the theme for you.
@@ -166,10 +207,15 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 | `examples/` | Nine ready-made pages, in Portuguese and in English |
 | `ai/` | The AI guide |
 | `tools/` | What builds the examples and the guide: `node tools/build.js` |
+| `CHANGELOG.md` | What changed in each version |
 
 Made for Chrome, Edge, Firefox and Safari from mid-2024 on. Tested in Chrome and in a browser with Safari's engine
 (WebKit). In some browsers the accordion opens without animation and the text box does not grow on its own.
 Everything else works the same.
+
+**Accessibility:** the pages passed axe, a testing tool, and we checked keyboard-only use, contrast in both themes and
+enlarged text. It has not been tested with a real screen reader yet, such as NVDA or VoiceOver. If you use one, tell us
+how it went.
 
 **Found a problem?** Tell us in [Issues](https://github.com/bru-z/rosalba/issues), with the piece, the browser and what
 happened.
