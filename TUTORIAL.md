@@ -114,15 +114,27 @@ imagem acima, a foto do Davi foi tingida para combinar.
 
 O GitHub Pages publica sites de graça. Com ele, a página fica visível para qualquer pessoa.
 
-1. No GitHub, crie um repositório novo e público, por exemplo `meu-site`.
-2. Mude o nome de `minha-pagina.html` para `index.html`, para ela ser a página inicial.
-3. Clique em **uploading an existing file** e arraste quatro coisas: `index.html`, `rosalba.css`,
-   `rosalba.js` e a pasta `fonts`. Se usou fotos, arraste a pasta delas também.
-4. Clique em **Commit changes**.
-5. Vá em **Settings > Pages**. Em **Branch**, escolha `main` e clique em **Save**.
-6. Espere uns minutos e atualize. O endereço aparece no alto, parecido com `https://seu-nome.github.io/meu-site/`.
+1. No computador, crie uma pasta nova, por exemplo `meu-site`. Nela vai **só** o que aparece na internet.
+2. Copie para ela a `minha-pagina.html`, o `rosalba.css`, o `rosalba.js` e a pasta `fonts`. Se usou fotos, copie a
+   pasta delas também.
+3. Na pasta nova, mude o nome de `minha-pagina.html` para `index.html`, para ela ser a página inicial. Deve ficar
+   assim:
 
-> Separe a sua página antes: o `index.html` que veio no kit é o site de demonstração, não a sua página.
+   ```
+   meu-site
+   ├── fonts
+   ├── index.html      (a sua página)
+   ├── rosalba.css
+   └── rosalba.js
+   ```
+
+4. No GitHub, crie um repositório novo e público, por exemplo `meu-site`.
+5. Clique em **uploading an existing file** e arraste tudo o que está dentro da pasta `meu-site`.
+6. Clique em **Commit changes**.
+7. Vá em **Settings > Pages**. Em **Branch**, escolha `main` e clique em **Save**.
+8. Espere uns minutos e atualize. O endereço aparece no alto, parecido com `https://seu-nome.github.io/meu-site/`.
+
+> Não mude o nome na pasta do kit: lá já existe um `index.html`, que é o site de demonstração.
 >
 > Deixe também o crédito e a licença que ficam no começo do `rosalba.css` e do `rosalba.js`. É a única
 > condição para usar o kit de graça, até em trabalhos pagos.

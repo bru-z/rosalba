@@ -167,7 +167,7 @@ Com nome, ajuda e ícone. O nome fica sempre visível.
 Coloque data-ro-validate no formulário. O erro aparece ao enviar e some quando a pessoa corrige.
 
 ```html
-<form class="ro-stack" data-ro-validate novalidate style="max-width: 24rem">
+<form class="ro-stack" data-ro-validate style="max-width: 24rem">
   <div class="ro-field">
     <label for="v-email">E-mail</label>
     <input class="ro-input" id="v-email" type="email" required>

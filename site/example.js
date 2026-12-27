@@ -12,7 +12,7 @@
   document.head.append(Object.assign(document.createElement('style'), { textContent: 'img { filter: hue-rotate(var(--s-turn, 0deg)) saturate(var(--s-sat, 1)); }' }));
   setTheme(theme);
   try { wear(JSON.parse(localStorage.getItem('ro-vars'))); } catch { /* sem armazenamento / no storage */ }
-  addEventListener('message', e => { if (!e.data?.theme) return; setTheme(e.data.theme); wear(e.data.vars); });
+  addEventListener('message', e => { if (e.source !== parent || !e.data?.theme) return; setTheme(e.data.theme); wear(e.data.vars); });
   if (opened) {
     const back = document.createElement('a');
     back.className = 'ro-btn ro-btn-primary ro-btn-sm';

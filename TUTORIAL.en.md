@@ -114,15 +114,26 @@ picture above, the photo of David was tinted to match.
 
 GitHub Pages publishes websites for free. With it, anyone can see your page.
 
-1. On GitHub, create a new public repository, for example `my-site`.
-2. Rename `my-page.html` to `index.html`, so it becomes the home page.
-3. Click **uploading an existing file** and drag in four things: `index.html`, `rosalba.css`, `rosalba.js` and
-   the `fonts` folder. If you used photos, drag their folder too.
-4. Click **Commit changes**.
-5. Go to **Settings > Pages**. Under **Branch**, choose `main` and click **Save**.
-6. Wait a few minutes and refresh. The address shows at the top, something like `https://your-name.github.io/my-site/`.
+1. On your computer, create a new folder, for example `my-site`. It holds **only** what goes online.
+2. Copy `my-page.html`, `rosalba.css`, `rosalba.js` and the `fonts` folder into it. If you used photos, copy their
+   folder too.
+3. In the new folder, rename `my-page.html` to `index.html`, so it becomes the home page. It should look like this:
 
-> Move your page out first: the `index.html` that comes with the kit is the demo site, not your page.
+   ```
+   my-site
+   ├── fonts
+   ├── index.html      (your page)
+   ├── rosalba.css
+   └── rosalba.js
+   ```
+
+4. On GitHub, create a new public repository, for example `my-site`.
+5. Click **uploading an existing file** and drag in everything inside the `my-site` folder.
+6. Click **Commit changes**.
+7. Go to **Settings > Pages**. Under **Branch**, choose `main` and click **Save**.
+8. Wait a few minutes and refresh. The address shows at the top, something like `https://your-name.github.io/my-site/`.
+
+> Do not rename it in the kit's folder: there is already an `index.html` there, which is the demo site.
 >
 > Also leave the credit and the license at the top of `rosalba.css` and `rosalba.js`. It is the only condition
 > for using the kit for free, even in paid work.

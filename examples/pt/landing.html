@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flora, estúdio de sites</title>
+<!-- Apague a linha de baixo antes de publicar: ela só serve para o site do kit. -->
 <link rel="icon" href="../../site/icon.svg">
 <link rel="stylesheet" href="../../rosalba.css">
 <style>
@@ -92,7 +93,7 @@
       <h2 class="ro-title">Conte sobre o seu ateliê</h2>
       <p class="ro-lead" style="margin-top: 1rem">Respondemos em até dois dias úteis, com um valor fechado.</p>
     </div>
-    <form class="ro-stack" data-ro-validate novalidate id="form">
+    <form class="ro-stack" data-ro-validate id="form">
       <div class="ro-field"><label for="nome">Seu nome</label><input class="ro-input" id="nome" autocomplete="name" required><p class="ro-error">Escreva seu nome.</p></div>
       <div class="ro-field"><label for="email">E-mail</label><input class="ro-input" id="email" type="email" autocomplete="email" required><p class="ro-error">Escreva um e-mail completo, como nome@site.com.</p></div>
       <div class="ro-field"><label for="msg">O que você faz?</label><textarea class="ro-input" id="msg" maxlength="400"></textarea><span class="ro-counter" aria-hidden="true"></span></div>
@@ -110,6 +111,7 @@
 </footer>
 
 <script src="../../rosalba.js"></script>
+<!-- Apague a linha de baixo antes de publicar: ela só serve para o site do kit. -->
 <script src="../../site/example.js"></script>
 <script>
   document.querySelector('#form').addEventListener('submit', e => {

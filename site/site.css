@@ -115,7 +115,7 @@ body { overflow-x: clip; }
   .s-top { gap: .5rem; }
   .s-view { padding: 1.5rem 1rem; }
   .s-device { display: none; }
-  .s-art .s-f-think { display: none; }
+  .s-art :is(.s-f-think, .s-f-switch) { display: none; }
   .s-f-msg { top: 5%; left: -.25rem; }
 }
 @media (max-width: 21.5rem) {

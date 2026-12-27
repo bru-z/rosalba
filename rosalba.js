@@ -201,16 +201,16 @@
     }
     if ((b = hit('[data-ro-consent]'))) {
       const box = b.closest('.ro-consent'), choice = b.getAttribute('data-ro-consent');
-      if (box.id) store.set(`ro-consent-${box.id}`, choice);
-      box.hidden = true;
-      box.dispatchEvent(new CustomEvent('ro:consent', { bubbles: true, detail: choice }));
+      if (box?.id) store.set(`ro-consent-${box.id}`, choice);
+      if (box) box.hidden = true;
+      (box || b).dispatchEvent(new CustomEvent('ro:consent', { bubbles: true, detail: choice }));
     }
-    if ((b = hit('[data-ro-move]'))) {
+    if ((b = hit('.ro-board .ro-task [data-ro-move]'))) {
       const task = b.closest('.ro-task'), cols = $$('.ro-board-col', b.closest('.ro-board'));
       moveTask(task, cols[cols.indexOf(task.closest('.ro-board-col')) + Number(b.getAttribute('data-ro-move'))]);
-      (b.checkVisibility?.({ visibilityProperty: true }) === false ? $(`[data-ro-move="${-b.getAttribute('data-ro-move')}"]`, task) : b).focus();
+      (b.checkVisibility?.({ visibilityProperty: true }) === false ? $(`[data-ro-move="${-b.getAttribute('data-ro-move')}"]`, task) : b)?.focus();
     }
-    if ((b = hit('[data-ro-remove]'))) { const c = b.closest('[data-ro-cart]'); b.closest('li').remove(); if (c) total(c); }
+    if ((b = hit('[data-ro-remove]'))) { const c = b.closest('[data-ro-cart]'); b.closest('li')?.remove(); if (c) total(c); }
     if ((b = hit('[data-ro-gallery] a'))) { e.preventDefault(); zoom(b); }
     if ((b = hit('.ro-menu > :is(a, button)'))) { const m = b.parentElement; if (m.matches(':popover-open')) { m.hidePopover(); invoker(m)?.focus(); } }
     /* Clique fora fecha · Clicking outside closes */
@@ -692,6 +692,8 @@
     'svg[data-ro-spark]': spark,
     '.ro-carousel-track': t => { t.tabIndex = 0; },
     '[popovertarget]': b => { const box = document.getElementById(b.getAttribute('popovertarget')); if (box?.matches('.ro-menu, .ro-popover')) b.setAttribute('aria-expanded', 'false'); },
+    /* O aviso do navegador só sai de cena quando este arquivo carrega · The browser's own checks only step aside once this file loads */
+    'form[data-ro-validate]': f => { f.noValidate = true; },
     '[data-ro-calendar]': calendar,
     /* Pergunta em h3 e resposta logo abaixo viram uma sanfona · A question in h3 with its answer below becomes an accordion */
     '.ro-accordion': box => {

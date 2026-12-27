@@ -13,6 +13,7 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 - 🌗 **Escura e clara:** os dois temas já vêm prontos, em preto e rosa, e as cores podem ser trocadas
 - 🤖 **Com guia para IA:** cole em uma conversa e peça a página pronta
 - ♿ **Para todo mundo:** feita para teclado e leitor de tela, com contraste conferido nos dois temas
+- 🪶 **Leve:** CSS e JavaScript somam uns 34 KB compactados, e as três fontes, 124 KB
 - 🌎 **Em português e em inglês**
 
 ### Páginas de exemplo
@@ -81,7 +82,11 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 | `tools/` | O que gera os exemplos e o guia: `node tools/build.js` |
 
 Feita para o Chrome, o Edge, o Firefox e o Safari de meados de 2024 em diante. Testada no Chrome e em um navegador
-com o mesmo motor do Safari (WebKit).
+com o mesmo motor do Safari (WebKit). Em alguns navegadores, a sanfona abre sem animação e a caixa de texto não
+cresce sozinha. O resto funciona igual.
+
+**Achou um problema?** Conte em [Issues](https://github.com/bru-z/rosalba/issues), dizendo a peça, o navegador e o
+que aconteceu.
 
 ---
 
@@ -94,6 +99,7 @@ from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is noth
 - 🌗 **Dark and light:** both themes are ready, in black and pink, and the colours can be changed
 - 🤖 **With an AI guide:** paste it into a chat and ask for the finished page
 - ♿ **For everyone:** made for keyboards and screen readers, with contrast checked in both themes
+- 🪶 **Light:** CSS and JavaScript add up to about 34 KB compressed, and the three fonts, 124 KB
 - 🌎 **In English and in Portuguese**
 
 ### Example pages
@@ -162,7 +168,11 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 | `tools/` | What builds the examples and the guide: `node tools/build.js` |
 
 Made for Chrome, Edge, Firefox and Safari from mid-2024 on. Tested in Chrome and in a browser with Safari's engine
-(WebKit).
+(WebKit). In some browsers the accordion opens without animation and the text box does not grow on its own.
+Everything else works the same.
+
+**Found a problem?** Tell us in [Issues](https://github.com/bru-z/rosalba/issues), with the piece, the browser and what
+happened.
 
 ---
 

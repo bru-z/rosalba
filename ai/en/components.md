@@ -167,7 +167,7 @@ With a label, help text and an icon. The label is always visible.
 Add data-ro-validate to the form. Errors show on submit and clear as people fix them.
 
 ```html
-<form class="ro-stack" data-ro-validate novalidate style="max-width: 24rem">
+<form class="ro-stack" data-ro-validate style="max-width: 24rem">
   <div class="ro-field">
     <label for="v-email">E-mail</label>
     <input class="ro-input" id="v-email" type="email" required>

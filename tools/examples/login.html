@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{Entrar|Sign in}}</title>
+<!-- {{Apague a linha de baixo antes de publicar: ela só serve para o site do kit.|Delete the line below before you publish: it is only for the kit's site.}} -->
 <link rel="icon" href="../../site/icon.svg">
 <link rel="stylesheet" href="../../rosalba.css">
 <style>
@@ -23,7 +24,7 @@
     <h1 class="ro-title">{{Que bom ter você aqui|Good to have you here}}</h1>
     <button class="ro-btn ro-btn-lg" type="button" id="chave"><i class="ro-i ro-i-lock" aria-hidden="true"></i> {{Entrar com chave de acesso|Sign in with a passkey}}</button>
     <div class="ro-divider ro-divider-line">{{ou use o seu e-mail|or use your email}}</div>
-    <form class="ro-stack" data-ro-validate novalidate id="entrar">
+    <form class="ro-stack" data-ro-validate id="entrar">
       <div class="ro-field">
         <label for="email">E-mail</label>
         <input class="ro-input" id="email" type="email" autocomplete="username" required>
@@ -47,6 +48,7 @@
   </div>
 </main>
 <script src="../../rosalba.js"></script>
+<!-- {{Apague a linha de baixo antes de publicar: ela só serve para o site do kit.|Delete the line below before you publish: it is only for the kit's site.}} -->
 <script src="../../site/example.js"></script>
 <script>
   const demo = () => Rosalba.toast({ title: '{{É só um exemplo|This is only an example}}', text: '{{Nenhum dado foi enviado.|No data was sent.}}', type: 'info' });

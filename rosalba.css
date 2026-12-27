@@ -115,7 +115,7 @@
 .ro-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, .75rem); }
 .ro-row-between { justify-content: space-between; }
 :where(.ro-stack, .ro-row, .ro-grid) > :where(p, h1, h2, h3, h4, ul, ol, dl, figure, blockquote) { margin-block: 0; }
-.ro-stack > .ro-badge { width: fit-content; }
+.ro-stack > :is(.ro-badge, .ro-chip) { width: fit-content; }
 .ro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 16rem)), 1fr)); gap: var(--gap, 1rem); }
 
 /* O espaço vale só para a caixa onde foi escrito · Spacing stays with the box it was set on */
@@ -340,7 +340,8 @@ textarea.ro-input { min-height: 6.5rem; resize: vertical; field-sizing: content;
 button.ro-chip, a.ro-chip { cursor: pointer; }
 button.ro-chip:hover, a.ro-chip:hover { border-color: var(--ro-accent); background: var(--ro-surface-2); }
 .ro-chip[aria-pressed="true"] { border-color: var(--ro-accent); background: var(--ro-accent); color: var(--ro-on-accent); }
-.ro-chip > button { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-inline-end: -.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: .8rem; cursor: pointer; }
+.ro-chip > button { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-inline-end: -.5rem; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: .8rem; cursor: pointer; position: relative; }
+.ro-chip > button::after { content: ""; position: absolute; inset: -.625rem; }
 .ro-chip > button:hover { background: var(--ro-surface-2); }
 
 .ro-avatar { --size: 2.75rem; position: relative; display: inline-grid; place-items: center; flex: none; width: var(--size); height: var(--size); border-radius: 50%; background: var(--ro-surface-2); color: var(--ro-text); font: var(--ro-font-display-style) 600 calc(var(--size) * .42) / 1 var(--ro-font-display); }

@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel do estúdio</title>
+<!-- Apague a linha de baixo antes de publicar: ela só serve para o site do kit. -->
 <link rel="icon" href="../../site/icon.svg">
 <link rel="stylesheet" href="../../rosalba.css">
 <style>
@@ -99,7 +100,7 @@
 
 <dialog class="ro-modal" id="novo" aria-labelledby="novo-titulo">
   <div class="ro-modal-head"><h2 class="ro-heading" id="novo-titulo">Novo projeto</h2><button class="ro-btn ro-btn-ghost ro-btn-icon" data-ro-close aria-label="Fechar"><i class="ro-i ro-i-x"></i></button></div>
-  <form class="ro-stack" id="criar" data-ro-validate novalidate>
+  <form class="ro-stack" id="criar" data-ro-validate>
     <div class="ro-field"><label for="p-nome">Nome do projeto</label><input class="ro-input" id="p-nome" required><p class="ro-error">Dê um nome ao projeto.</p></div>
     <div class="ro-field"><label for="p-horas">Horas previstas</label><input class="ro-input" id="p-horas" type="number" min="1" value="20" required><p class="ro-error">Use um número a partir de 1.</p></div>
     <div class="ro-modal-foot"><button class="ro-btn" type="button" data-ro-close>Cancelar</button><button class="ro-btn ro-btn-primary">Criar projeto</button></div>
@@ -107,6 +108,7 @@
 </dialog>
 
 <script src="../../rosalba.js"></script>
+<!-- Apague a linha de baixo antes de publicar: ela só serve para o site do kit. -->
 <script src="../../site/example.js"></script>
 <script>
   // O menu do celular usa os mesmos links da barra lateral
