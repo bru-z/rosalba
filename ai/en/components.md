@@ -348,7 +348,7 @@ Arrow keys walk through the days, Page Up and Page Down change the month. data-m
 
 ### Date field
 
-The calendar inside a popover. The chosen date goes to the field and to the form.
+The calendar inside a popover. The chosen date goes to the field and to the form. With data-required, a day has to be picked.
 
 ```html
 <div class="ro-field" style="max-width: 20rem">

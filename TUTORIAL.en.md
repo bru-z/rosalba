@@ -159,8 +159,8 @@ Instead of building piece by piece, you can describe the page to Claude:
 
 If you use Claude skills or Claude Code, take the [`ai/en`](ai/en) folder instead of pasting the text.
 
-> The guide was made for Claude. Other AIs, such as ChatGPT, Gemini and Grok, can read it too, but we have not
-> tested them yet. Check the result more carefully.
+> The guide was made for Claude. We also tested it with Gemini, which did well, and with Grok, where the questions
+> that open and close had to be fixed. With other AIs, check the result more carefully.
 
 ## When something goes wrong
 

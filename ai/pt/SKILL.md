@@ -27,9 +27,16 @@ A Rosalba tem 92 componentes em `rosalba.css` e `rosalba.js`, sem dependências 
 <link rel="stylesheet" href="rosalba.css">
 </head>
 <body class="ro">
-  <main class="ro-container">
-    <h1 class="ro-display">Título da página</h1>
-    <p class="ro-lead">Uma frase que explica a página.</p>
+  <main class="ro-container ro-stack" style="--gap: 4.5rem; padding-block: 4rem">
+    <section class="ro-stack" style="--gap: 1.25rem">
+      <h1 class="ro-display">Título da página</h1>
+      <p class="ro-lead">Uma frase que explica a página.</p>
+      <div class="ro-row"><a class="ro-btn ro-btn-primary" href="#parte">Ação principal</a></div>
+    </section>
+    <section class="ro-stack" style="--gap: 1.5rem" id="parte">
+      <h2 class="ro-title">Título da seção</h2>
+      <!-- peças -->
+    </section>
   </main>
   <script src="rosalba.js"></script>
 </body>
@@ -70,7 +77,7 @@ Para mudar, troque as variáveis em `:root`, no fim do `rosalba.css` ou em um CS
 - **Letras:** `ro-display` só no título da página, `ro-title` nas seções, `ro-heading` nos cartões. O resto usa a letra comum.
 - **Enfeites com cuidado:** no máximo um arco (`ro-arch`) e uma divisória de pérolas (`ro-divider`) por página. Corações só onde o kit já usa.
 - **Nem tudo é cartão.** Texto corrido, listas e colunas simples deixam a página respirar.
-- **Espaços:** `ro-stack`, `ro-row` e `ro-grid`, com `style="--gap: 1.5rem"`. Em `ro-grid`, `--min` é a largura mínima de cada coluna.
+- **Espaços:** `ro-stack`, `ro-row` e `ro-grid`, com `style="--gap: 1.5rem"`. Em `ro-grid`, `--min` é a largura mínima de cada coluna. Os títulos vêm sem margem: ponha cada seção em um `ro-stack`, como na base, para nada ficar colado.
 - **Gráficos:** uma tabela dentro de `ro-chart`, com `data-type` igual a `line`, `columns`, `bars` ou `donut`. Até quatro cores por gráfico.
 
 ## Regras dos textos
@@ -79,6 +86,8 @@ Para mudar, troque as variáveis em `:root`, no fim do `rosalba.css` ou em um CS
 - O botão diz o que acontece: "Criar projeto", não "Enviar".
 - O erro diz como resolver: "Escreva um e-mail completo, como nome@site.com".
 - Não invente depoimentos, números ou clientes. Se precisar de um exemplo, avise que é exemplo.
+- Telefone, e-mail, endereço, horário, prazo e taxa que a pessoa não informou ficam entre colchetes, como `[seu telefone]`, para ela preencher.
+- Sem fotos, reserve o lugar com o ícone `ro-i-image` e o texto "Foto em breve". Não invente endereços de imagem.
 
 ## O que o JavaScript faz
 
@@ -126,6 +135,8 @@ Botão só com ícone leva `aria-label` com o que ele faz.
 
 - [ ] Todas as classes `ro-` existem em `components.md`.
 - [ ] Funciona em 360 px de largura, sem rolar para o lado.
+- [ ] As perguntas que abrem e fecham usam as tags `<details>` e `<summary>` de verdade, sem Markdown no meio do HTML.
+- [ ] Tudo o que é preciso para atender o pedido é obrigatório no formulário (`required` nos campos, `data-required` no `ro-calendar`), com um `ro-error` em cada um.
 - [ ] Todo campo tem `label`, toda imagem tem `alt`, há um só `h1`.
 - [ ] Nenhuma cor escrita direto no HTML ou no CSS.
 - [ ] Fica bom com `data-theme="light"` também.

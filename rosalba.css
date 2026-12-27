@@ -47,8 +47,9 @@
   --ro-on-accent: light-dark(#ffffff, #2a1628);
   --ro-line: light-dark(#f1ccd6, #46304d);
   --ro-line-strong: light-dark(#a9778a, #8d6b87);
-  --ro-pearl: light-dark(#e7a9b8, #ffdce4);
-  --ro-pearl-fill: radial-gradient(circle at 35% 30%, #fff, #ffdce4 45%, #c98a9d);
+  /* As pérolas acompanham a cor principal · The pearls follow the accent colour */
+  --ro-pearl: light-dark(color-mix(in oklab, var(--ro-accent) 45%, #fff), color-mix(in oklab, var(--ro-accent) 38%, #fff));
+  --ro-pearl-fill: radial-gradient(circle at 35% 30%, #fff, light-dark(color-mix(in oklab, var(--ro-accent) 18%, #fff), color-mix(in oklab, var(--ro-accent) 38%, #fff)) 45%, light-dark(color-mix(in oklab, var(--ro-accent) 58%, #fff), color-mix(in oklab, var(--ro-accent) 82%, #000)));
 
   --ro-ok: light-dark(#1c7449, #8fd6ae);
   --ro-warn: light-dark(#865800, #f0c674);
@@ -644,13 +645,13 @@ button.ro-chip:hover, a.ro-chip:hover { border-color: var(--ro-accent); backgrou
 .ro-tabbar-main > span:first-child { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: -1.35rem; border-radius: 50%; background: var(--ro-accent); color: var(--ro-on-accent); outline: 1px solid var(--ro-accent); outline-offset: 3px; }
 
 .ro-footer { container-type: inline-size; border-top: 1px solid var(--ro-line); font-family: var(--ro-font-body); }
-.ro-footer-in { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 2rem; padding: 2.5rem 1.25rem; }
+.ro-footer-in { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 2rem; padding: 2.5rem 1.25rem; overflow-wrap: anywhere; }
 .ro-footer-in p { margin: .6rem 0 0; max-width: 34ch; color: var(--ro-muted); }
 .ro-footer-in ul { margin: 0; padding: 0; list-style: none; }
 .ro-footer-in li:first-child { margin-bottom: .35rem; font-weight: 600; }
 .ro-footer-in li > a { display: inline-block; padding: .35rem 0; color: var(--ro-muted); text-decoration: none; }
 .ro-footer-in li > a:hover { color: var(--ro-accent); text-decoration: underline; }
-@container (max-width: 40rem) { .ro-footer-in { grid-template-columns: 1fr 1fr; } .ro-footer-in > :first-child { grid-column: 1 / -1; } }
+@container (max-width: 40rem) { .ro-footer-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ro-footer-in > :first-child { grid-column: 1 / -1; } }
 
 /* ==========================================================================
    Janelas e avisos · Dialogs and feedback

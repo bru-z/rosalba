@@ -27,9 +27,16 @@ Rosalba has %COUNT% components in `rosalba.css` and `rosalba.js`, with no depend
 <link rel="stylesheet" href="rosalba.css">
 </head>
 <body class="ro">
-  <main class="ro-container">
-    <h1 class="ro-display">Page title</h1>
-    <p class="ro-lead">One sentence that explains the page.</p>
+  <main class="ro-container ro-stack" style="--gap: 4.5rem; padding-block: 4rem">
+    <section class="ro-stack" style="--gap: 1.25rem">
+      <h1 class="ro-display">Page title</h1>
+      <p class="ro-lead">One sentence that explains the page.</p>
+      <div class="ro-row"><a class="ro-btn ro-btn-primary" href="#part">Main action</a></div>
+    </section>
+    <section class="ro-stack" style="--gap: 1.5rem" id="part">
+      <h2 class="ro-title">Section title</h2>
+      <!-- pieces -->
+    </section>
   </main>
   <script src="rosalba.js"></script>
 </body>
@@ -70,7 +77,7 @@ To change it, set the variables in `:root`, at the end of `rosalba.css` or in a 
 - **Type:** `ro-display` only for the page title, `ro-title` for sections, `ro-heading` for cards. Everything else uses the body typeface.
 - **Ornament with care:** at most one arch (`ro-arch`) and one pearl divider (`ro-divider`) per page. Hearts only where the kit already uses them.
 - **Not everything is a card.** Running text, lists and plain columns let the page breathe.
-- **Spacing:** `ro-stack`, `ro-row` and `ro-grid`, with `style="--gap: 1.5rem"`. In `ro-grid`, `--min` is the smallest column width.
+- **Spacing:** `ro-stack`, `ro-row` and `ro-grid`, with `style="--gap: 1.5rem"`. In `ro-grid`, `--min` is the smallest column width. Titles come with no margin: put each section in a `ro-stack`, as in the base, so nothing ends up glued together.
 - **Charts:** a table inside `ro-chart`, with `data-type` set to `line`, `columns`, `bars` or `donut`. Up to four colours per chart.
 
 ## Copy rules
@@ -79,6 +86,8 @@ To change it, set the variables in `:root`, at the end of `rosalba.css` or in a 
 - A button says what happens: "Create project", not "Submit".
 - An error says how to fix it: "Enter a full email address, like name@site.com".
 - Do not make up testimonials, numbers or customers. If you need a sample, say it is a sample.
+- Any phone, email, address, opening hours, deadline or fee the person did not give goes in square brackets, like `[your phone]`, for them to fill in.
+- With no photos, hold the space with the `ro-i-image` icon and the words "Photo coming soon". Do not make up image addresses.
 
 ## What the JavaScript does
 
@@ -126,6 +135,8 @@ An icon-only button takes an `aria-label` that says what it does.
 
 - [ ] Every `ro-` class exists in `components.md`.
 - [ ] It works at 360 px wide, with no sideways scrolling.
+- [ ] Questions that open and close use real `<details>` and `<summary>` tags, with no Markdown inside the HTML.
+- [ ] Everything needed to fulfil the request is mandatory in the form (`required` on fields, `data-required` on `ro-calendar`), each with a `ro-error`.
 - [ ] Every field has a `label`, every image has an `alt`, there is a single `h1`.
 - [ ] No colour written directly in the HTML or CSS.
 - [ ] It looks good with `data-theme="light"` too.

@@ -190,7 +190,7 @@ const CATALOG = [
 </div>` },
   { id: 'calendario', pt: 'Calendário', en: 'Calendar', d: ['As setas andam pelos dias e Page Up e Page Down trocam o mês. data-min e data-max limitam as datas.', 'Arrow keys walk through the days, Page Up and Page Down change the month. data-min and data-max limit the dates.'], html: `
 <div class="ro-calendar" data-ro-calendar data-name="visita" data-value="2027-03-14" data-min="2027-03-02"></div>` },
-  { id: 'data', pt: 'Campo de data', en: 'Date field', d: ['O calendário dentro de um balão. A data escolhida vai para o campo e para o formulário.', 'The calendar inside a popover. The chosen date goes to the field and to the form.'], html: `
+  { id: 'data', pt: 'Campo de data', en: 'Date field', d: ['O calendário dentro de um balão. A data escolhida vai para o campo e para o formulário. Com data-required, o dia vira obrigatório.', 'The calendar inside a popover. The chosen date goes to the field and to the form. With data-required, a day has to be picked.'], html: `
 <div class="ro-field" style="max-width: 20rem">
   <span class="ro-label" id="data-nome">{{Dia da visita|Visit date}}</span>
   <button class="ro-input ro-date" type="button" popovertarget="data-1" aria-labelledby="data-nome data-valor">

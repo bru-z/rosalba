@@ -159,8 +159,8 @@ Em vez de montar peça por peça, você pode descrever a página para o Claude:
 
 Quem usa skills do Claude ou o Claude Code pode usar a pasta [`ai/pt`](ai/pt) no lugar de colar o texto.
 
-> O guia foi feito para o Claude. Outras IAs, como o ChatGPT, o Gemini e o Grok, também conseguem ler, mas ainda
-> não testamos com elas. Confira o resultado com mais cuidado.
+> O guia foi feito para o Claude. Também testamos com o Gemini, que foi bem, e com o Grok, em que as perguntas
+> que abrem e fecham precisaram de conserto. Em outras IAs, confira o resultado com mais cuidado.
 
 ## Quando algo dá errado
 

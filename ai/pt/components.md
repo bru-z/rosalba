@@ -348,7 +348,7 @@ As setas andam pelos dias e Page Up e Page Down trocam o mês. data-min e data-m
 
 ### Campo de data
 
-O calendário dentro de um balão. A data escolhida vai para o campo e para o formulário.
+O calendário dentro de um balão. A data escolhida vai para o campo e para o formulário. Com data-required, o dia vira obrigatório.
 
 ```html
 <div class="ro-field" style="max-width: 20rem">

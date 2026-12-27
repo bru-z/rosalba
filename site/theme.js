@@ -25,7 +25,7 @@ const ThemeMaker = (() => {
     return `#${v.map(x => round(min(1, max(0, gam(min(1, max(0, x))))) * 255).toString(16).padStart(2, '0')).join('')}`;
   };
 
-  const BASE = { hex: '#f9a1a9', neutrals: { bg: ['#fff5f7', '#190f1b'], surface: ['#ffffff', '#231629'], 'surface-2': ['#ffe7ec', '#2f1d36'], text: ['#2a1628', '#fff3f4'], muted: ['#75586a', '#c3adbb'], line: ['#f1ccd6', '#46304d'], 'line-strong': ['#a9778a', '#8d6b87'], pearl: ['#e7a9b8', '#ffdce4'] }, code: { 'code-bg': '#1d1220', 'code-head': '#2a1a30', 'code-line': '#46304d' } };
+  const BASE = { hex: '#f9a1a9', neutrals: { bg: ['#fff5f7', '#190f1b'], surface: ['#ffffff', '#231629'], 'surface-2': ['#ffe7ec', '#2f1d36'], text: ['#2a1628', '#fff3f4'], muted: ['#75586a', '#c3adbb'], line: ['#f1ccd6', '#46304d'], 'line-strong': ['#a9778a', '#8d6b87'] }, code: { 'code-bg': '#1d1220', 'code-head': '#2a1a30', 'code-line': '#46304d' } };
   const [, , H0] = toLch(BASE.hex);
   const FONTS = {
     bodoni: null,
@@ -56,7 +56,6 @@ const ThemeMaker = (() => {
       out['--ro-accent'] = `light-dark(${toHex(l, C, H)}, ${night})`;
       out['--ro-on-accent'] = `light-dark(#ffffff, ${N.text[0]})`;
       out['--ro-code-key'] = night;
-      out['--ro-pearl-fill'] = `radial-gradient(circle at 35% 30%, #fff, ${toHex(.92, grey ? 0 : .035, H)} 45%, ${toHex(.7, grey ? 0 : .08, H)})`;
     }
     if (radius !== 12) Object.assign(out, { '--ro-r-sm': `${radius / 2}px`, '--ro-r': `${radius}px`, '--ro-r-lg': `${round(radius * 1.67)}px` });
     if (FONTS[font]) Object.assign(out, { '--ro-font-display': FONTS[font][0], '--ro-font-display-style': FONTS[font][1] });

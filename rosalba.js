@@ -297,8 +297,20 @@
     }
     if (!f.matches('[data-ro-validate]')) return;
     const bad = [...f.elements].filter(t => t.willValidate && (valid(t, t.checkValidity()), !t.checkValidity()));
+    /* Calendário com data-required · Calendar with data-required */
+    for (const c of $$('.ro-calendar[data-required]', f)) {
+      const t = (c.closest('[popover]') && invoker(c.closest('[popover]'))) || $('td > button[tabindex="0"]', c);
+      if (t) valid(t, !!c.dataset.value);
+      if (t && !c.dataset.value) bad.push(t);
+    }
+    bad.sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
     if (bad.length) { e.preventDefault(); e.stopImmediatePropagation(); bad[0].focus(); }
   }, true);
+  /* Depois de limpar o formulário · After the form is cleared */
+  document.addEventListener('reset', e => setTimeout(() => {
+    if (e.defaultPrevented) return;
+    for (const t of e.target.elements) { count(t); if (t.matches('.ro-slider')) t.dispatchEvent(new Event('input', { bubbles: true })); if (t.closest('.ro-field[data-invalid]')) valid(t, true); }
+  }));
 
   /* ---------- Quadro de tarefas · Task board ---------- */
   const tally = board => $$('.ro-board-col', board).forEach(c => { const n = $('h3 [data-count]', c); if (n) n.textContent = $$('.ro-task', c).length; });
@@ -388,7 +400,8 @@
   const calendar = box => {
     const lang = document.documentElement.lang || undefined, first = Number(box.dataset.first || 0);
     const { min, max } = box.dataset, field = box.dataset.name ? el('input', { type: 'hidden', name: box.dataset.name }) : null;
-    let value = box.dataset.value || '', focus = value ? day(value) : new Date();
+    const start = box.dataset.value || '', empty = box.closest('[popover]') && $('span', invoker(box.closest('[popover]')) || box)?.textContent;
+    let value = start, focus = value ? day(value) : new Date();
     if (!value && min && iso(focus) < min) focus = day(min);
     const off = s => (min && s < min) || (max && s > max);
     const long = d => d.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -417,8 +430,11 @@
     };
     const write = tell => {
       if (field) field.value = value;
+      if (value) box.dataset.value = value; else delete box.dataset.value;
       const by = box.closest('[popover]') && invoker(box.closest('[popover]')), out = by && $('span', by);
       if (out && value) { out.textContent = day(value).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' }); out.removeAttribute('data-empty'); }
+      else if (out && tell === null) { out.textContent = empty; out.setAttribute('data-empty', ''); }
+      if (value && box.closest('.ro-field[data-invalid]')) valid(by || box, true);
       if (tell) box.dispatchEvent(new CustomEvent('ro:date', { bubbles: true, detail: value }));
       return by;
     };
@@ -442,6 +458,7 @@
     });
     draw();
     write(false);
+    box.closest('form')?.addEventListener('reset', () => { value = start; focus = value ? day(value) : new Date(); draw(); write(null); });
   };
 
   /* ---------- Campo com sugestões · Field with suggestions ---------- */
