@@ -29,6 +29,8 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 
 ### Crie a sua página
 
+<a href="TUTORIAL.md"><img src="docs/tutorial.webp" width="100%" alt="Tutorial. A sua primeira página em seis passos, sem precisar programar: baixe, conheça, crie, cole, troque a cor e publique."></a>
+
 **👉 O [TUTORIAL.md](TUTORIAL.md) explica tudo passo a passo, sem precisar programar.** Em resumo:
 
 1. Baixe o projeto no botão verde **Code > Download ZIP** e extraia a pasta.
@@ -60,14 +62,16 @@ do botão ao chat de IA. É tudo HTML, CSS e JavaScript puros. Não precisa inst
 O tema pode ser `dark` (escuro), `light` (claro) ou `auto`, que segue o aparelho de cada pessoa. Para usar outras
 cores, a parte **Deixe com a sua cor** do `index.html` cria o tema para você.
 
-Prefere partir de uma página pronta? O tutorial mostra [como usar uma das nove de exemplo](TUTORIAL.md#atalho-comece-por-uma-página-pronta).
+O tutorial também mostra como [partir de uma das nove páginas prontas](TUTORIAL.md#atalho-comece-por-uma-página-pronta),
+[usar as peças em um site que já existe](TUTORIAL.md#já-tem-um-site-coloque-a-rosalba-nele) e
+[atualizar o kit](TUTORIAL.md#atualize-para-uma-versão-nova).
 
 ### Peça para a IA montar
 
 O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 
 - **Em uma conversa:** clique em **Copiar o guia completo** no `index.html`, cole no chat e peça a página.
-- **Como skill do Claude:** use a pasta [`ai/pt`](ai/pt), com o `SKILL.md` e a lista de peças.
+- **Como skill do Claude:** use a pasta [`ai/pt/rosalba`](ai/pt/rosalba). O tutorial mostra [como enviar](TUTORIAL.md#atalho-peça-para-a-ia).
 
 > **Funciona em outras IAs?** O guia foi feito para o Claude. Em dezembro de 2026, fizemos um mesmo pedido em outras três,
 > e todas montaram a página com as peças certas:
@@ -87,7 +91,7 @@ O guia ensina todas as peças e as regras do visual. Há dois jeitos de usar:
 | Menus, janelas e balões | `dialog`, `popover` e `details`, do próprio HTML |
 | Comportamento e gráficos | JavaScript puro e SVG |
 | Editor de tema | Cores em OKLCH, com contraste calculado |
-| Imagens do Davi | Escaneamento 3D e Blender |
+| Imagens | Escaneamento 3D do Davi e uma rosa modelada no Blender |
 
 ### O que tem em cada pasta
 
@@ -111,7 +115,7 @@ VoiceOver. Se você usa um, conte como foi.
 **Achou um problema?** Conte em [Issues](https://github.com/bru-z/rosalba/issues), dizendo a peça, o navegador e o
 que aconteceu.
 
----
+<p align="center"><img src="docs/divisoria.webp" width="520" alt=""></p>
 
 ## English
 
@@ -137,6 +141,8 @@ from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is noth
 > orders, storing data, signing people in or charging them depends on a service or system connected to the page.
 
 ### Make your page
+
+<a href="TUTORIAL.en.md"><img src="docs/tutorial-en.webp" width="100%" alt="Tutorial. Your first page in six steps, no coding needed: download, explore, create, paste, recolour and publish."></a>
 
 **👉 [TUTORIAL.en.md](TUTORIAL.en.md) explains everything step by step, no coding needed.** In short:
 
@@ -169,14 +175,16 @@ from buttons to AI chat. It is all plain HTML, CSS and JavaScript. There is noth
 The theme can be `dark`, `light` or `auto`, which follows each person's device. To use other colours, the **Give it
 your colour** section of `index.html` builds the theme for you.
 
-Rather start from a finished page? The tutorial shows [how to use one of the nine examples](TUTORIAL.en.md#shortcut-start-from-a-ready-made-page).
+The tutorial also shows how to [start from one of the nine finished pages](TUTORIAL.en.md#shortcut-start-from-a-ready-made-page),
+[use the pieces on a site that already exists](TUTORIAL.en.md#already-have-a-website-add-rosalba-to-it) and
+[update the kit](TUTORIAL.en.md#update-to-a-new-version).
 
 ### Have an AI build it
 
 The guide teaches every piece and the visual rules. There are two ways to use it:
 
 - **In a chat:** click **Copy the full guide** in `index.html`, paste it into the chat and ask for your page.
-- **As a Claude skill:** use the [`ai/en`](ai/en) folder, with `SKILL.md` and the list of pieces.
+- **As a Claude skill:** use the [`ai/en/rosalba`](ai/en/rosalba) folder. The tutorial shows [how to add it](TUTORIAL.en.md#shortcut-ask-an-ai).
 
 > **Does it work with other AIs?** The guide was made for Claude. In December 2026 we gave the same request to three others,
 > and all of them built the page with the right pieces:
@@ -196,7 +204,7 @@ The guide teaches every piece and the visual rules. There are two ways to use it
 | Menus, dialogs and popovers | Native `dialog`, `popover` and `details` |
 | Behaviour and charts | Plain JavaScript and SVG |
 | Theme editor | OKLCH colours, with calculated contrast |
-| Images of David | 3D scan and Blender |
+| Images | 3D scan of David and a rose modelled in Blender |
 
 ### What is in each folder
 
@@ -220,7 +228,7 @@ how it went.
 **Found a problem?** Tell us in [Issues](https://github.com/bru-z/rosalba/issues), with the piece, the browser and what
 happened.
 
----
+<p align="center"><img src="docs/divisoria.webp" width="520" alt=""></p>
 
 ## Créditos e licença · Credits and license
 

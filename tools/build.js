@@ -31,8 +31,9 @@ for (const lang of ['pt', 'en']) {
   ]).join('\n');
   const skill = read(at('tools/ai', `${lang}.md`)).replace('%ICONS%', icons.map(i => `\`${i}\``).join(', ')).replace('%COUNT%', count);
   const list = `# ${say('Peças da Rosalba', 'Rosalba components')}\n\n${say('Copie o HTML daqui. Troque os textos, os `id` e os `name`; mantenha as classes, os `aria-` e os `data-ro-`.', 'Copy the HTML from here. Change the copy, the `id`s and the `name`s; keep the classes, the `aria-` and the `data-ro-` attributes.')}\n\n${pieces}`;
-  write(at('ai', lang, 'SKILL.md'), skill);
-  write(at('ai', lang, 'components.md'), list);
+  /* A pasta precisa ter o nome da skill · The folder must be named after the skill */
+  write(at('ai', lang, 'rosalba', 'SKILL.md'), skill);
+  write(at('ai', lang, 'rosalba', 'components.md'), list);
   guides[lang] = `${skill.replace(/^---[\s\S]*?---\n+/, '')}\n\n${list}`;
 }
 write(at('site/guide.js'), `/* Gerado por tools/build.js · Built by tools/build.js */\nconst GUIDE = ${JSON.stringify(guides)};\n`);

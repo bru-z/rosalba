@@ -152,7 +152,7 @@
     let ok = false;
     try { if (typeof GUIDE === 'undefined') await guide(); ok = await Rosalba.copy(GUIDE[pick('pt', 'en')]); } catch { /* sem o arquivo / file missing */ }
     b.removeAttribute('aria-busy');
-    Rosalba.toast(ok ? { title: pick('Guia copiado', 'Guide copied'), text: pick('Cole em uma conversa com o Claude e diga que página você quer.', 'Paste it into a chat with Claude and say which page you want.'), type: 'ok' } : { title: pick('O guia não foi copiado', 'The guide was not copied'), text: pick('Pegue o texto na pasta ai/pt do projeto.', "Take the text from the project's ai/en folder."), type: 'bad' });
+    Rosalba.toast(ok ? { title: pick('Guia copiado', 'Guide copied'), text: pick('Cole em uma conversa com o Claude e diga que página você quer.', 'Paste it into a chat with Claude and say which page you want.'), type: 'ok' } : { title: pick('O guia não foi copiado', 'The guide was not copied'), text: pick('Pegue o texto na pasta ai/pt/rosalba do projeto.', "Take the text from the project's ai/en/rosalba folder."), type: 'bad' });
   });
 
   /* Ver o código, com as cores calculadas só quando abre · See the code, coloured only when opened */
